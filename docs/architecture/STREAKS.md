@@ -29,10 +29,12 @@ D031 uses a nonnegative integer grace value G. Count consecutive **closed** miss
 |---|---|---|
 | Solo | No rule and no count for alerts | Nobody |
 | Independent pair | Other partner accepts the proposal. Before first agreement there are no alerts. | The other active partner |
-| Group | Creator/admin sets the rule for everyone. Use the subject's current membership, even across rotations. | Only active assigned partner or both other trio members at the boundary |
+| Group | Creator/admin sets the rule for everyone. Use the subject's current group membership. A change in partner alone never resets grace. | Only active assigned partner or both other trio members at the boundary |
 | Several contexts | Evaluate each separately for the same date. | Each qualifying context has its own event. |
 
 Look up the assignment in effect immediately before close, then recheck access at delivery. Skip if unassigned or access was lost. Never broadcast to the whole group or pass a missed alert to a replacement partner. Group members may still view permitted missed dates even during grace.
+
+Each partner earns their own streak. A completion by one partner leaves the other’s streak, missed days and alerts unchanged. Both people can give and receive encouragement.
 
 ## Worked checks
 

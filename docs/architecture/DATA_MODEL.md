@@ -1,6 +1,6 @@
 # Data model
 
-T01 · [Overview](OVERVIEW.md) · [Access matrix](SECURITY.md) · [Decisions D028–D034](../decisions/DECISIONS.md)
+T01 · [Overview](OVERVIEW.md) · [Access matrix](SECURITY.md) · [Decisions D028–D035](../decisions/DECISIONS.md)
 
 ## Reading the tables
 
@@ -35,11 +35,10 @@ Use [the day transaction](STREAKS.md) to attach the first finish, advance summar
 
 | Relation and purpose | Fields | Keys, indexes and checks |
 |---|---|---|
-| `groups` · group and schedule | id, name text, admin_id user, church_id uuid?, mode text, cadence text='weeks', weeks int?=1, zone text, created_at ts=now, next_at ts? | IX next_at. Manual/auto. Positive weeks only for weeks cadence, null for monthly/never. Never has no next_at. Require church_id null. Admin is the creator and an active member. |
+| `groups` · group and pairing method | id, name text, admin_id user, church_id uuid?, mode text, created_at ts=now | IX admin_id. Manual/auto. Require church_id null. Admin is the creator and an active member. No rotation schedule in the MVP (D035). |
 | `group_members` · membership intervals | id, group_id →groups, user_id user, joined_at ts=now, left_at ts? | Partial UQ (group_id, user_id) while active, IX (user_id, left_at). End after join. A rejoin opens a fresh interval. |
-| `rotations` · round identity | id, group_id →groups, due_at ts, starts_at ts?, ends_at ts? | UQ (group_id, due_at). One active round per group via partial UQ. Null start marks a draft. End follows start. |
-| `pairs` · direct relationship or assigned pair/trio | id, rotation_id →rotations?, created_at ts=now, ended_at ts? | IX (rotation_id, ended_at). Null rotation means direct. Active only when unended and direct or in an active round. |
-| `pair_members` · participants and manual consent | pair_id →pairs, user_id user, confirmed_at ts? | PK (pair_id, user_id), IX (user_id, pair_id). Validate exactly two for direct, two or three for assigned at activation. Require confirmation for manual drafts. Enforce one assignment per member per round under group lock. |
+| `pairs` · direct relationship or assigned pair/trio | id, group_id →groups?, created_at ts=now, started_at ts?, ended_at ts? | IX (group_id, ended_at). Null group means direct. A draft has no start. Active when started and unended. End only on an actual participant change or dissolution. |
+| `pair_members` · participants and manual consent | pair_id →pairs, user_id user, confirmed_at ts?, is_third bool=false | PK (pair_id, user_id), IX (user_id, pair_id). Validate exactly two for direct, two or three for assigned at activation. Require confirmation for manual drafts. Under group lock enforce one active assignment per member per group. A trio has exactly one additional participant flagged is_third to preserve the existing pair. All participants have equal permissions. A two-person pair has no third participant. |
 | `invites` · group code/link or direct link | id, issuer_id user, group_id →groups?, token_digest text, created_at ts=now, expires_at ts, used_by user?, revoked_at ts? | UQ token_digest, IX (issuer_id, expires_at). Set expiry seven days after creation (D033). Null group means single-use direct invitation. Group codes are reusable while valid. Reject self-pairing and duplicate active direct pairs. |
 | `grace_rules` · proposals and effective history | id, group_id →groups?, pair_id →pairs?, days int, proposer_id user, accepted_by user?, effective_at ts?, ends_at ts? | Exactly one context, pair must be direct. Nonnegative days. IX each context with effective_at. One pending and one effective rule per context at most. Supersede a pending proposal by closing it without an effective_at. Group admin sets directly. Direct acceptance requires the other member. Keep effective intervals disjoint. |
 

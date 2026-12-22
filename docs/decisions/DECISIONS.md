@@ -15,7 +15,7 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D007 | 2026-12-21 | Reflections are **optional**; they go to the **group chat** (group), **pair chat** (pair), or **personal journal** (alone) | Approved | Owner |
 | D008 | 2026-12-21 | Scripture lives **in the app** so time can be measured; launch with **KJV + WEB** (public domain) (the "own Bible" option moved to after the MVP: see D019, D022) | Approved | Owner |
 | D009 | 2026-12-21 | Users can **create groups**; the **creator is the admin**; a user can be in **several groups** | Approved | Owner |
-| D010 | 2026-12-21 | Accountability **pairs**: automatic or manual; rotation **weekly by default** or set by the group; trio for odd numbers | Approved | Owner |
+| D010 | 2026-12-21 | Accountability **pairs**: automatic or manual; rotation deferred for the MVP by D035; trio for odd numbers | Approved | Owner |
 | D011 | 2026-12-21 | **Churches** can create devotions and invite members (Phase 2); **church billing later** | Approved | Owner |
 | D012 | 2026-12-21 | **App locking** during devotion is a future expansion | Approved | Owner |
 | D013 | 2026-12-21 | Business model: **freemium**; accountability features never paywalled; **no billing in the MVP** | Approved | Owner |
@@ -38,8 +38,9 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D030 | 2026-12-21 | Use the fixed setup zone, online validation and server finish date as recommended. | Approved | Owner |
 | D031 | 2026-12-21 | Allow zero grace and alert once per context on missed day G + 1. Reset on completion or a new effective rule. | Approved | Owner |
 | D032 | 2026-12-21 | Use one confirmed audience and limit shared history to the current membership interval. | Approved | Owner |
-| D033 | 2026-12-21 | Use seven-day invitations, automatic regrouping and mutually confirmed manual assignments as recommended. | Approved | Owner |
+| D033 | 2026-12-21 | Use seven-day invitations and mutually confirmed manual assignments. D035 limits automatic matching to preserve existing pairs. | Approved | Owner |
 | D034 | 2026-12-21 | Use local reminders, generic Expo social pushes and a one-time solo invitation after seven days. | Approved | Owner |
+| D035 | 2026-12-21 | Both partners read and pray daily and encourage each other. Keep existing group pairs together and defer automatic rotation until after the MVP. | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
@@ -119,7 +120,7 @@ Allow zero grace and send one alert on consecutive miss G + 1, restarting after 
 2. Repeat daily beyond grace. This gives more chances to reach out but can feel shaming.
 
 #### Recommendation
-Use one alert per context and run after G full missed days have passed. Start fresh on a rule change. Group assignments use group grace through rotation. Direct pairs wait for agreement. Send only to eligible partners at close, including both other trio members.
+Use one alert per context and run after G full missed days have passed. Start fresh on a rule change. Group assignments use group grace even when membership changes. Direct pairs wait for agreement. Send only to eligible partners at close, including both other trio members.
 
 #### Owner's decision
 Approved for the MVP on 2026-12-21. Allow zero grace and alert once per context on missed day G + 1. Reset on completion or a new effective rule.
@@ -145,6 +146,8 @@ Use one named audience, private journal when alone and no automatic repost. Show
 Approved for the MVP on 2026-12-21. Use one confirmed audience and limit shared history to the current membership interval.
 
 ### D033 · Invites and pairing
+
+**MVP update** — D035 supersedes the schedule and regrouping parts of the original recommendation below.
 
 - **Date:** 2026-12-21
 - **Status:** Approved
@@ -183,3 +186,25 @@ Schedule locally on each configured device. Queue generic social pushes through 
 
 #### Owner's decision
 Approved for the MVP on 2026-12-21. Use local reminders, generic Expo social pushes and a one-time solo invitation after seven days.
+
+### D035 · Mutual accountability and stable partners
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Owner
+- **Decided by:** Owner
+
+#### Question
+How should partners support each other, and should groups automatically switch partners during the MVP?
+
+#### Options
+1. Keep partners together to build a consistent relationship.
+2. Periodically change partners to introduce members to more people.
+
+#### Recommendation
+Keep the original pair together. Both partners read Scripture and pray daily, each on their own schedule. Either person can encourage the other. Each keeps an individual streak.
+
+#### Owner's decision
+Approved on 2026-12-21. Postpone automatic rotation within groups until after the MVP. Preserve initial automatic or manual matching and the single trio for odd group sizes. Membership changes affect only the assignments that need to change. Direct pairs, grace periods and the daily reading schedule are unchanged.
+
+For MVP scope this overrides the rotation portions of D010 and D033, [product spec §6](../product/PRODUCT_SPEC.md) and the [M3 roadmap row](../product/ROADMAP.md). The proposed seven-day Psalms readings are a separate design choice.

@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** None. T01 is DONE. T02 is next.
+**Current gate:** [T02 and T03 · Designer → Developer](handoffs/2026-12-21-T02-T03-designer-to-developer.md) · APPROVED.
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -16,8 +16,8 @@ See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each chang
 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|
-| T02 | M1 | Designer | Map sign-up, partner-first onboarding and settings | TODO | — |
-| T03 | M1 | Designer | Specify reminders, Bible reader and shared styles | TODO | — |
+| T02 | M1 | Designer | Map sign-up, partner-first onboarding and settings | APPROVED | [handoff](handoffs/2026-12-21-T02-T03-designer-to-developer.md) |
+| T03 | M1 | Designer | Specify reminders, Bible reader and shared styles | APPROVED | [handoff](handoffs/2026-12-21-T02-T03-designer-to-developer.md) |
 | T04 | M1 | Developer | Prepare Expo builds and Supabase access | TODO | — |
 | T05 | M1 | Developer | Implement accounts, profile and onboarding intent | TODO | — |
 | T06 | M1 | Developer | Bundle and check KJV and WEB assets | TODO | — |
