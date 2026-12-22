@@ -125,7 +125,21 @@ Roles: `architect`, `designer`, `developer`, `tester`, `quality`, `reporter`, `r
 
 ---
 
-## 8. Map of the repo
+## 8. Tool entry files (pointers only)
+
+Different AI tools look for instructions in different files. These files exist **only to point each tool to this AGENTS.md**. They must never contain rules of their own. If a rule changes, change it **here**.
+
+| Tool | Entry file |
+|---|---|
+| OpenAI Codex, Cursor, Windsurf, Zed, Amp and others | `AGENTS.md` (this file) |
+| Claude Code | [CLAUDE.md](CLAUDE.md) |
+| Gemini CLI | [GEMINI.md](GEMINI.md) |
+| GitHub Copilot | [.github/copilot-instructions.md](.github/copilot-instructions.md) |
+| Cursor (rules) | [.cursor/rules/agents.mdc](.cursor/rules/agents.mdc) |
+
+Using a tool that isn't listed? Start the session with: *"Read AGENTS.md first and follow it."*
+
+## 9. Map of the repo
 
 | Path | What's there |
 |---|---|

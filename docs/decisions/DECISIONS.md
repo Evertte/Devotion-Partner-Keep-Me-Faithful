@@ -32,6 +32,7 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D024 | 2026-12-21 | A **Release agent** commits and pushes to GitHub **only after the Owner approves** each gate; no force-pushes | Approved | Owner |
 | D025 | 2026-12-21 | Grace-period edge cases: a user in **several groups/pairs** is judged by **each one's own grace period**; **solo users have no grace period** (no one to alert, they just see their own streak and missed days) | Approved | Owner |
 | D026 | 2026-12-21 | **Progress and status are recorded** in `work/PROGRESS.md`: every agent logs start/finish/blocked/approved/pushed; the Reporter keeps the status box current; every gate gets a handoff and a report | Approved | Owner |
+| D027 | 2026-12-21 | Several AI tools will be used: **all rules live only in AGENTS.md**; CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md` and `.cursor/rules/agents.mdc` are **pointers only** | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
