@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T17–T24 · M2 development](reports/2026-12-22-T17-T24-development.md) · DONE after [Authority approval in round 2](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
-| **Next task** | Tester starts T25 · timing, credit, date closure and grace |
-| **Waiting on** | Tester to begin T25. |
-| **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `5ddcdfd` · M2 implementation on main after round 2 approval. |
+| **Current gate** | [T25–T26 · M2 testing](reports/2026-12-22-T25-T26-testing.md) · APPROVED by the [Authority in round 1](verdicts/2026-12-22-T25-T26-verdict.md) |
+| **Next task** | After Release, Quality starts T27 · M2 habit loop review |
+| **Waiting on** | Release to push the approved [M2 testing work](handoffs/2026-12-22-T25-T26-tester-to-quality.md). |
+| **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
+| **Last push** | `e1bee45` · T17–T24 marked DONE on main after M2 implementation commit `5ddcdfd`. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T24 DONE · T25–T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T24 DONE · T25–T26 APPROVED · T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -167,3 +167,12 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T17–T24 · Completed the [M2 development report](reports/2026-12-22-T17-T24-development.md). All eight tasks are APPROVED for Release. T25 follows the push.
 - 2026-12-22 · Release · T17–T24 · Started release checks after the Authority approved the M2 development handoff in round 2.
 - 2026-12-22 · Release · T17–T24 · Pushed `5ddcdfd` to main after round 2 Authority approval. All eight tasks marked DONE. T25 is next.
+- 2026-12-22 · Tester · T25 · Started independent checks of timed credit, date closure, retries and grace on e1bee45.
+- 2026-12-22 · Tester · T25 · Finished C1–C4 and G1 on PostgreSQL 19. All five independent cases and eleven prior database cases passed. Holding for joint handoff with T26.
+- 2026-12-22 · Tester · T26 · Started journal isolation, interrupted confirmation and rendered account and reader journeys.
+- 2026-12-22 · Tester · T25–T26 · Finished journal isolation, seven-day boundary and rendered recovery checks. 18 database cases, 27 rendered checks, 15 app tests, type-check and lint passed. Native and live checks remain open. [Joint handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T25–T26 · Started independent round 1 review of the M2 test plan, automated coverage and open manual checks.
+- 2026-12-22 · Authority · T25–T26 · [APPROVE, round 1](verdicts/2026-12-22-T25-T26-verdict.md). All 60 local cases, type-check and lint passed independently. D1–D6 and L1 stay open. Ready for Release.
+- 2026-12-22 · Reporter · T25–T26 · Started checking the M2 testing verdict, results and outstanding manual checks.
+- 2026-12-22 · Reporter · T25–T26 · Completed the [M2 testing report](reports/2026-12-22-T25-T26-testing.md). Both tasks are APPROVED for Release. T27 follows the push.
+- 2026-12-22 · Release · T25–T26 · Started release checks after the Authority approved M2 testing in round 1.

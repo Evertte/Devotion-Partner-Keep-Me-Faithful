@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M2 development · T17–T24 DONE. T25 is next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M2 testing · T25–T26 APPROVED. Release is next. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -46,6 +46,6 @@ See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role 
 | T22 | M2 | Developer | Show the personal streak and missed dates | DONE | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) · `5ddcdfd` |
 | T23 | M2 | Developer | Save optional reflections to the private journal | DONE | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) · `5ddcdfd` |
 | T24 | M2 | Developer | Calculate grace separately for each context | DONE | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) · `5ddcdfd` |
-| T25 | M2 | Tester | Verify timing, credit, date closure and grace | TODO | — |
-| T26 | M2 | Tester | Verify the full user flow and journal isolation | TODO | — |
+| T25 | M2 | Tester | Verify timing, credit, date closure and grace | APPROVED | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) |
+| T26 | M2 | Tester | Verify the full user flow and journal isolation | APPROVED | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) |
 | T27 | M2 | Quality | Review the M2 habit loop | TODO | — |

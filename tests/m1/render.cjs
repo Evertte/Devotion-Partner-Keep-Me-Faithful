@@ -255,6 +255,8 @@ function setup(t, os = 'android') {
     )
   const foreground = () => act(async () => events.forEach((fn) => fn('active')))
   const login = (id) => act(async () => authenticate(id))
-  return { mount, close, all, text, labels, field, fill, tap, radio, foreground, login }
+  const activity = (state) => act(async () => events.forEach((fn) => fn(state)))
+  const redraw = (Component) => act(async () => tree.update(React.createElement(Component)))
+  return { mount, activity, redraw, close, all, text, labels, field, fill, tap, radio, foreground, login }
 }
-module.exports = { setup, runtime, pending, profiles, settings, plan, Reader, storage }
+module.exports = { setup, runtime, pending, profiles, settings, plan, Launch, Reader, storage }
