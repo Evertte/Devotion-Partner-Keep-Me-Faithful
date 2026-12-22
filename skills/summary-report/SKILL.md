@@ -1,0 +1,29 @@
+---
+name: summary-report
+description: How the Reporter gathers every implementation, change, decision and problem across the team and reports it to the Owner in chat, ending with what the Owner needs to decide.
+---
+
+# Skill: Summary Report
+
+## Gather
+1. [work/BOARD.md](../../work/BOARD.md): status of every task
+2. Every file in `work/handoffs/` newer than the last report in `work/reports/`
+3. [docs/decisions/DECISIONS.md](../../docs/decisions/DECISIONS.md): every `Proposed` item
+4. Repo changes since the last report (`git log --oneline`, `git diff --stat`, if git is available)
+5. Test and quality results (`docs/testing/`, `docs/quality/`)
+
+## Write
+Use [templates/report.md](../../templates/report.md) and save it as `work/reports/YYYY-MM-DD-<phase>.md`. Then **post the same content in chat.**
+
+## Rules for the chat summary
+- **Lead with the gate:** what's waiting for approval, in one line.
+- **Plain language.** The Owner is the product lead; explain technical points briefly.
+- **Honest:** failed tests, skipped steps, delays and risks are stated plainly.
+- **Short:** fits on one screen. Link to files for detail.
+- **End with the decision**, exactly like this:
+
+  > **Your call:** reply `approve`, `change: <what>`, or `reject`.
+  > Open questions: 1) … 2) …
+
+## Recording the Owner's answer
+When the Owner replies, update the board status (`APPROVED` / `CHANGES_REQUESTED`), and add any decision they made to DECISIONS.md as `Approved`, dated, with "Owner" as the decider.
