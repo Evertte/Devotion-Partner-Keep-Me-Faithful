@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T25–T26 · M2 testing](reports/2026-12-22-T25-T26-testing.md) · APPROVED by the [Authority in round 1](verdicts/2026-12-22-T25-T26-verdict.md) |
-| **Next task** | After Release, Quality starts T27 · M2 habit loop review |
-| **Waiting on** | Release to push the approved [M2 testing work](handoffs/2026-12-22-T25-T26-tester-to-quality.md). |
+| **Current gate** | [T25–T26 · M2 testing](reports/2026-12-22-T25-T26-testing.md) · DONE after [Authority approval in round 1](verdicts/2026-12-22-T25-T26-verdict.md) |
+| **Next task** | Quality starts T27 · M2 habit loop review |
+| **Waiting on** | Quality to begin T27. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `e1bee45` · T17–T24 marked DONE on main after M2 implementation commit `5ddcdfd`. |
+| **Last push** | `866edfc` · M2 testing on main after round 1 approval. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T24 DONE · T25–T26 APPROVED · T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T26 DONE · T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -176,3 +176,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T25–T26 · Started checking the M2 testing verdict, results and outstanding manual checks.
 - 2026-12-22 · Reporter · T25–T26 · Completed the [M2 testing report](reports/2026-12-22-T25-T26-testing.md). Both tasks are APPROVED for Release. T27 follows the push.
 - 2026-12-22 · Release · T25–T26 · Started release checks after the Authority approved M2 testing in round 1.
+- 2026-12-22 · Release · T25–T26 · Pushed `866edfc` to main after Authority approval. Both tasks marked DONE. T27 is next.
