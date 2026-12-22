@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T04–T10 · Developer → Tester](reports/2026-12-21-T04-T10-development.md) · APPROVED |
-| **Next task** | After Release, Tester starts T11 · accounts, isolation and settings |
-| **Waiting on** | Release to commit and push the approved [M1 development work](handoffs/2026-12-21-T04-T10-developer-to-tester.md). |
+| **Current gate** | [T04–T10 · Developer → Tester](reports/2026-12-21-T04-T10-development.md) · DONE |
+| **Next task** | Tester starts T11 · accounts, isolation and settings |
+| **Waiting on** | Tester to begin T11. |
 | **Blockers** | Live account and policy checks need a configured Supabase environment. Device runs and reminder delivery checks need native builds. Xcode and the Android SDK are absent. |
-| **Last push** | `3911511` · T02 and T03 marked DONE after design commit `0f96b52`. Both verified on main. |
+| **Last push** | `a056e34` · T04–T10 M1 development work on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T03 DONE · T04–T10 APPROVED · Release pending |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T10 DONE · T11 next |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -85,3 +85,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T04–T10 · Started recording the Owner’s approval of the M1 development handoff.
 - 2026-12-22 · Reporter · T04–T10 · The Owner replied “approve”. Recorded all seven tasks as APPROVED on the board and milestone tracker for Release.
 - 2026-12-22 · Release · T04–T10 · Started checking the approved app, SQL migrations and M1 development records for release.
+- 2026-12-22 · Release · T04–T10 · Pushed `a056e34` to main. M1 app and migrations released. All seven tasks marked DONE.
