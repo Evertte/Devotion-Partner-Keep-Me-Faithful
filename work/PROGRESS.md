@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | None · T14 DONE, approved by the Authority ([verdict](verdicts/2026-12-22-T14-verdict.md)) |
-| **Next task** | T15–T16 · Designer · timed devotion, streaks, missed days and private journal |
-| **Waiting on** | Owner to start the autonomous loop ("run autonomous"). Mode: [CONTROL.md](CONTROL.md) = autonomous. |
+| **Current gate** | [T15–T16 · M2 design](reports/2026-12-22-T15-T16-design.md) · APPROVED by the [Authority](verdicts/2026-12-22-T15-T16-verdict.md) |
+| **Next task** | After Release, Developer starts T17 · M2 tables and access rules |
+| **Waiting on** | Release to push the approved M2 design in [autonomous mode](CONTROL.md). |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `cc03ef7` · T14 M2 plan, approved by the Authority. |
+| **Last push** | `d541ebe` · T14 marked DONE on main after M2 plan commit `cc03ef7`. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 DONE · T15–T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 DONE · T15–T16 APPROVED · T17–T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -129,3 +129,12 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Authority · T14 · APPROVE (round 1): M2 plan matches spec and decisions, all re-run checks pass, escalation scan clear. [Verdict](verdicts/2026-12-22-T14-verdict.md).
 - 2026-12-22 · Release · T14 · Pushed `cc03ef7` (approved by the Authority). T14 marked DONE.
 - 2026-12-22 · Reporter · T14 · First autonomous gate complete. Loop paused for the Owner to review the Authority's first verdict, as planned.
+- 2026-12-22 · Designer · T15 · Started Today, the silent suggestion and timed reading and prayer after T14.
+- 2026-12-22 · Designer · T15 · Finished timed reader flows, interruption and confirmation states for the joint M2 design handoff.
+- 2026-12-22 · Designer · T16 · Started personal streak, missed dates, optional reflection and private journal states.
+- 2026-12-22 · Designer · T16 · Finished the streak, missed dates and private journal. Checked 32 contrast pairs and 375-point layout arithmetic. [Joint T15–T16 handoff](handoffs/2026-12-22-T15-T16-designer-to-developer.md) is AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T15–T16 · Started independent review of the joint M2 design gate.
+- 2026-12-22 · Authority · T15–T16 · APPROVE in round 1. Both designs meet the M2 criteria and all documentation checks passed. [Verdict](verdicts/2026-12-22-T15-T16-verdict.md).
+- 2026-12-22 · Reporter · T15–T16 · Started the design gate report after the first-round Authority verdict.
+- 2026-12-22 · Reporter · T15–T16 · Completed the [M2 design report](reports/2026-12-22-T15-T16-design.md). Both tasks are APPROVED for Release. Developer starts T17 after the push.
+- 2026-12-22 · Release · T15–T16 · Started release checks for the M2 design after the first-round Authority approval.

@@ -1,6 +1,6 @@
 # Writing for Devotion Partner
 
-[M1 screens](SCREENS.md) · [Daily selection](../architecture/DATA_MODEL.md) · [Notification rules](../architecture/NOTIFICATIONS.md)
+[M1 and M2 screens](SCREENS.md) · [Daily selection](../architecture/DATA_MODEL.md) · [Notification rules](../architecture/NOTIFICATIONS.md)
 
 Speak like someone making room for a friend. Give a concrete invitation, allow a pause and leave the response to the reader. Avoid urgency, guilt, comparisons and promises about what God will do in exchange for completing a task. Keep app-written words visibly separate from Scripture. Never paraphrase a verse inside the reading itself.
 
@@ -54,6 +54,10 @@ For a future invitation, “Let’s each read the Bible and pray every day. We c
 | Permission denied | “Notifications are off. Your reading is still here.” | M1 Today |
 | Offline reading | “You’re offline. You can still read and pray.” | M1 Today and reader |
 | Quiet before prayer | “Would you like to silence your phone before you begin?” | M2 suggestion only |
+| First devotion | “Begin with a moment of Scripture and prayer.” | M2 Today |
+| Interrupted time | “Reconnect to continue from your last confirmed time.” | M2 paused timer |
+| Optional writing | “My journal · Only you can read this.” | M2 before Save |
+| Empty journal | “After a devotion, you can save a reflection here.” | M2 private journal |
 | Streak celebration | “Seven days of Scripture and prayer. Take a moment to give thanks.” | M2 confirmed seven-day streak |
 | Return after a miss | “Welcome back. There’s time to begin again today.” | M2 signed-in view |
 | Nudge | “Someone is cheering you on today.” | M3 generic push |
@@ -61,4 +65,4 @@ For a future invitation, “Let’s each read the Bible and pray every day. We c
 | Partner context | “{name} could use some encouragement. Send a nudge?” | M3 after permission and membership checks |
 | Solo invitation | “Faith grows better together. Invite a partner?” | M3 in-app prompt after seven days if still alone |
 
-M2 and M3 lines guide tone only. Keep names, missed dates, counts, private text and replies off the lock screen. Use simple verbs, offer a next step when something fails and avoid guilt, rankings or pressure to share.
+M3 lines guide tone only. Keep names, missed dates, counts, private text and replies off the lock screen. Use simple verbs, offer a next step when something fails and avoid guilt, rankings or pressure to share.

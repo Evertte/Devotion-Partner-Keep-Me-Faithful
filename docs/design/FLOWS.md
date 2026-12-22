@@ -1,4 +1,4 @@
-# M1 journeys · Devotion Partner
+# M1 and M2 journeys · Devotion Partner
 
 [T02 and T03](../architecture/TASKS-M1.md) · [Decisions](../decisions/DECISIONS.md) · [Screen key](SCREENS.md) · [Voice and starter readings](VOICE.md)
 
@@ -62,6 +62,29 @@ Show all three options together with no preselection. A choice grants no access 
 | Free reading | Choose edition, book and chapter locally. Move one chapter at a time or reopen the picker. Switching editions preserves the verse in view. Missing text leaves the original reference and edition in place. |
 | No verified account | Allow local Bible reading from 01, with no personal information shown. Back returns to the signed-out entry. Never treat local browsing as sign-in. |
 
-### Boundaries for later milestones
+## M2 · Reading and prayer
 
-[Session rules](../architecture/STREAKS.md) add an online timer, streak credit and optional reflections in M2. Preserve offline reading independently. M3 adds relationships, sharing and encouragement. Use the [privacy rules](../architecture/SECURITY.md) before showing another person's information. Neither milestone has live controls in this design.
+Follow [T15–T16](../architecture/TASKS-M2.md) and the [timing rules](../architecture/STREAKS.md). Opening the Bible always starts in browsing mode. Only an explicit timed start or return to a timed devotion can count.
+
+| Path | What happens |
+|---|---|
+| Manual | 06 Choose a passage → 08 choose KJV or WEB, book and chapter → 09 browse → Start devotion for the saved minutes. Ten manual minutes still means free reading. |
+| Recommended | 06 Read today’s passage → 08 choose translation if needed → 09 browse the dated passage, question and prayer points → Start devotion for 10 minutes. Choosing a different chapter opens ordinary browsing. |
+| Browse only | 01 offline Bible, 05 settings preview, an unrelated chapter on Recommended or an offline visit → 08/09 without a running timer. No time is added later. Reconnect and verify the account to enable a matching timed start from Today’s reader. |
+| New start | 09 → 10 silent suggestion unless suppressed → 11 timed reader. Wait for the signed-in server start, matching text and active session before counting. A retry reuses the start request. If another device started first, restore that session. |
+| Return | Back from 11 pauses and opens 06. Resume devotion restores 11 directly with the original goal, edition and reading, even after a settings change or restart. A foreground return to 11 resumes automatically after connection and server confirmation. Returning to 06 or browsing never runs the clock. |
+| Finish | 11 waits for the server. Retry the same finish after a lost reply. Only confirmation opens 12. A partial result restores 11 at the confirmed time. |
+
+### Two walkthroughs
+
+- **Five minutes.** Start with a chapter in WEB. After two confirmed minutes, lock the phone for ten. On return, read “3:00 left” once the session resumes. Read and pray for the three remaining minutes. A connection loss rolls the display back to confirmed progress. A gap over 30 seconds requires a fresh server baseline, with no credit for the gap.
+- **Recommended across midnight.** Start Tuesday at 23:57 in the setup zone with Tuesday’s KJV passage. At midnight keep Tuesday’s reading, question and prayer points in 11. Today and the next start use Wednesday’s plan. Ten confirmed minutes finish at 00:07 if uninterrupted. With no earlier Tuesday completion and Tuesday fully tracked, Tuesday closes missed and Wednesday starts at one. The same date rule applies to a finish exactly at 00:00.
+
+## M2 · A confirmed day and a private journal
+
+1. **06 Today** refreshes the signed-in person’s streak and closed missed dates on return and after confirmation. Use the fixed setup zone, including during travel. Begin with the later of first settings save and M2 activation. A finish that day counts. Otherwise the following full day is the first possible miss.
+2. **11 → 12** shows the server finish date. The first finish that day extends yesterday’s streak or starts at one. Finishing again can lead to a new reflection but adds no day. Retry returns the original result. An open date preserves yesterday’s streak. A closed missed day resets it to zero and invites a fresh start.
+3. **12 → Skip → 06** writes nothing. **12 → Save to journal → 13 → 06** saves only for the signed-in author. A failed save keeps the draft on screen. After a lost reply reconcile the same session before retrying. Saving, skipping or leaving never changes completion.
+4. **06 → My journal → 13** shows the author’s saved entries. There is no shared destination in M2. A partner or group selection in 02 is intent only. Never repost private entries. On sign-out or account change clear all personal views, drafts and timer state and ignore earlier replies. No private content goes to notifications or logs.
+
+Each person earns credit independently. Grace affects future alerts only. M2 has no relationship controls, nudges or partner alerts. See the [access rules](../architecture/SECURITY.md) for M3.

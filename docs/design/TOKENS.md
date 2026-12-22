@@ -1,4 +1,4 @@
-# M1 visual system
+# M1 and M2 visual system
 
 [Screen specifications](SCREENS.md) · [Voice](VOICE.md)
 
@@ -72,3 +72,13 @@ At 375 points wide, the standard column is 335. A padded Choice retains 271 for 
 At double text scale the 343-point column uses a 40/64 scripture style. Stack header actions, chapter links and labels. Place each radio indicator above its description if needed. A 60/76 title must wrap and push the body down. Never clip a button or cover the last prayer point. Keep the reference or first visible verse anchored on resizing. For one-handed use, keep reading actions near the bottom, give long chapters controls at both ends and provide Back through a labeled control as well as native navigation.
 
 These are dimensional and contrast checks. Verify 375-point width, 200% text, the largest supported accessibility setting, screen-reader order, dark mode and keyboard clearance on development builds in T11–T12.
+
+## M2 · Time and progress
+
+Reuse both palettes unchanged. **Timer** uses Reference in Ink for time remaining, Label for “Counting” or “Paused” and Detail for the goal. Use tabular digits where supported. Group these as one readable value on Canvas. Place interruption and recovery text in a Notice below. No ticking live region, flashing digits or motion. Keep the status in flow when large text or a short screen would obscure the passage. Use a full-width Action for starting or resuming and a Link for pausing.
+
+Use minutes and two-digit seconds, then “left”. For long values or increased type, wrap at unit boundaries as “{minutes} min” and “{seconds} sec left”. Announce full units, with singulars for one. Fit by growing vertically, never shrinking the text.
+
+**Streak** uses Label above a Reference count on Wash with 16 padding. Pair a decorative Leaf check with text for completion. Use ordinary Ink text for missed dates and Quiet for the welcome. No warning color for a missed day. A **journal entry** uses Detail for the date, Label for the reference and Body for the full text. Place 24 between entries. Keep the privacy line visible above the multiline Field.
+
+At 375 points, Action labels and Streak content have 303 points (335 − 32) or 311 at double scale (343 − 32). A full-column Field has 311 or 319 before borders. Give each component its own row. At 200% the 34/48 button label can use several lines. Stack Save, Skip and retry controls with 8 between targets and scroll them above the keyboard. Keep Date, goal, privacy line and long journal words wrappable. Preserve the 48-point Link and 52-point Action minimums in both themes. Verify actual wrapping and focus on both platforms in T26.
