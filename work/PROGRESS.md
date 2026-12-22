@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Phase** | Phase 1 · M2 habit loop planning |
-| **Current gate** | [T14 · Architect → Designer](reports/2026-12-22-T14-architecture.md) · AWAITING_APPROVAL |
-| **Next task** | After approval and Release, Designer starts T15–T16 · timed devotion, streaks, missed days and private journal |
-| **Waiting on** | Owner approval of the [M2 work plan](../docs/architecture/TASKS-M2.md). |
+| **Phase** | Phase 1 · M2 habit loop |
+| **Current gate** | None · T14 DONE, approved by the Authority ([verdict](verdicts/2026-12-22-T14-verdict.md)) |
+| **Next task** | T15–T16 · Designer · timed devotion, streaks, missed days and private journal |
+| **Waiting on** | Owner to start the autonomous loop ("run autonomous"). Mode: [CONTROL.md](CONTROL.md) = autonomous. |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `ca6b08e` · T13 marked DONE after M1 Quality review and fixes in `a71fac4`. Both verified on main. |
+| **Last push** | `cc03ef7` · T14 M2 plan, approved by the Authority. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 AWAITING_APPROVAL · T15–T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 DONE · T15–T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -127,3 +127,5 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T14 · Completed the [M2 architecture report](reports/2026-12-22-T14-architecture.md). T14 is AWAITING_APPROVAL. M1 frontend code is on main with D1–D4 still open. M2 design and development have not started.
 - 2026-12-22 · Owner · — · Automated Authority and autonomous mode approved (D036). Always escalated: scope/new decisions, money and accounts, privacy/security rules, publishing. Governance pushed `c57d827`.
 - 2026-12-22 · Authority · T14 · APPROVE (round 1): M2 plan matches spec and decisions, all re-run checks pass, escalation scan clear. [Verdict](verdicts/2026-12-22-T14-verdict.md).
+- 2026-12-22 · Release · T14 · Pushed `cc03ef7` (approved by the Authority). T14 marked DONE.
+- 2026-12-22 · Reporter · T14 · First autonomous gate complete. Loop paused for the Owner to review the Authority's first verdict, as planned.

@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** T14 · M2 architecture APPROVED by the Authority ([verdict](verdicts/2026-12-22-T14-verdict.md)); Release pushing.
+**Current gate:** None. T14 DONE (approved by the Authority). Next: T15–T16 Designer. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -35,7 +35,7 @@ See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role 
 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|
-| T14 | M2 | Architect | Plan the daily devotion, private journal, streaks and grace rules | APPROVED | [handoff](handoffs/2026-12-22-T14-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T14-verdict.md) |
+| T14 | M2 | Architect | Plan the daily devotion, private journal, streaks and grace rules | DONE | [handoff](handoffs/2026-12-22-T14-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T14-verdict.md) · `cc03ef7` |
 | T15 | M2 | Designer | Map Today and the timed devotion | TODO | — |
 | T16 | M2 | Designer | Design streaks, missed days and the private journal | TODO | — |
 | T17 | M2 | Developer | Add the M2 tables and access rules | TODO | — |
