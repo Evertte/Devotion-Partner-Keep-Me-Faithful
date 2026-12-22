@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T02 and T03 · Designer → Developer](reports/2026-12-21-T02-T03-design.md) · DONE |
-| **Next task** | Developer starts T04 · Expo builds and Supabase access |
-| **Waiting on** | Developer to begin T04. |
-| **Blockers** | None. Device checks and verification against both bundled Bible editions remain pending. |
-| **Last push** | `0f96b52` · T02/T03 revised design and architecture on main. |
+| **Current gate** | [T04–T10 · Developer → Tester](reports/2026-12-21-T04-T10-development.md) · APPROVED |
+| **Next task** | After Release, Tester starts T11 · accounts, isolation and settings |
+| **Waiting on** | Release to commit and push the approved [M1 development work](handoffs/2026-12-21-T04-T10-developer-to-tester.md). |
+| **Blockers** | Live account and policy checks need a configured Supabase environment. Device runs and reminder delivery checks need native builds. Xcode and the Android SDK are absent. |
+| **Last push** | `3911511` · T02 and T03 marked DONE after design commit `0f96b52`. Both verified on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T03 DONE · T04 next |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T03 DONE · T04–T10 APPROVED · Release pending |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -70,3 +70,18 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Reporter · T02/T03 · The Owner replied “approve” to the revised handoff including the [seven-day Psalms reading plan](../docs/design/VOICE.md). Recorded both tasks as APPROVED for Release.
 - 2026-12-21 · Release · T02/T03 · Started release checks for the revised M1 design and architecture.
 - 2026-12-21 · Release · T02/T03 · Pushed `0f96b52` to main. Revised M1 design and architecture released. Both tasks marked DONE.
+- 2026-12-21 · Developer · T04 · Started the Expo development build shell and Supabase configuration checks.
+- 2026-12-21 · Developer · T05 · Expo Metro started on localhost for T04. Began account, profile and onboarding work. Native tooling is absent.
+- 2026-12-21 · Developer · T06 · Started preparing KJV and WEB with provenance and chapter verification while the account flow awaits integration.
+- 2026-12-21 · Developer · T07 · Verified T06 chapter inventories for both editions. Started local book, chapter and translation navigation.
+- 2026-12-21 · Developer · T08 · Finished the T07 local reader and began the offline daily plan and server catalog.
+- 2026-12-21 · Developer · T09 · Started the protected settings command and editable daily goal screens. T08 catalog and seed are ready for integration.
+- 2026-12-21 · Developer · T10 · Started reminder scheduling and foreground reconciliation. Daily settings and the starter plan are integrated with the catalog.
+- 2026-12-21 · Developer · T04–T05 · Integrated Expo Router, account restore, verification, onboarding and profile flows. Both native projects and bundles generated. Live authentication and device runs remain unverified.
+- 2026-12-21 · Developer · T06–T09 · Finished local Bible, seven readings and daily settings. Verified all 62,200 nonempty source verses and four migrations on temporary PostgreSQL.
+- 2026-12-21 · Developer · T10 · Finished local reminders and integration checks. Type-check, lint and 10 tests passed. [M1 handoff](handoffs/2026-12-21-T04-T10-developer-to-tester.md) is AWAITING_APPROVAL. Real device delivery remains untested.
+- 2026-12-21 · Reporter · T04–T10 · Started reviewing the M1 development handoff. Verified T02 and T03 commits `0f96b52` and `3911511` on main.
+- 2026-12-21 · Reporter · T04–T10 · Completed the [M1 development report](reports/2026-12-21-T04-T10-development.md). All seven tasks are AWAITING_APPROVAL. Live Supabase and native device checks remain open.
+- 2026-12-22 · Reporter · T04–T10 · Started recording the Owner’s approval of the M1 development handoff.
+- 2026-12-22 · Reporter · T04–T10 · The Owner replied “approve”. Recorded all seven tasks as APPROVED on the board and milestone tracker for Release.
+- 2026-12-22 · Release · T04–T10 · Started checking the approved app, SQL migrations and M1 development records for release.

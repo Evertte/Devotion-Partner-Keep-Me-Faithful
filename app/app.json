@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Devotion Partner: Keep Me Faithful",
+    "slug": "devotion-partner",
+    "version": "1.0.0",
+    "scheme": "devotionpartner",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "com.evertte.devotionpartner" },
+    "android": { "package": "com.evertte.devotionpartner" },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "expo-secure-store",
+      "expo-notifications",
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}
