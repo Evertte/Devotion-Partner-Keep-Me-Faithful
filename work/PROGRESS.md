@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T02 and T03 · Designer → Developer](reports/2026-12-21-T02-T03-design.md) · APPROVED |
-| **Next task** | After Release, Developer starts T04 · Expo builds and Supabase access |
-| **Waiting on** | Release to commit and push the approved design and architecture revisions. |
+| **Current gate** | [T02 and T03 · Designer → Developer](reports/2026-12-21-T02-T03-design.md) · DONE |
+| **Next task** | Developer starts T04 · Expo builds and Supabase access |
+| **Waiting on** | Developer to begin T04. |
 | **Blockers** | None. Device checks and verification against both bundled Bible editions remain pending. |
-| **Last push** | `6898639` · T01 marked DONE after architecture commit `22010eb`. Both verified on main. |
+| **Last push** | `0f96b52` · T02/T03 revised design and architecture on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01 DONE · T02 and T03 APPROVED · Release pending |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T03 DONE · T04 next |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -69,3 +69,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Reporter · T02/T03 · Started recording the Owner’s approval of the revised M1 design gate.
 - 2026-12-21 · Reporter · T02/T03 · The Owner replied “approve” to the revised handoff including the [seven-day Psalms reading plan](../docs/design/VOICE.md). Recorded both tasks as APPROVED for Release.
 - 2026-12-21 · Release · T02/T03 · Started release checks for the revised M1 design and architecture.
+- 2026-12-21 · Release · T02/T03 · Pushed `0f96b52` to main. Revised M1 design and architecture released. Both tasks marked DONE.
