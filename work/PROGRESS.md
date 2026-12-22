@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T13 · Quality → Owner](reports/2026-12-22-T13-quality.md) · DONE |
-| **Next task** | Architect planning for M2. |
-| **Waiting on** | No active gate. [M1 review](../docs/quality/REVIEW-M1.md) closed with notes. |
+| **Phase** | Phase 1 · M2 habit loop planning |
+| **Current gate** | [T14 · Architect → Designer](reports/2026-12-22-T14-architecture.md) · AWAITING_APPROVAL |
+| **Next task** | After approval and Release, Designer starts T15–T16 · timed devotion, streaks, missed days and private journal |
+| **Waiting on** | Owner approval of the [M2 work plan](../docs/architecture/TASKS-M2.md). |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `a71fac4` · T13 Quality review and three fixes on main. |
+| **Last push** | `ca6b08e` · T13 marked DONE after M1 Quality review and fixes in `a71fac4`. Both verified on main. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 AWAITING_APPROVAL · T15–T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -121,3 +121,9 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T13 · The Owner replied “approve”. Recorded T13 as APPROVED for Release. Manual checks D1–D4 remain open before rollout.
 - 2026-12-22 · Release · T13 · Started release checks for the approved M1 Quality review, three fixes and regression tests.
 - 2026-12-22 · Release · T13 · Pushed `a71fac4` to main. T13 marked DONE. M1 closed with notes, with D1–D4 still open before rollout.
+- 2026-12-22 · Architect · T14 · Started the M2 task breakdown after T13 closed. Carry forward D1–D4 and the Owner’s deferral of live Supabase setup.
+- 2026-12-22 · Architect · T14 · Finished the [M2 plan](../docs/architecture/TASKS-M2.md). Verified board alignment, dependency order and local links. [T14 handoff](handoffs/2026-12-22-T14-architect-to-designer.md) is AWAITING_APPROVAL. T15–T27 remain TODO.
+- 2026-12-22 · Reporter · T14 · Started checking the M2 handoff, M1 frontend status and outstanding verification.
+- 2026-12-22 · Reporter · T14 · Completed the [M2 architecture report](reports/2026-12-22-T14-architecture.md). T14 is AWAITING_APPROVAL. M1 frontend code is on main with D1–D4 still open. M2 design and development have not started.
+- 2026-12-22 · Owner · — · Automated Authority and autonomous mode approved (D036). Always escalated: scope/new decisions, money and accounts, privacy/security rules, publishing. Governance pushed `c57d827`.
+- 2026-12-22 · Authority · T14 · APPROVE (round 1): M2 plan matches spec and decisions, all re-run checks pass, escalation scan clear. [Verdict](verdicts/2026-12-22-T14-verdict.md).

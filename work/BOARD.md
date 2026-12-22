@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** None. T13 is DONE and M1 is closed with notes.
+**Current gate:** T14 · M2 architecture APPROVED by the Authority ([verdict](verdicts/2026-12-22-T14-verdict.md)); Release pushing.
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -28,3 +28,24 @@ See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each chang
 | T11 | M1 | Tester | Verify accounts, isolation and settings | DONE | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) · `2921208` |
 | T12 | M1 | Tester | Check offline reading and reminders on both platforms | DONE | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) · `2921208` |
 | T13 | M1 | Quality | Review M1 against the spec and gate criteria | DONE | [handoff](handoffs/2026-12-22-T13-quality-to-owner.md) · `a71fac4` |
+
+## M2 queue
+
+See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role hands off its tasks together for Owner approval and Release.
+
+| ID | Milestone | Role | Task | Status | Handoff |
+|---|---|---|---|---|---|
+| T14 | M2 | Architect | Plan the daily devotion, private journal, streaks and grace rules | APPROVED | [handoff](handoffs/2026-12-22-T14-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T14-verdict.md) |
+| T15 | M2 | Designer | Map Today and the timed devotion | TODO | — |
+| T16 | M2 | Designer | Design streaks, missed days and the private journal | TODO | — |
+| T17 | M2 | Developer | Add the M2 tables and access rules | TODO | — |
+| T18 | M2 | Developer | Open and close each person’s calendar | TODO | — |
+| T19 | M2 | Developer | Validate active time and award completion | TODO | — |
+| T20 | M2 | Developer | Connect the foreground timer to session commands | TODO | — |
+| T21 | M2 | Developer | Connect Today, the silent suggestion and the reader | TODO | — |
+| T22 | M2 | Developer | Show the personal streak and missed dates | TODO | — |
+| T23 | M2 | Developer | Save optional reflections to the private journal | TODO | — |
+| T24 | M2 | Developer | Calculate grace separately for each context | TODO | — |
+| T25 | M2 | Tester | Verify timing, credit, date closure and grace | TODO | — |
+| T26 | M2 | Tester | Verify the full user flow and journal isolation | TODO | — |
+| T27 | M2 | Quality | Review the M2 habit loop | TODO | — |

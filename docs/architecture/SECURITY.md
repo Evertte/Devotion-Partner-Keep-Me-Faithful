@@ -24,7 +24,7 @@ Enable RLS in the creating migration on **every app table**, including internal 
 | `profiles` | Self | Self | Self, name and intent only | — | Friends and room lookups expose names only. |
 | `plans` | Published starter | — | — | — | Publisher creates and updates catalog. |
 | `plan_days` | Published parent | — | — | — | Publisher inserts and revises content before publication. Preserve referenced versions. |
-| `devotion_settings` | Self | — | — | — | Save command creates or edits own settings, validates plan, zone and minutes. Only the prompt command records its display. The first save fixes the zone. |
+| `devotion_settings` | Self | — | — | — | Save command creates or edits own settings, validates plan, zone and minutes. In M2 the caller can suppress their own silent suggestion. Other settings edits preserve that choice. Only the M3 solo prompt command records its display. The first save fixes the zone. |
 | `sessions` | Self | — | — | — | Start, tick, pause, resume and finish commands change only the caller's active session. |
 | `devotion_days` | Self | — | — | — | Worker and finish transaction open, credit and close dates. Friends receive missed dates only. |
 | `streaks` | Self | — | — | — | Same transactions insert and recalculate totals. Friends receive current count only. |
