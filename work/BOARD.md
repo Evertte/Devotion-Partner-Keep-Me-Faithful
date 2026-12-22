@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** T15–T16 DONE. Developer starts T17 next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M2 development · T17–T24 APPROVED. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -38,14 +38,14 @@ See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role 
 | T14 | M2 | Architect | Plan the daily devotion, private journal, streaks and grace rules | DONE | [handoff](handoffs/2026-12-22-T14-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T14-verdict.md) · `cc03ef7` |
 | T15 | M2 | Designer | Map Today and the timed devotion | DONE | [handoff](handoffs/2026-12-22-T15-T16-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T15-T16-verdict.md) · `5fb625b` |
 | T16 | M2 | Designer | Design streaks, missed days and the private journal | DONE | [handoff](handoffs/2026-12-22-T15-T16-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T15-T16-verdict.md) · `5fb625b` |
-| T17 | M2 | Developer | Add the M2 tables and access rules | TODO | — |
-| T18 | M2 | Developer | Open and close each person’s calendar | TODO | — |
-| T19 | M2 | Developer | Validate active time and award completion | TODO | — |
-| T20 | M2 | Developer | Connect the foreground timer to session commands | TODO | — |
-| T21 | M2 | Developer | Connect Today, the silent suggestion and the reader | TODO | — |
-| T22 | M2 | Developer | Show the personal streak and missed dates | TODO | — |
-| T23 | M2 | Developer | Save optional reflections to the private journal | TODO | — |
-| T24 | M2 | Developer | Calculate grace separately for each context | TODO | — |
+| T17 | M2 | Developer | Add the M2 tables and access rules | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T18 | M2 | Developer | Open and close each person’s calendar | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T19 | M2 | Developer | Validate active time and award completion | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T20 | M2 | Developer | Connect the foreground timer to session commands | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T21 | M2 | Developer | Connect Today, the silent suggestion and the reader | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T22 | M2 | Developer | Show the personal streak and missed dates | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T23 | M2 | Developer | Save optional reflections to the private journal | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| T24 | M2 | Developer | Calculate grace separately for each context | APPROVED | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
 | T25 | M2 | Tester | Verify timing, credit, date closure and grace | TODO | — |
 | T26 | M2 | Tester | Verify the full user flow and journal isolation | TODO | — |
 | T27 | M2 | Quality | Review the M2 habit loop | TODO | — |

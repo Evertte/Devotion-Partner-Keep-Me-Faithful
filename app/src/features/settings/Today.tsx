@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { Progress, MissedDays } from '../streaks/Progress'
+import { Journal } from '../journal/Journal'
 import { useRouter } from 'expo-router'
 import { Page, Copy, Action, Group, Notice } from '../../ui/components'
 import type { Settings } from '../../data/client'
@@ -26,6 +29,12 @@ export function Today({
     date = useLocalDay(settings.zone)
   const plan = settings.plan_id === starter.id ? daily(date) : null
   const n = settings.minutes
+  const [journal, showJournal] = useState(false)
+  const id = settings.user_id
+  if (journal)
+    return (
+      <Journal id={id} zone={settings.zone} offline={offline} back={() => showJournal(false)} />
+    )
   return (
     <Page
       title="Today"
@@ -41,6 +50,7 @@ export function Today({
           dateStyle: 'full',
         })}
       </Copy>
+      <Progress id={id} offline={offline} date={date} />
       <Group>
         {plan ? (
           <>
@@ -75,7 +85,14 @@ export function Today({
         </Action>
       </Group>
       {offline && <Copy tone="quiet">You’re offline. You can still read and pray.</Copy>}
+      {offline && (
+        <Copy tone="quiet">Connect to the internet to count time toward your streak.</Copy>
+      )}
+      <Action link onPress={() => showJournal(true)}>
+        My journal
+      </Action>
       <ReminderPanel state={reminder} settings={settings} edit={edit} retry={retry} />
+      <MissedDays id={id} offline={offline} date={date} />
     </Page>
   )
 }

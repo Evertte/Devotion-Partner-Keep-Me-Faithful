@@ -3,12 +3,51 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      devotion_days: {
+        Row: {
+          closed_at: string | null
+          closes_at: string
+          local_day: string
+          opens_at: string
+          session_id: string | null
+          user_id: string
+          zone: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          closes_at: string
+          local_day: string
+          opens_at: string
+          session_id?: string | null
+          user_id: string
+          zone: string
+        }
+        Update: {
+          closed_at?: string | null
+          closes_at?: string
+          local_day?: string
+          opens_at?: string
+          session_id?: string | null
+          user_id?: string
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'devotion_days_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'sessions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       devotion_settings: {
         Row: {
           created_at: string
           local_time: string
           minutes: number | null
           plan_id: string | null
+          suppress_silent: boolean
           updated_at: string
           user_id: string
           zone: string
@@ -19,6 +58,7 @@ export type Database = {
           local_time: string
           minutes?: number | null
           plan_id?: string | null
+          suppress_silent?: boolean
           updated_at?: string
           user_id: string
           zone: string
@@ -28,6 +68,7 @@ export type Database = {
           local_time?: string
           minutes?: number | null
           plan_id?: string | null
+          suppress_silent?: boolean
           updated_at?: string
           user_id?: string
           zone?: string
@@ -129,11 +170,154 @@ export type Database = {
         }
         Relationships: []
       }
+      reflections: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          session_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'reflections_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'sessions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      sessions: {
+        Row: {
+          active_s: number
+          finished_at: string | null
+          id: string
+          last_tick: string | null
+          passage: string
+          plan_day_id: string | null
+          request_id: string
+          started_at: string
+          state: string
+          target_s: number
+          tick_seq: number
+          translation: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_s?: number
+          finished_at?: string | null
+          id?: string
+          last_tick?: string | null
+          passage: string
+          plan_day_id?: string | null
+          request_id: string
+          started_at?: string
+          state?: string
+          target_s: number
+          tick_seq?: number
+          translation: string
+          user_id: string
+        }
+        Update: {
+          active_s?: number
+          finished_at?: string | null
+          id?: string
+          last_tick?: string | null
+          passage?: string
+          plan_day_id?: string | null
+          request_id?: string
+          started_at?: string
+          state?: string
+          target_s?: number
+          tick_seq?: number
+          translation?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sessions_plan_day_id_fkey'
+            columns: ['plan_day_id']
+            referencedRelation: 'plan_days'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      streaks: {
+        Row: {
+          consecutive_misses: number
+          current_days: number
+          last_complete: string | null
+          through_day: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consecutive_misses?: number
+          current_days?: number
+          last_complete?: string | null
+          through_day?: string | null
+          user_id: string
+        }
+        Update: {
+          consecutive_misses?: number
+          current_days?: number
+          last_complete?: string | null
+          through_day?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      advance_devotion: {
+        Args: {
+          p_action: string
+          p_elapsed_s: number
+          p_last_tick?: string
+          p_session_id: string
+          p_tick_seq: number
+        }
+        Returns: {
+          active_s: number
+          finished_at: string | null
+          id: string
+          last_tick: string | null
+          passage: string
+          plan_day_id: string | null
+          request_id: string
+          started_at: string
+          state: string
+          target_s: number
+          tick_seq: number
+          translation: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'sessions'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       save_devotion_settings: {
         Args: {
           p_local_time: string
@@ -146,6 +330,54 @@ export type Database = {
           local_time: string
           minutes: number | null
           plan_id: string | null
+          suppress_silent: boolean
+          updated_at: string
+          user_id: string
+          zone: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'devotion_settings'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      save_reflection: {
+        Args: { p_body: string; p_session_id: string }
+        Returns: boolean
+      }
+      start_devotion: {
+        Args: { p_passage: string; p_request_id: string; p_translation: string }
+        Returns: {
+          active_s: number
+          finished_at: string | null
+          id: string
+          last_tick: string | null
+          passage: string
+          plan_day_id: string | null
+          request_id: string
+          started_at: string
+          state: string
+          target_s: number
+          tick_seq: number
+          translation: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'sessions'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      suppress_silent_suggestion: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          local_time: string
+          minutes: number | null
+          plan_id: string | null
+          suppress_silent: boolean
           updated_at: string
           user_id: string
           zone: string
@@ -190,10 +422,8 @@ export type Tables<
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] &
-        DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] &
-        DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R

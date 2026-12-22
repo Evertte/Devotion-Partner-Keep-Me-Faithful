@@ -5,6 +5,7 @@ import { useNetInfo } from '@react-native-community/netinfo'
 import type { User } from '@supabase/supabase-js'
 import * as N from 'expo-notifications'
 import { supabase } from '../data/client'
+import { forgetFinish } from '../features/session/api'
 import { pendingChoice, storage } from '../data/storage'
 import { Page, Copy, Recovery } from '../ui/components'
 import { Account } from '../features/account/Account'
@@ -38,6 +39,7 @@ export default function Launch() {
       if (previous && previous !== next?.id) {
         void syncReminder(null)
         void storage.removeItem('setup.' + previous).catch(() => {})
+        void forgetFinish(previous).catch(() => {})
         void pendingChoice.clear(previous).catch(() => {})
         if (router.canGoBack()) router.dismissTo('/')
       } else if (!next) void syncReminder(null)

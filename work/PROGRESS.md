@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T15–T16 · M2 design](reports/2026-12-22-T15-T16-design.md) · DONE after [Authority approval](verdicts/2026-12-22-T15-T16-verdict.md) |
-| **Next task** | Developer starts T17 · M2 tables and access rules |
-| **Waiting on** | Developer to begin T17 in [autonomous mode](CONTROL.md). |
+| **Current gate** | [T17–T24 · M2 development](reports/2026-12-22-T17-T24-development.md) · APPROVED by the [Authority in round 2](verdicts/2026-12-22-T17-T24-verdict-round-2.md) |
+| **Next task** | After Release, Tester starts T25 · timing, credit, date closure and grace |
+| **Waiting on** | Release to push the approved [M2 development work](handoffs/2026-12-22-T17-T24-developer-to-tester.md). |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `5fb625b` · M2 design on main after Authority approval. |
+| **Last push** | `7173acd` · T15–T16 marked DONE on main after M2 design commit `5fb625b`. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T16 DONE · T17–T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T16 DONE · T17–T24 APPROVED · T25–T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -139,3 +139,30 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T15–T16 · Completed the [M2 design report](reports/2026-12-22-T15-T16-design.md). Both tasks are APPROVED for Release. Developer starts T17 after the push.
 - 2026-12-22 · Release · T15–T16 · Started release checks for the M2 design after the first-round Authority approval.
 - 2026-12-22 · Release · T15–T16 · Pushed `5fb625b` to main after Authority approval. Both design tasks marked DONE. T17 is next.
+- 2026-12-22 · Developer · T17 · Started owner-only tables, silent preference and local access checks after the design release.
+- 2026-12-22 · Developer · T18 · Applied the T17 migration locally and regenerated client types. Started setup dates, scheduled closure and streak rebuilding.
+- 2026-12-22 · Developer · T19 · Applied the calendar migration locally. Started session commands and atomic completion under the settings lock.
+- 2026-12-22 · Developer · T24 · Started fixture-only eligibility after implementing the session commands. Local calendar, timer and journal verification continues.
+- 2026-12-22 · Developer · T20 · Started foreground timing against the T19 command contract, including pause, lost replies and reconnect.
+- 2026-12-22 · Developer · T20 · Finished the timer controller and session adapter. Three simulated clock cases passed for interruptions, manual pause, reconnect and uncertain finish.
+- 2026-12-22 · Developer · T21 · Started reader entry, silent suggestion, timed passage and prayer, and recovery.
+- 2026-12-22 · Developer · T21 · Connected reader start and restore with account-scoped pending finish recovery. Completion and journal follow in T23.
+- 2026-12-22 · Developer · T22 · Started confirmed streak, missed dates and pending or paused session actions on Today.
+- 2026-12-22 · Developer · T22 · Added confirmed Today status, date history and a route to resume from the server snapshot.
+- 2026-12-22 · Developer · T23 · Started optional reflection, retry reconciliation and private journal display.
+- 2026-12-22 · Developer · T17 · Finished migrations and regenerated client types. Local anonymous and two-account checks passed for settings, sessions, streaks, dates and the private journal.
+- 2026-12-22 · Developer · T18 · Finished the calendar worker. Verified M1 activation, missed dates, catch-up, rebuild, skipped and repeated midnight, and 23- and 25-hour windows. The embedded database runs the worker directly. The live schedule remains unverified.
+- 2026-12-22 · Developer · T19 · Finished command checks for snapshots, elapsed-time limits, interruption, stale acknowledgements, competing starts, two finishes racing the worker and full-range M1 minute conversion. The private reflection command also passed retry and cross-account checks.
+- 2026-12-22 · Developer · T24 · Finished fixture-only grace checks for agreed pairs, groups, trios, simultaneous contexts, rule and assignment changes, reset and solo. All local M1 and M2 database checks passed for the joint handoff.
+- 2026-12-22 · Developer · T23 · Finished the private journal and M2 integration checks. 14 app tests, 17 simulated screen checks, 11 named database cases, type-check, lint and both platform exports passed. [T17–T24](handoffs/2026-12-22-T17-T24-developer-to-tester.md) AWAITING_APPROVAL for independent review.
+- 2026-12-22 · Authority · T17–T24 · Started independent round 1 review of the M2 implementation and local checks.
+- 2026-12-22 · Authority · T17–T24 · [CHANGES, round 1](verdicts/2026-12-22-T17-T24-verdict.md). Developer to fix partial finish recovery, stale Today state and offline guidance before Release.
+- 2026-12-22 · Reporter · T17–T24 · Started recording the first-round Authority findings and local verification results.
+- 2026-12-22 · Reporter · T17–T24 · Completed the [round 1 report](reports/2026-12-22-T17-T24-development-round-1.md). Three corrections remain with Developer. No escalation.
+- 2026-12-22 · Developer · T17–T24 · Began round 2 fixes for partial finish recovery, failed refreshes and offline credit guidance.
+- 2026-12-22 · Developer · T17–T24 · Returned for round 2 after correcting all three Authority findings. Four rendered recovery cases, 15 app tests, 17 prior simulations, type-check, lint and both exports passed.
+- 2026-12-22 · Authority · T17–T24 · Started round 2 to verify the three corrections and repeat gate checks.
+- 2026-12-22 · Authority · T17–T24 · [APPROVE, round 2](verdicts/2026-12-22-T17-T24-verdict-round-2.md). All three corrections verified. Local tests and both platform exports passed. Ready for Release.
+- 2026-12-22 · Reporter · T17–T24 · Started the final development report after the round 2 Authority verdict.
+- 2026-12-22 · Reporter · T17–T24 · Completed the [M2 development report](reports/2026-12-22-T17-T24-development.md). All eight tasks are APPROVED for Release. T25 follows the push.
+- 2026-12-22 · Release · T17–T24 · Started release checks after the Authority approved the M2 development handoff in round 2.

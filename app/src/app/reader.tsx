@@ -21,15 +21,19 @@ import {
 import { Editions, Reading } from '../features/bible/Reading'
 import { daily } from '../features/plans/daily'
 
+import { Devotion, StartBlock, type Entry } from '../features/session/Devotion'
+
 type Selection = { edition: Edition; passage: Passage; guided: boolean }
 type OpenReading = Selection & { rows: ReturnType<typeof read> }
 type Mode = 'read' | 'choose' | 'book' | 'chapter' | 'edition'
 export default function Reader() {
   const router = useRouter()
-  const { date, edition, from } = useLocalSearchParams<{
+  const [entry, enter] = useState<Entry>()
+  const { date, edition, from, resume } = useLocalSearchParams<{
     date?: string
     edition?: string
     from?: string
+    resume?: string
   }>()
   const plan = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? daily(date) : null
   const original = edition === 'KJV' || edition === 'WEB' ? edition : undefined
@@ -53,6 +57,8 @@ export default function Reader() {
     restore = useRef<number | null>(null)
   const { fontScale, width } = useWindowDimensions()
   const info = useNetInfo()
+  const offline = info.isConnected === false || info.isInternetReachable === false
+  const timed = !!entry || (from === 'Today' && resume === 'yes')
   const selected = catalog.find((b) => b.id === book)
   function change(next: Mode) {
     setError('')
@@ -68,6 +74,7 @@ export default function Reader() {
     else router.replace('/')
   }
   useEffect(() => {
+    if (timed) return
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       back()
       return true
@@ -106,6 +113,7 @@ export default function Reader() {
     change('read')
     AccessibilityInfo.announceForAccessibility(reference(p) + ', ' + editions[edition])
   }
+  if (timed) return <Devotion entry={entry} offline={offline} cancel={() => enter(undefined)} />
   if (mode === 'book' || mode === 'chapter') {
     const items =
       mode === 'book'
@@ -210,8 +218,18 @@ export default function Reader() {
             Choose a passage
           </Action>
         </Group>
-        {info.isConnected === false && (
-          <Copy tone="quiet">You’re offline. You can still read and pray.</Copy>
+        {current.rows && (
+          <StartBlock
+            eligible={from === 'Today' && !offline}
+            guided={guided}
+            edition={active}
+            passage={reference(p)}
+            open={enter}
+          />
+        )}
+        {offline && <Copy tone="quiet">You’re offline. You can still read and pray.</Copy>}
+        {offline && (from === 'Today' || from === 'Daily devotion') && (
+          <Copy tone="quiet">Connect to the internet to count time toward your streak.</Copy>
         )}
         {controls}
         <ErrorText
