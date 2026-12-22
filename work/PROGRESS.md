@@ -39,3 +39,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Reporter · T00 · Phase 0 report written: [work/reports/2026-12-21-phase0-setup.md](reports/2026-12-21-phase0-setup.md). T00 handoff to the Architect written.
 - 2026-12-21 · Release · T00 · Pushed `702e16b`: progress log, Phase 0 handoff and report, D025–D026.
 - 2026-12-21 · Owner · — · Multiple AI tools will be used; tool entry files (CLAUDE.md, GEMINI.md, Copilot, Cursor) are pointers to AGENTS.md only (D027).
+- 2026-12-21 · Release · — · Pushed `44aa8da`: tool entry pointers (D027).
