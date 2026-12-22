@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect, type ComponentRef } from 'react'
+import { AccessibilityInfo, type Pressable } from 'react-native'
 import { Progress, MissedDays } from '../streaks/Progress'
 import { Journal } from '../journal/Journal'
 import { useRouter } from 'expo-router'
@@ -30,6 +31,16 @@ export function Today({
   const plan = settings.plan_id === starter.id ? daily(date) : null
   const n = settings.minutes
   const [journal, showJournal] = useState(false)
+  const journalLink = useRef<ComponentRef<typeof Pressable>>(null)
+  const returning = useRef(false)
+  useEffect(() => {
+    if (journal || !returning.current) return
+    returning.current = false
+    requestAnimationFrame(() => {
+      if (journalLink.current)
+        AccessibilityInfo.sendAccessibilityEvent(journalLink.current, 'focus')
+    })
+  }, [journal])
   const id = settings.user_id
   if (journal)
     return (
@@ -88,7 +99,14 @@ export function Today({
       {offline && (
         <Copy tone="quiet">Connect to the internet to count time toward your streak.</Copy>
       )}
-      <Action link onPress={() => showJournal(true)}>
+      <Action
+        buttonRef={journalLink}
+        link
+        onPress={() => {
+          returning.current = true
+          showJournal(true)
+        }}
+      >
         My journal
       </Action>
       <ReminderPanel state={reminder} settings={settings} edit={edit} retry={retry} />

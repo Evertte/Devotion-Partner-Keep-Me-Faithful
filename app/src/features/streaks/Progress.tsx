@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router'
 import { Action, Copy, Group, Notice } from '../../ui/components'
 import { client, outstanding } from '../session/api'
 import { allPages, useQuery } from '../session/useQuery'
-import { duration } from '../session/clock'
+import { SessionSummary } from '../session/SessionSummary'
 
 export function calendarDate(day: string) {
   return new Date(day + 'T12:00:00Z').toLocaleDateString(undefined, {
@@ -66,27 +66,14 @@ export function Progress({ id, date, offline }: Props) {
         )}
       </Notice>
       {active ? (
-        <Group>
-          <Copy kind="label">
-            {pending
-              ? 'We’re still waiting for confirmation.'
-              : 'Paused · ' + duration(active.target_s - active.active_s) + ' left'}
-          </Copy>
-          <Copy>
-            {active.passage} · {active.translation}
-          </Copy>
-          {offline ? (
-            <Copy>Reconnect to resume your devotion.</Copy>
-          ) : (
-            <Action
-              onPress={() =>
-                router.push({ pathname: '/reader', params: { from: 'Today', resume: 'yes' } })
-              }
-            >
-              {pending ? 'Try again' : 'Resume devotion'}
-            </Action>
-          )}
-        </Group>
+        <SessionSummary
+          row={active}
+          pending={!!pending}
+          offline={offline}
+          open={() =>
+            router.push({ pathname: '/reader', params: { from: 'Today', resume: 'yes' } })
+          }
+        />
       ) : (
         !offline &&
         (attempt.failed ? (

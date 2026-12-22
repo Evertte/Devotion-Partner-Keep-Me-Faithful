@@ -162,6 +162,8 @@ const modules = {
     useWindowDimensions: () => ({ width: 375, fontScale: 1 }),
     AccessibilityInfo: {
       announceForAccessibility: (message) => runtime.announcements.push(message),
+      sendAccessibilityEvent: (target, event) =>
+        runtime.accessibilityEvents.push([target.label, event]),
     },
     AppState: {
       addEventListener(_, cb) {
@@ -209,6 +211,7 @@ function setup(t, os = 'android') {
     saves: 0,
     registrations: 0,
     announcements: [],
+    accessibilityEvents: [],
     channel: 1,
   })
   platform.OS = os
@@ -221,7 +224,10 @@ function setup(t, os = 'android') {
   async function mount(Component = Launch, props = {}) {
     await close()
     await act(async () => {
-      tree = create(React.createElement(Component, props))
+      tree = create(React.createElement(Component, props), {
+        createNodeMock: (node) =>
+          node.type === 'button' ? { label: node.props.accessibilityLabel } : null,
+      })
     })
   }
   const all = (type) => tree.root.findAllByType(type)

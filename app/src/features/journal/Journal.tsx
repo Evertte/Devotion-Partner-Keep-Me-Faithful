@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect, useRef } from 'react'
-import { BackHandler } from 'react-native'
+import { AccessibilityInfo, BackHandler } from 'react-native'
 import { Action, Copy, Page, Group, Field, ErrorText, Notice } from '../../ui/components'
 import { localDate } from '../../data/calendar'
 import { client, identity } from '../session/api'
@@ -15,6 +15,13 @@ export function Journal({
   back,
   saved,
 }: Shared & { id: string; saved?: string }) {
+  const announced = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    if (saved && announced.current !== saved) {
+      announced.current = saved
+      AccessibilityInfo.announceForAccessibility(saved)
+    }
+  }, [saved])
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       back()
@@ -44,7 +51,7 @@ export function Journal({
     <Page title="My journal" back={back} backTo="Today">
       <Copy>Only you can read this.</Copy>
       {saved && (
-        <Notice>
+        <Notice live={false}>
           <Copy>{saved}</Copy>
         </Notice>
       )}
@@ -62,10 +69,10 @@ export function Journal({
       ) : (
         data.map((entry) => (
           <Group key={entry.id}>
-            <Copy kind="detail">
+            <Copy kind="detail" heading>
               {calendarDate(localDate(zone, Date.parse(entry.created_at)))}
             </Copy>
-            <Copy kind="label">
+            <Copy kind="label" heading>
               {entry.sessions.passage} · {entry.sessions.translation}
             </Copy>
             <Copy>{entry.body}</Copy>

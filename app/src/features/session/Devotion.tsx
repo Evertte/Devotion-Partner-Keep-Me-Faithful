@@ -5,6 +5,7 @@ import { Action, Copy, ErrorText, Group, Page } from '../../ui/components'
 import { begin, client, forgetFinish, identity, prepare, requestId, type Setup } from './api'
 import type { Session } from './clock'
 import { TimedReading } from './TimedReading'
+import { SessionSummary } from './SessionSummary'
 import { Completion } from '../journal/Journal'
 import { starter } from '../plans/daily'
 
@@ -70,9 +71,11 @@ export function StartBlock({
         ) : !setup ? (
           <Copy>Checking your devotion…</Copy>
         ) : setup.row ? (
-          <Action onPress={() => open({ setup, passage, edition })}>
-            {setup.pending ? 'Try again' : 'Resume devotion'}
-          </Action>
+          <SessionSummary
+            row={setup.row}
+            pending={setup.pending}
+            open={() => open({ setup, passage, edition })}
+          />
         ) : recommended && (!guided || recommended !== starter.id) ? (
           <Copy>Open today’s passage from Today for your timed devotion.</Copy>
         ) : !recommended && guided ? (

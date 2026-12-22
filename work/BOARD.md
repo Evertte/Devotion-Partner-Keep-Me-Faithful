@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M2 testing · T25–T26 DONE. T27 is next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M2 Quality · T27 APPROVED. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -48,4 +48,4 @@ See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role 
 | T24 | M2 | Developer | Calculate grace separately for each context | DONE | [handoff](handoffs/2026-12-22-T17-T24-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T17-T24-verdict-round-2.md) · `5ddcdfd` |
 | T25 | M2 | Tester | Verify timing, credit, date closure and grace | DONE | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) · `866edfc` |
 | T26 | M2 | Tester | Verify the full user flow and journal isolation | DONE | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) · `866edfc` |
-| T27 | M2 | Quality | Review the M2 habit loop | TODO | — |
+| T27 | M2 | Quality | Review the M2 habit loop | APPROVED | [handoff](handoffs/2026-12-22-T27-quality-to-owner.md) · [verdict](verdicts/2026-12-22-T27-verdict.md) |

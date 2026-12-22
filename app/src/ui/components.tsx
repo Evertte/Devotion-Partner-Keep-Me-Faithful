@@ -21,7 +21,9 @@ export function Copy({
   kind = 'body',
   tone = 'ink',
   label,
+  heading = false,
 }: Props & {
+  heading?: boolean
   kind?: keyof typeof type
   tone?: keyof ReturnType<typeof usePalette>
   label?: string
@@ -30,7 +32,9 @@ export function Copy({
   return (
     <Text
       accessibilityLabel={label}
-      accessibilityRole={kind === 'title' || kind === 'reference' ? 'header' : undefined}
+      accessibilityRole={
+        heading || kind === 'title' || kind === 'reference' ? 'header' : undefined
+      }
       style={[type[kind], { color: c[tone] }]}
     >
       {children}
@@ -110,6 +114,7 @@ export function Page({
 }
 export function Action({
   children,
+  buttonRef,
   onPress,
   link = false,
   disabled = false,
@@ -117,6 +122,7 @@ export function Action({
   busy = false,
 }: {
   children: string
+  buttonRef?: Ref<ComponentRef<typeof Pressable>>
   onPress: () => void
   link?: boolean
   disabled?: boolean
@@ -126,6 +132,7 @@ export function Action({
   const c = usePalette()
   return (
     <Pressable
+      ref={buttonRef}
       accessibilityRole="button"
       accessibilityLabel={label ?? children}
       accessibilityState={{ disabled: disabled || busy, busy }}
@@ -204,11 +211,11 @@ export function ErrorText({ message }: { message?: string }) {
     </Text>
   ) : null
 }
-export function Notice({ children }: Props) {
+export function Notice({ children, live = true }: Props & { live?: boolean }) {
   const c = usePalette()
   return (
     <View
-      accessibilityLiveRegion="polite"
+      accessibilityLiveRegion={live ? 'polite' : 'none'}
       style={{ backgroundColor: c.wash, borderRadius: size.panel, padding: s.lg, gap: s.sm }}
     >
       {children}

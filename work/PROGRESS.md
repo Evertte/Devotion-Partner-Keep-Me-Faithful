@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T25–T26 · M2 testing](reports/2026-12-22-T25-T26-testing.md) · DONE after [Authority approval in round 1](verdicts/2026-12-22-T25-T26-verdict.md) |
-| **Next task** | Quality starts T27 · M2 habit loop review |
-| **Waiting on** | Quality to begin T27. |
+| **Current gate** | [T27 · M2 Quality](reports/2026-12-22-T27-quality.md) · APPROVED by the [Authority in round 1](verdicts/2026-12-22-T27-verdict.md) |
+| **Next task** | None queued after T27. The autonomous loop stops after Release. M3 has not started. |
+| **Waiting on** | Release to push the approved M2 Quality review, two fixes and regression tests. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `866edfc` · M2 testing on main after round 1 approval. |
+| **Last push** | `8dba9fc` · T25–T26 marked DONE after M2 testing commit `866edfc`. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T26 DONE · T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T26 DONE · T27 APPROVED · Ready with notes |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -177,3 +177,16 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T25–T26 · Completed the [M2 testing report](reports/2026-12-22-T25-T26-testing.md). Both tasks are APPROVED for Release. T27 follows the push.
 - 2026-12-22 · Release · T25–T26 · Started release checks after the Authority approved M2 testing in round 1.
 - 2026-12-22 · Release · T25–T26 · Pushed `866edfc` to main after Authority approval. Both tasks marked DONE. T27 is next.
+- 2026-12-22 · Quality · T27 · Started M2 product review on 8dba9fc. Device and live service checks remain open.
+- 2026-12-22 · Quality · T27 · Sent [two minor findings](handoffs/2026-12-22-T27-quality-to-developer.md) on browsing, session recovery and journal accessibility to Developer. All 27 baseline rendered checks passed.
+- 2026-12-22 · Developer · T27 · Began M2-Q1 and M2-Q2. Identify the saved devotion while browsing and restore journal headings, save feedback and return focus.
+- 2026-12-22 · Tester · T27 · Started targeted regressions for paused and pending reading details and accessible private journal feedback.
+- 2026-12-22 · Quality · T27 · Resumed the review for M2-Q1 and M2-Q2. All fourteen timed Psalm and translation combinations and 62,200 source verse comparisons passed.
+- 2026-12-22 · Tester · T27 · Retested M2-Q1 and M2-Q2. All 30 rendered checks passed, including paused and pending details, semantic headings, private save announcements and the My journal focus request. Corrected ordering in the mock, with date before ID. D5 remains open for native focus, speech and layout.
+- 2026-12-22 · Developer · T27 · Finished M2-Q1 and Q2 and [returned them to Quality](handoffs/2026-12-22-T27-developer-to-quality.md). Type-check, lint, 15 app tests, 30 rendered checks and both exports passed.
+- 2026-12-22 · Quality · T27 · Finished the [M2 product review](../docs/quality/REVIEW-M2.md). Ready with notes. Both minor findings passed retesting and all 30 rendered checks passed. [Handoff](handoffs/2026-12-22-T27-quality-to-owner.md) AWAITING_APPROVAL with D1–D6 and L1 open.
+- 2026-12-22 · Authority · T27 · Started independent round 1 review of M2 coverage and both corrections.
+- 2026-12-22 · Authority · T27 · [APPROVE, round 1](verdicts/2026-12-22-T27-verdict.md). Both corrections and 63 local checks passed. Ready with notes for M2. D1–D6 and L1 remain open. Ready for Release.
+- 2026-12-22 · Reporter · T27 · Started the Quality gate and M2 milestone report after Authority approval.
+- 2026-12-22 · Reporter · T27 · Completed the [Quality gate and M2 milestone report](reports/2026-12-22-T27-quality.md). All five gates passed. T27 awaits Release. D1–D6 and L1 remain open before rollout.
+- 2026-12-22 · Release · T27 · Started release checks for M2 Quality, both fixes and the regression tests after Authority approval.

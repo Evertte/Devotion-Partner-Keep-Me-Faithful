@@ -49,6 +49,7 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
     }[table]
     if (!rows) return source(table)
     let result = rows
+    const ordering = []
     let single = false
     return {
       select() {
@@ -66,7 +67,15 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
         return this
       },
       order(k, { ascending = true } = {}) {
-        result = [...result].sort((a, b) => (ascending ? 1 : -1) * String(a[k]).localeCompare(b[k]))
+        // Later PostgREST order columns break ties in earlier columns.
+        ordering.push([k, ascending])
+        result = [...result].sort((a, b) => {
+          for (const [key, asc] of ordering) {
+            const delta = String(a[key]).localeCompare(String(b[key]))
+            if (delta) return asc ? delta : -delta
+          }
+          return 0
+        })
         return this
       },
       range(first, last) {
@@ -363,6 +372,11 @@ test('U3 · blank, rejected, then lost save reply, journal retry and sign-out', 
   assert(ui.text().includes(draft))
   assert.equal(ui.state.calls.filter((c) => c.name === 'save_reflection').length, 2)
   assert.equal(ui.state.entries.length, 1)
+  await ui.foreground()
+  assert.equal(
+    runtime.announcements.filter((s) => s.includes('Already in your journal.')).length,
+    1,
+  )
   assert(!runtime.announcements.join(' ').includes('First line'))
   await ui.tap('Back to Today')
   await ui.mount()
@@ -425,5 +439,79 @@ test('U3 · successful private save survives a failed journal refresh', async (t
   ui.state.failures.clear()
   await ui.tap('Try again')
   assert.match(ui.text(), /Private entry/)
+  assert.equal(runtime.announcements.filter((s) => s.includes('Saved to your journal.')).length, 1)
+  assert(!runtime.announcements.join(' ').includes('Private entry'))
   assert.equal(ui.state.entries.length, 1)
+})
+
+for (const pending of [false, true]) {
+  test(
+    'M2-Q1 · browsing John 2 identifies the ' + (pending ? 'pending' : 'paused') + ' reader',
+    async (t) => {
+      const ui = await phone(t, { suppressed: true })
+      await ui.read()
+      await ui.tap(/^Start devotion/)
+      if (pending) {
+        ui.state.loseFinish = true
+        await ui.finish()
+      } else await ui.elapse(15)
+      await ui.tap(/^Back to Today/)
+      await ui.mount()
+      const count = ui.state.calls.length
+      await ui.read()
+      await ui.tap('Next chapter')
+      assert.match(ui.text(), /John 2/)
+      assert.match(ui.text(), /Browsing · Timer off/)
+      assert(ui.text().includes('John 1 · WEB'))
+      assert.doesNotMatch(ui.text(), /Start devotion/)
+      assert.equal(ui.state.calls.length, count)
+      if (pending) {
+        assert.match(ui.text(), /We’re still waiting for confirmation/)
+        await ui.tap('Try again')
+        assert.match(ui.text(), /Devotion complete/)
+        assert.equal(ui.state.calls.length, count)
+      } else {
+        assert.match(ui.text(), /Paused · 0:45 left/)
+        await ui.tap('Resume devotion')
+        assert.match(ui.text(), /Counting\n0:45 left/)
+      }
+      assert.match(ui.text(), /John 1 · WEB/)
+      assert.doesNotMatch(ui.text(), /John 2/)
+    },
+  )
+}
+
+test('M2-Q2 · journal date and passage headings and return focus request', async (t) => {
+  const ui = await phone(t)
+  for (const [day, passage, translation] of [
+    ['21', 'John 1', 'WEB'],
+    ['22', 'Psalm 25:4–5', 'KJV'],
+  ]) {
+    ui.state.entries.push({
+      id: day,
+      author_id: 'A',
+      session_id: 'session-' + day,
+      created_at: '2026-12-' + day + 'T12:00:00Z',
+      sessions: { passage, translation },
+      body: 'Private draft ' + day,
+    })
+  }
+  await ui.tap('My journal')
+  const headings = ui
+    .all('text')
+    .filter((node) => node.props.accessibilityRole === 'header')
+    .map((node) => node.props.accessibilityLabel ?? node.children.join(''))
+  assert.deepEqual(headings, [
+    'My journal',
+    'December 22, 2026',
+    'Psalm 25:4–5 · KJV',
+    'December 21, 2026',
+    'John 1 · WEB',
+  ])
+  assert.deepEqual(runtime.accessibilityEvents, [])
+  await ui.tap('Back to Today')
+  assert.deepEqual(runtime.accessibilityEvents, [['My journal', 'focus']])
+  await ui.foreground()
+  assert.equal(runtime.accessibilityEvents.length, 1)
+  // The host renderer cannot verify where VoiceOver or TalkBack lands. See D5.
 })
