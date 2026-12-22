@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Phase** | Phase 0: Setup ✅ complete |
-| **Current gate** | None |
-| **Next task** | **T01**: Architect: architecture for the whole MVP (M1–M3) + M1 task breakdown |
-| **Waiting on** | Owner to say **"go"** to start T01 |
-| **Blockers** | None |
-| **Last push** | See the latest log entry |
+| **Phase** | Phase 1 · MVP architecture |
+| **Current gate** | [T01 · Architect → Designer](reports/2026-12-21-T01-architecture.md) · APPROVED |
+| **Next task** | After Release, Designer starts T02 · sign-up, onboarding and settings |
+| **Waiting on** | Release to commit and push the approved T01 work to GitHub. |
+| **Blockers** | None. T08 includes preparing reflection prompts and prayer points and checking HelloAO references. |
+| **Last push** | Last logged Release push `44aa8da`. Local tracking reference for origin/main is `af2c98c`. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | ⏳ Not started |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01 APPROVED · Release pending |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, pairs, chat, nudges, partner alerts | ⏳ Not started |
 
@@ -40,3 +40,15 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Release · T00 · Pushed `702e16b`: progress log, Phase 0 handoff and report, D025–D026.
 - 2026-12-21 · Owner · — · Multiple AI tools will be used; tool entry files (CLAUDE.md, GEMINI.md, Copilot, Cursor) are pointers to AGENTS.md only (D027).
 - 2026-12-21 · Release · — · Pushed `44aa8da`: tool entry pointers (D027).
+- 2026-12-21 · Architect · T01 · Started the MVP blueprint and M1 breakdown from the T00 handoff. The request used TD01, which has no separate board entry.
+- 2026-12-21 · Architect · T01 · Owner confirmed T01. Finished the M1–M3 blueprint and M1 task plan. [Designer handoff](handoffs/2026-12-21-T01-architect-to-designer.md) is AWAITING_APPROVAL with D028–D034 Proposed.
+- 2026-12-21 · Reporter · T01 · Started reviewing the architecture handoff and seven proposals.
+- 2026-12-21 · Reporter · T01 · Completed the [architecture gate report](reports/2026-12-21-T01-architecture.md). Waiting for the Owner's decision.
+- 2026-12-21 · Reporter · T01 · Owner approved D028 and confirmed the app supplies the repeating plan text for D029. Daily selection, source and duration remain open. T01 stays AWAITING_APPROVAL.
+- 2026-12-21 · Architect · T01 · Started updating the handoff after the Owner accepted HelloAO and the remaining MVP recommendations, D029–D034.
+- 2026-12-21 · Architect · T01 · Updated the blueprint, M1 criteria and Designer handoff for the approved MVP decisions. Documentation checks passed. T01 remains AWAITING_APPROVAL.
+- 2026-12-21 · Reporter · T01 · Started updating the report after the Owner approved D029–D034, including daily HelloAO references and a 10-minute target.
+- 2026-12-21 · Reporter · T01 · Updated the [gate report](reports/2026-12-21-T01-architecture.md). All seven product decisions are settled. T01 remains AWAITING_APPROVAL.
+- 2026-12-21 · Reporter · T01 · Started recording the Owner’s approval of the architecture handoff and GitHub push.
+- 2026-12-21 · Reporter · T01 · Recorded the Owner’s “yes approved” on the board and milestone tracker. T01 is APPROVED and ready for Release.
+- 2026-12-21 · Release · T01 · Started release checks for the approved architecture and M1 work plan.

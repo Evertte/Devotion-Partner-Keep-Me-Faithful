@@ -33,6 +33,153 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D025 | 2026-12-21 | Grace-period edge cases: a user in **several groups/pairs** is judged by **each one's own grace period**; **solo users have no grace period** (no one to alert, they just see their own streak and missed days) | Approved | Owner |
 | D026 | 2026-12-21 | **Progress and status are recorded** in `work/PROGRESS.md`: every agent logs start/finish/blocked/approved/pushed; the Reporter keeps the status box current; every gate gets a handoff and a report | Approved | Owner |
 | D027 | 2026-12-21 | Several AI tools will be used: **all rules live only in AGENTS.md**; CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md` and `.cursor/rules/agents.mdc` are **pointers only** | Approved | Owner |
+| D028 | 2026-12-21 | Email/password, display name and saved onboarding choice in M1, live invitations in M3 | Approved | Owner |
+| D029 | 2026-12-21 | Provide a fresh passage each calendar day from HelloAO, read offline in KJV or WEB, with an app-supplied reflection prompt, prayer points and a 10-minute target. | Approved | Owner |
+| D030 | 2026-12-21 | Use the fixed setup zone, online validation and server finish date as recommended. | Approved | Owner |
+| D031 | 2026-12-21 | Allow zero grace and alert once per context on missed day G + 1. Reset on completion or a new effective rule. | Approved | Owner |
+| D032 | 2026-12-21 | Use one confirmed audience and limit shared history to the current membership interval. | Approved | Owner |
+| D033 | 2026-12-21 | Use seven-day invitations, automatic regrouping and mutually confirmed manual assignments as recommended. | Approved | Owner |
+| D034 | 2026-12-21 | Use local reminders, generic Expo social pushes and a one-time solo invitation after seven days. | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
+
+### D028 · Accounts and onboarding
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Use email and password, a display name and a saved onboarding choice in M1, with immediate invitations connected in M3?
+
+#### Options
+1. Email and password with a display name keeps account setup small. It requires password handling through Auth.
+2. An email sign-in link avoids passwords but depends on inbox access and app link routing.
+
+#### Recommendation
+Use Supabase email/password and only a display name for the profile. Ask D021 immediately after registration. Keep the choice pending until any required email verification succeeds, then persist it. M1 saves intent and M3 opens real invitations immediately in the finished flow.
+
+#### Owner's decision
+Approved on 2026-12-21. Use the recommended email/password, display name and onboarding flow.
+
+### D029 · Recommended plan
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Should a new passage appear every calendar day or after a completed reading? How many minutes should the app recommend?
+
+#### Options
+1. Advance one step per completed plan day. A missed day keeps the same passage and the last step wraps to the first.
+2. A dated schedule keeps everyone aligned but skips material on missed days.
+
+#### Recommendation
+Bundle [HelloAO's curated references](https://bible.helloao.org/docs/reference/datasets/) with the MIT notice. Select by calendar date in the saved zone and resolve the passage using local KJV or WEB text. Include a reflection prompt and prayer points prepared for the app. This keeps the 10-minute Recommended reading available offline. D030 governs timed credit.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Provide a fresh passage each calendar day from HelloAO, read offline in KJV or WEB, with an app-supplied reflection prompt, prayer points and a 10-minute target.
+
+### D030 · Daily credit and time zone
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Use a fixed setup zone, first full day and online server confirmation on the finish date?
+
+#### Options
+1. Keep the setup zone and count confirmed foreground time only. This gives stable dates across travel but needs a connection for credit.
+2. Follow travel and accept delayed offline finishes. This needs explicit rules for clock changes, conflicting devices and reversing alerts.
+
+#### Recommendation
+Use the setup zone for reminders and credit. Count setup day only if completed. Start misses the next day. Require online start and finish, pause credit during disconnection and award the server finish date. Keep Bible browsing offline.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Use the fixed setup zone, online validation and server finish date as recommended.
+
+### D031 · Grace and alert frequency
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Allow zero grace and send one alert on consecutive miss G + 1, restarting after completion or a new rule?
+
+#### Options
+1. One alert per run limits pressure. No reminder repeats during a long absence.
+2. Repeat daily beyond grace. This gives more chances to reach out but can feel shaming.
+
+#### Recommendation
+Use one alert per context and run after G full missed days have passed. Start fresh on a rule change. Group assignments use group grace through rotation. Direct pairs wait for agreement. Send only to eligible partners at close, including both other trio members.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Allow zero grace and alert once per context on missed day G + 1. Reset on completion or a new effective rule.
+
+### D032 · Reflection audience and history
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Confirm one chat per reflection and restrict shared history to the current membership interval?
+
+#### Options
+1. Show the destination and require one choice among multiple rooms. New participants see content from their current join onward.
+2. Sharing across all rooms or showing earlier history gives more context but exposes personal material more widely.
+
+#### Recommendation
+Use one named audience, private journal when alone and no automatic repost. Show friends the current streak and only missed dates from full days in that relationship. End room access when membership or assignment ends.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Use one confirmed audience and limit shared history to the current membership interval.
+
+### D033 · Invites and pairing
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Allow member invites, automatic regrouping on roster changes and mutually confirmed manual rounds?
+
+#### Options
+1. Allow current members to invite and rebuild automatic assignments when the roster changes. This reduces waiting but can shorten a round.
+2. Restrict invites to admins and wait for scheduled rotation. This is more controlled but can leave new members waiting.
+
+#### Recommendation
+Use reusable group invites and single-use direct links, expiring after seven days. Let admins choose automatic or manual pairing and rotation in the group zone. Use whole weeks (default one), monthly or never. Confirm complete manual rounds before replacing valid assignments. Leave a lone member unassigned.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Use seven-day invitations, automatic regrouping and mutually confirmed manual assignments as recommended.
+
+### D034 · Reminder and push delivery
+
+- **Date:** 2026-12-21
+- **Status:** Approved
+- **Proposed by:** Architect
+- **Decided by:** Owner
+
+#### Question
+Use local daily reminders, Expo push for social alerts and one in-app solo invitation after seven days?
+
+#### Options
+1. Local reminders work without an active connection. Each installation must keep its schedule current.
+2. Server push for all reminders centralizes scheduling but depends on connectivity and registered devices.
+
+#### Recommendation
+Schedule locally on each configured device. Queue generic social pushes through Expo after server checks. Show the solo invitation once on the first eligible visit after seven days.
+
+#### Owner's decision
+Approved for the MVP on 2026-12-21. Use local reminders, generic Expo social pushes and a one-time solo invitation after seven days.
