@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M2 Quality · T27 DONE. M2 closed with notes. No TODO tasks remain. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M3 architecture · T28 APPROVED. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -49,3 +49,27 @@ See [M2 criteria and dependencies](../docs/architecture/TASKS-M2.md). Each role 
 | T25 | M2 | Tester | Verify timing, credit, date closure and grace | DONE | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) · `866edfc` |
 | T26 | M2 | Tester | Verify the full user flow and journal isolation | DONE | [handoff](handoffs/2026-12-22-T25-T26-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T25-T26-verdict.md) · `866edfc` |
 | T27 | M2 | Quality | Review the M2 habit loop | DONE | [handoff](handoffs/2026-12-22-T27-quality-to-owner.md) · [verdict](verdicts/2026-12-22-T27-verdict.md) · `5f3eb0d` |
+
+## M3 queue
+
+See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role hands its tasks over together under [D036](../AGENTS.md#4-workflow-and-gates).
+
+| ID | Milestone | Role | Task | Status | Handoff |
+|---|---|---|---|---|---|
+| T28 | M3 | Architect | Plan mutual accountability, stable partners, shared rooms and alerts | APPROVED | [handoff](handoffs/2026-12-22-T28-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T28-verdict.md) |
+| T29 | M3 | Designer | Map invitations and the accountability home | TODO | — |
+| T30 | M3 | Designer | Design rosters, stable matching and grace | TODO | — |
+| T31 | M3 | Designer | Specify chat, reflection sharing and encouragement | TODO | — |
+| T32 | M3 | Developer | Create groups and redeem invitations | TODO | — |
+| T33 | M3 | Developer | Maintain stable pairs and consent | TODO | — |
+| T34 | M3 | Developer | Connect grace rules and limited progress reads | TODO | — |
+| T35 | M3 | Developer | Implement membership-scoped chat and cards | TODO | — |
+| T36 | M3 | Developer | Connect onboarding, links and membership screens | TODO | — |
+| T37 | M3 | Developer | Build the roster, assignments and grace controls | TODO | — |
+| T38 | M3 | Developer | Connect room history, replies and reactions | TODO | — |
+| T39 | M3 | Developer | Route optional reflections from completion | TODO | — |
+| T40 | M3 | Developer | Queue nudges and missed-day alerts | TODO | — |
+| T41 | M3 | Developer | Deliver encouragement and handle notification taps | TODO | — |
+| T42 | M3 | Tester | Verify relationships, history and private data | TODO | — |
+| T43 | M3 | Tester | Verify accountability and delivery end to end | TODO | — |
+| T44 | M3 | Quality | Review the complete MVP accountability experience | TODO | — |

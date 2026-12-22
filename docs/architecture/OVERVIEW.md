@@ -75,7 +75,7 @@ Keep screen state local. Use persisted server records for shared state. Clear ac
 
 ## Review map
 
-- [M1 tasks](TASKS-M1.md) and [M2 tasks](TASKS-M2.md) map to the [board](../../work/BOARD.md). M3 task IDs wait for the M3 planning gate.
+- [M1 tasks](TASKS-M1.md), [M2 tasks](TASKS-M2.md) and [M3 tasks](TASKS-M3.md) map to the [board](../../work/BOARD.md). Follow the [current gate rules](../../AGENTS.md#4-workflow-and-gates) under D036.
 - [Data model](DATA_MODEL.md) maps fields, indexes and future ownership. [Security](SECURITY.md) defines access per table.
 - [Streaks](STREAKS.md) defines completion, day boundaries, grace and examples. [Notifications](NOTIFICATIONS.md) defines timing and retries.
 - D028–D035 are **Approved** for the MVP. Revisit them with the Owner if the experience falls short of the product vision. No church functionality, own-Bible flow, app locking, licensed translations or payments ship in M1–M3.

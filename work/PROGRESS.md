@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T27 · M2 Quality](reports/2026-12-22-T27-quality.md) · DONE after [Authority approval in round 1](verdicts/2026-12-22-T27-verdict.md) |
-| **Next task** | None queued. The autonomous loop stopped with no TODO tasks remaining. M3 has not started. |
-| **Waiting on** | No active gate. M2 closed with notes. |
+| **Phase** | Phase 1 · M3 mutual accountability |
+| **Current gate** | [T28 · M3 architecture](reports/2026-12-22-T28-architecture.md) · APPROVED by the [Authority in round 1](verdicts/2026-12-22-T28-verdict.md) |
+| **Next task** | After Release, Designer starts T29–T31 · invitations, stable matching, grace, chat and encouragement |
+| **Waiting on** | Release to push the approved [M3 plan](../docs/architecture/TASKS-M3.md). |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `5f3eb0d` · M2 Quality review, two fixes and regression tests on main. |
+| **Last push** | `485c1a0` · T27 marked DONE on main after M2 Quality commit `5f3eb0d`. |
 
 ## Milestone tracker
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 APPROVED · T29–T44 TODO |
 
 ## Log (newest last)
 
@@ -191,3 +191,10 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T27 · Completed the [Quality gate and M2 milestone report](reports/2026-12-22-T27-quality.md). All five gates passed. T27 awaits Release. D1–D6 and L1 remain open before rollout.
 - 2026-12-22 · Release · T27 · Started release checks for M2 Quality, both fixes and the regression tests after Authority approval.
 - 2026-12-22 · Release · T27 · Pushed `5f3eb0d` to main after Authority approval. T27 marked DONE. M2 closed with notes. No TODO tasks remain, so the autonomous loop stops before M3.
+- 2026-12-22 · Architect · T28 · Started M3 at the Owner’s request after T27. Mode remains autonomous under D036. Reviewed D035, the approved access matrix and M1–M2 checks still open.
+- 2026-12-22 · Architect · T28 · Finished [T28 architecture](handoffs/2026-12-22-T28-architect-to-designer.md). Verified T29–T44 against the board, dependency order and local link targets. AWAITING_APPROVAL for independent review.
+- 2026-12-22 · Authority · T28 · Started an independent round 1 review of M3 architecture, task order and approved access boundaries.
+- 2026-12-22 · Authority · T28 · [APPROVE, round 1](verdicts/2026-12-22-T28-verdict.md). The M3 plan, 16 queued tasks, access matrix and links passed independent review. Ready for Release. Live and device checks remain open.
+- 2026-12-22 · Reporter · T28 · Started checking the M3 architecture handoff and Authority verdict for Release.
+- 2026-12-22 · Reporter · T28 · Completed the [M3 architecture report](reports/2026-12-22-T28-architecture.md). T28 is APPROVED for Release. Designer starts T29–T31 after the push.
+- 2026-12-22 · Release · T28 · Started release checks for the approved M3 architecture and task breakdown.
