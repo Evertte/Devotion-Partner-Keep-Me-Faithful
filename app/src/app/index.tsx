@@ -1,3 +1,4 @@
+import { clearLink } from '../features/groups/links'
 import { useEffect, useRef, useState } from 'react'
 import { AppState, AccessibilityInfo } from 'react-native'
 import { useRouter } from 'expo-router'
@@ -17,6 +18,7 @@ export default function Launch() {
   const [failed, setFailed] = useState(false),
     [attempt, retry] = useState(0)
   const [initialLogin, setInitialLogin] = useState(false)
+  const [tap, setTap] = useState<{ sequence: number; event?: string }>({ sequence: 0 })
   const activeId = useRef<string | null>(null)
   const router = useRouter()
   const connection = useNetInfo()
@@ -37,6 +39,8 @@ export default function Launch() {
       activeId.current = next?.id ?? null
       // A session can change directly without an intervening SIGNED_OUT.
       if (previous && previous !== next?.id) {
+        clearLink()
+        setTap({ sequence: 0 })
         void syncReminder(null)
         void storage.removeItem('setup.' + previous).catch(() => {})
         void forgetFinish(previous).catch(() => {})
@@ -62,9 +66,19 @@ export default function Launch() {
       else db.auth.stopAutoRefresh()
     })
     db.auth.startAutoRefresh()
-    const response = N.addNotificationResponseReceivedListener((res) => {
-      if (res.notification.request.identifier.startsWith('devotion-daily-')) router.dismissTo('/')
-    })
+    function handle(res: N.NotificationResponse) {
+      if (!alive) return
+      const request = res.notification.request
+      const event = request.content?.data?.event_id
+      const daily = request.identifier.startsWith('devotion-daily-')
+      if (!daily && typeof event !== 'string') return
+      N.clearLastNotificationResponse?.()
+      setTap((old) => ({ sequence: old.sequence + 1, event: daily ? undefined : String(event) }))
+      if (router.canGoBack()) router.dismissTo('/')
+    }
+    const response = N.addNotificationResponseReceivedListener(handle)
+    const last = N.getLastNotificationResponse?.()
+    if (last) handle(last)
     return () => {
       alive = false
       subscription.unsubscribe()
@@ -95,7 +109,7 @@ export default function Launch() {
       </Page>
     )
   return user ? (
-    <Home key={user.id} user={user} offline={offline} />
+    <Home key={user.id + tap.sequence} event={tap.event} user={user} offline={offline} />
   ) : (
     <Account offline={offline} initialLogin={initialLogin} />
   )

@@ -30,6 +30,13 @@ async function register(ui, id) {
   await ui.tap('Create account')
   assert.match(ui.text(), /Who will keep you faithful/)
 }
+function assertNoInvitationChanges() {
+  const commands = ['check_invite', 'issue_invite', 'create_group']
+  assert.deepEqual(
+    runtime.rpcNames.filter((name) => commands.includes(name)),
+    [],
+  )
+}
 test('switching accounts clears reminders even if the new profile fails to load', async (t) => {
   const ui = setup(t)
   returning('A')
@@ -66,13 +73,21 @@ test('same-account verification resumes choice without overwriting existing setu
   runtime.verify = true
   await register(ui, 'Ama')
   await ui.radio(1)
+  assert.doesNotMatch(ui.text(), /Groups aren’t available/)
   await ui.tap('Continue')
   assert.equal(profiles.size, 0)
+  assert(!ui.labels().includes('Create group'))
   await ui.tap('I’ve confirmed my email')
   assert.match(ui.text(), /Sign in to finish setting up/)
   await ui.fill('Password', 'fixture')
   await ui.tap('Sign in')
   assert.equal(profiles.get('Ama').intent, 'group')
+  assert.match(ui.text(), /Create or join a group/)
+  assert(ui.labels().includes('Create group'))
+  await ui.tap('Join with a code')
+  assert(ui.field('Group code or invitation link'))
+  await ui.tap('Continue to daily devotion')
+  assertNoInvitationChanges()
   assert.match(ui.text(), /Daily devotion/)
   returning('Ama')
   await ui.login(null)
@@ -87,7 +102,7 @@ test('failed choice and profile edit preserve drafts and retry without registeri
   await ui.tap('Continue')
   assert.match(ui.text(), /Choose how you’d like to begin/)
   await ui.radio(0)
-  assert.match(ui.text(), /Invitations aren’t available/)
+  assert.doesNotMatch(ui.text(), /Invitations aren’t available/)
   runtime.failWrite = true
   await ui.tap('Continue')
   assert.match(ui.text(), /couldn’t save your choice/)
@@ -95,6 +110,12 @@ test('failed choice and profile edit preserve drafts and retry without registeri
   await ui.tap('Try again')
   assert.equal(runtime.registrations, 1)
   assert.equal(profiles.get('Jo').intent, 'partner')
+  assert.match(ui.text(), /Invite a partner/)
+  assert(ui.labels().includes('Create invitation'))
+  assert(!ui.labels().includes('Share link'))
+  await ui.tap('Continue to daily devotion')
+  assertNoInvitationChanges()
+  assert.match(ui.text(), /Daily devotion/)
   await ui.tap('Profile')
   await ui.fill('Display name', 'Joanne')
   runtime.failWrite = true
@@ -117,6 +138,8 @@ for (const os of ['android', 'ios']) {
       await ui.radio(2)
       await ui.tap('Continue')
       assert.equal(profiles.get('Sam').intent, 'solo')
+      assert.match(ui.text(), /Daily devotion/)
+      assert(!ui.labels().includes('Continue to daily devotion'))
       async function pick(label, h, m) {
         await ui.tap(label)
         await act(async () =>
@@ -135,6 +158,8 @@ for (const os of ['android', 'ios']) {
       await ui.tap('Save settings')
       assert.equal(runtime.asks, 1)
       assert.match(ui.text(), /Free reading/)
+      assert(ui.labels().includes('Partners and groups'))
+      assert(!ui.labels().includes('Invite a partner'))
       assert.equal(settings.get('Sam').minutes, 10)
       assert.equal(pending.size, 28)
       const prior = [...pending.keys()]
@@ -190,7 +215,7 @@ for (const os of ['android', 'ios']) {
   )
 }
 
-test('DST next reminder announcement agrees with scheduled instant in saved zone', async (t) => {
+test('DST reminder matches its announcement in the saved zone and opens Today', async (t) => {
   const ui = setup(t)
   t.mock.method(Date, 'now', () => Date.parse('2027-03-14T05:00:00Z'))
   returning('Jo', '02:30')
@@ -201,6 +226,11 @@ test('DST next reminder announcement agrees with scheduled instant in saved zone
   assert.equal(first.content.body, 'Take a quiet moment for Scripture and prayer.')
   assert.match(ui.text(), /2:30.*America\/New_York/)
   assert.match(ui.text(), /Next reminder .* at 0?3:00/)
+  await ui.tap('Choose a passage')
+  assert.equal(runtime.route.pathname, '/reader')
+  await ui.tapNotification(first)
+  assert.equal(runtime.route, null)
+  assert.match(ui.text(), /Free reading/)
 })
 
 test('offline reader protects the visible missing verse when changing editions', async (t) => {
@@ -222,7 +252,13 @@ test('offline reader protects the visible missing verse when changing editions',
     let block = verse.parent
     while (block.type !== 'view') block = block.parent
     block.props.onLayout({ nativeEvent: { layout: { y: 1234 } } })
-    ui.all('scroll')[0].props.onScroll({ nativeEvent: { contentOffset: { y: 1234 } } })
+    ui.all('scroll')[0].props.onScroll({
+      nativeEvent: {
+        contentOffset: { y: 1234 },
+        contentSize: { height: 2400 },
+        layoutMeasurement: { height: 600 },
+      },
+    })
   })
   await ui.tap(/^Change translation, King James/)
   await ui.radio(1)

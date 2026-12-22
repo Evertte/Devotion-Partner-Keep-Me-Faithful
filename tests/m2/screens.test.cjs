@@ -35,6 +35,7 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
     sessions: [],
     entries: [],
     days: [],
+    statusReads: [],
     calls: [],
     failures: new Set(),
     summary: { user_id: 'A', current_days: 0, consecutive_misses: 0, last_complete: null },
@@ -45,6 +46,11 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
       sessions: state.sessions,
       devotion_days: state.days,
       reflections: state.entries,
+      chats: [],
+      groups: [],
+      group_members: [],
+      pairs: [],
+      pair_members: [],
       streaks: [state.summary, { user_id: 'B', current_days: 0, consecutive_misses: 0 }],
     }[table]
     if (!rows) return source(table)
@@ -82,6 +88,10 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
         result = result.slice(first, last + 1)
         return this
       },
+      limit(count) {
+        result = result.slice(0, count)
+        return this
+      },
       single() {
         single = true
         return this
@@ -98,11 +108,31 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
   })
   t.mock.method(supabase, 'rpc', (name, args) => {
     const id = runtime.session.user.id
+    // The completion screen may check a saved result without repeating a command.
+    if (name === 'reflection_status') {
+      state.statusReads.push({ id, session: args.p_session_id })
+      return {
+        maybeSingle() {
+          return this
+        },
+        async throwOnError() {
+          if (state.failures.has(name)) throw Error('status unavailable')
+          const entry = state.entries.find(
+            (e) => e.author_id === id && e.session_id === args.p_session_id,
+          )
+          // This fixture has no current room memberships.
+          return {
+            data: entry ? { status: entry.chat_id ? 'posted' : 'private', chat_id: null } : null,
+          }
+        },
+      }
+    }
     state.calls.push({ name, args, id })
     if (name === 'save_reflection') {
       if (state.rejectSave) return Promise.resolve({ error: { code: 'rejected' } })
       state.entries.push({
         author_id: id,
+        chat_id: null,
         id: 'entry',
         body: args.p_body,
         session_id: args.p_session_id,
@@ -211,6 +241,7 @@ test('U1 · manual WEB, offline browsing, start retry, deliberate pause and retu
   const ui = await phone(t)
   assert.match(ui.text(), /0 days/)
   assert.match(ui.text(), /No missed days/)
+  assert(ui.labels().includes('Invite a partner'))
   runtime.offline = true
   await ui.read()
   assert.match(ui.text(), /In the beginning/)
@@ -346,6 +377,55 @@ test('U2 · Today refresh failures hide old status and retain the reader', async
   assert.match(ui.text(), /October 13, 2026\nOctober 12, 2026/)
 })
 
+test('U3 · a failed chat lookup keeps credit and Skip until retry confirms a private destination', async (t) => {
+  const ui = await phone(t, { suppressed: true })
+  await ui.read()
+  await ui.tap(/^Start devotion/)
+  ui.state.failures.add('chats')
+  await ui.finish()
+  assert.match(ui.text(), /Devotion complete/)
+  assert.match(ui.text(), /couldn’t check your chats. Your devotion still counts/)
+  assert(ui.labels().includes('Skip'))
+  assert(!ui.labels().includes('Save to journal'))
+  assert.doesNotMatch(ui.text(), /Only you can read this/)
+  ui.state.failures.clear()
+  await ui.tap('Try again')
+  assert.match(ui.text(), /My journal · Only you can read this/)
+  assert(ui.labels().includes('Save to journal'))
+  assert(!ui.labels().some((s) => s.startsWith('Post')))
+  await ui.tap('Skip')
+  assert.equal(ui.state.days.length, 1)
+  assert.equal(ui.state.entries.length, 0)
+  assert(!ui.state.calls.some((c) => c.name.endsWith('_reflection')))
+})
+
+test('U3 · recovering a finish with a private entry opens only the journal', async (t) => {
+  const ui = await phone(t, { suppressed: true })
+  await ui.read()
+  await ui.tap(/^Start devotion/)
+  ui.state.loseFinish = true
+  await ui.finish()
+  // A second device saved the reflection after this phone lost the finish reply.
+  const [session] = ui.state.sessions
+  ui.state.entries.push({
+    id: 'old',
+    session_id: session.id,
+    author_id: 'A',
+    chat_id: null,
+    body: 'Already saved privately',
+    created_at: session.finished_at,
+    sessions: session,
+  })
+  ui.state.failures.add('chats')
+  await ui.tap('Try again')
+  assert.match(ui.text(), /Already in your journal/)
+  assert(!ui.field('Reflection (optional)'))
+  await ui.tap('My journal')
+  assert.match(ui.text(), /Already saved privately/)
+  assert(!ui.labels().some((s) => /Post|Share/.test(s)))
+  assert(!ui.state.calls.some((c) => c.name.endsWith('_reflection')))
+})
+
 test('U3 · blank, rejected, then lost save reply, journal retry and sign-out', async (t) => {
   const ui = await phone(t, { suppressed: true })
   await ui.read()
@@ -372,6 +452,8 @@ test('U3 · blank, rejected, then lost save reply, journal retry and sign-out', 
   assert(ui.text().includes(draft))
   assert.equal(ui.state.calls.filter((c) => c.name === 'save_reflection').length, 2)
   assert.equal(ui.state.entries.length, 1)
+  assert.deepEqual(ui.state.statusReads.at(-1), { id: 'A', session: 'session' })
+  assert(!ui.state.calls.some((c) => c.name === 'post_reflection'))
   await ui.foreground()
   assert.equal(
     runtime.announcements.filter((s) => s.includes('Already in your journal.')).length,
@@ -490,13 +572,33 @@ test('M2-Q2 · journal date and passage headings and return focus request', asyn
     ui.state.entries.push({
       id: day,
       author_id: 'A',
+      chat_id: null,
       session_id: 'session-' + day,
       created_at: '2026-12-' + day + 'T12:00:00Z',
       sessions: { passage, translation },
       body: 'Private draft ' + day,
     })
   }
+  // Supply mixed rows to exercise both query filters independent of server RLS.
+  for (const [author_id, chat_id] of [
+    ['A', 'room'],
+    ['B', 'room'],
+    ['B', null],
+  ]) {
+    const id = author_id + '-' + chat_id
+    ui.state.entries.push({
+      id,
+      author_id,
+      chat_id,
+      session_id: 'session-' + id,
+      created_at: '2026-12-23T12:00:00Z',
+      sessions: { passage: 'John 2', translation: 'WEB' },
+      body: 'Excluded entry ' + id,
+    })
+  }
   await ui.tap('My journal')
+  assert.doesNotMatch(ui.text(), /Excluded entry/)
+  assert.match(ui.text(), /Private draft 22[\s\S]*Private draft 21/)
   const headings = ui
     .all('text')
     .filter((node) => node.props.accessibilityRole === 'header')

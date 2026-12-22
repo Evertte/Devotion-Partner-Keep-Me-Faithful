@@ -12,6 +12,7 @@ const noop = () => {}
 const listener = { remove: noop }
 const platform = {}
 const events = new Set()
+const responses = new Set()
 const pending = new Map(),
   store = new Map()
 const profiles = new Map(),
@@ -30,7 +31,10 @@ const router = {
 const notification = {
   AndroidImportance: { DEFAULT: 1, NONE: 0 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
-  addNotificationResponseReceivedListener: () => listener,
+  addNotificationResponseReceivedListener(callback) {
+    responses.add(callback)
+    return { remove: () => responses.delete(callback) }
+  },
   setNotificationHandler: noop,
   getPermissionsAsync: async () => runtime.permission,
   requestPermissionsAsync: async () => {
@@ -120,6 +124,8 @@ const backend = {
     }
   },
   rpc(name, args) {
+    runtime.rpcNames.push(name)
+    if (name === 'solo_prompt') return { throwOnError: async () => ({ data: false }) }
     assert.equal(name, 'save_devotion_settings')
     runtime.saves++
     const id = runtime.session.user.id
@@ -209,6 +215,7 @@ function setup(t, os = 'android') {
     permission: { granted: true },
     asks: 0,
     saves: 0,
+    rpcNames: [],
     registrations: 0,
     announcements: [],
     accessibilityEvents: [],
@@ -260,9 +267,30 @@ function setup(t, os = 'android') {
         [index].props.onPress(),
     )
   const foreground = () => act(async () => events.forEach((fn) => fn('active')))
+  const tapNotification = (request) =>
+    act(async () => {
+      assert(responses.size > 0)
+      const response = { notification: { request } }
+      for (const callback of responses) await callback(response)
+    })
   const login = (id) => act(async () => authenticate(id))
   const activity = (state) => act(async () => events.forEach((fn) => fn(state)))
   const redraw = (Component) => act(async () => tree.update(React.createElement(Component)))
-  return { mount, activity, redraw, close, all, text, labels, field, fill, tap, radio, foreground, login }
+  return {
+    mount,
+    activity,
+    redraw,
+    close,
+    all,
+    text,
+    labels,
+    field,
+    fill,
+    tap,
+    radio,
+    foreground,
+    login,
+    tapNotification,
+  }
 }
 module.exports = { setup, runtime, pending, profiles, settings, plan, Launch, Reader, storage }

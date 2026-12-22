@@ -17,7 +17,9 @@ export function Today({
   reminder,
   retry,
   reloadReading,
+  social,
 }: {
+  social?: React.ReactNode
   settings: Settings
   offline: boolean
   edit: () => void
@@ -99,6 +101,7 @@ export function Today({
       {offline && (
         <Copy tone="quiet">Connect to the internet to count time toward your streak.</Copy>
       )}
+      {social}
       <Action
         buttonRef={journalLink}
         link

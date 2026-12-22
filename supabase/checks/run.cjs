@@ -8,7 +8,7 @@ const { tmpdir } = require('node:os')
 const { join } = require('node:path')
 const { default: EmbeddedPostgres } = require('embedded-postgres')
 
-test('M2 database and concurrent commands', async (t) => {
+test('M2 and M3 database and concurrent commands', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'm2-'))
   const pg = new EmbeddedPostgres({
     databaseDir: dir,
@@ -38,6 +38,7 @@ test('M2 database and concurrent commands', async (t) => {
   await admin.query(`
     create role anon;
     create role authenticated;
+    create role service_role;
     create schema auth;
     create table auth.users(id uuid primary key);
     create function auth.uid() returns uuid language sql stable as
@@ -78,6 +79,9 @@ test('M2 database and concurrent commands', async (t) => {
       await admin.query(readFileSync(join(__dirname, name), 'utf8'))
     })
   }
+
+  await require('./relationships.cjs')(t, admin, connect)
+  await require('./delivery.cjs')(t, admin, connect)
 
   // From here the private clock is fixed per connection on this disposable
   // database. Run from yesterday's open day into midnight on the third day.

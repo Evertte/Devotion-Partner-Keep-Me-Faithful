@@ -1,5 +1,12 @@
 import { useRouter } from 'expo-router'
-import { type ComponentRef, type ReactNode, type Ref, useEffect, useRef } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  type Ref,
+  useImperativeHandle,
+  useEffect,
+  useRef,
+} from 'react'
 import {
   AccessibilityInfo,
   KeyboardAvoidingView,
@@ -58,7 +65,7 @@ export function Page({
   backTo?: string
   extra?: ReactNode
   scroll?: Ref<ComponentRef<typeof ScrollView>>
-  onScroll?: (offset: number) => void
+  onScroll?: (offset: number, maxOffset: number) => void
 }) {
   const c = usePalette(),
     { fontScale } = useWindowDimensions()
@@ -73,7 +80,18 @@ export function Page({
       >
         <ScrollView
           ref={scroll}
-          onScroll={onScroll ? (e) => onScroll(e.nativeEvent.contentOffset.y) : undefined}
+          onScroll={
+            onScroll
+              ? (e) =>
+                  onScroll(
+                    e.nativeEvent.contentOffset.y,
+                    Math.max(
+                      0,
+                      e.nativeEvent.contentSize.height - e.nativeEvent.layoutMeasurement.height,
+                    ),
+                  )
+              : undefined
+          }
           scrollEventThrottle={32}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
@@ -169,10 +187,16 @@ export function Action({
 export function Field({
   label,
   error,
+  inputRef,
   ...props
-}: TextInputProps & { label: string; error?: string }) {
+}: TextInputProps & {
+  label: string
+  error?: string
+  inputRef?: Ref<ComponentRef<typeof TextInput>>
+}) {
   const c = usePalette()
   const ref = useRef<ComponentRef<typeof TextInput>>(null)
+  useImperativeHandle(inputRef, () => ref.current!)
   useEffect(() => {
     if (error) ref.current?.focus()
   }, [error])

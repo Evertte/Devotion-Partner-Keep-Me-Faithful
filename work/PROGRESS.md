@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T29–T31 · M3 design](reports/2026-12-22-T29-T31-design.md) · DONE · Owner approved after [independent review](verdicts/2026-12-22-T29-T31-verdict.md) |
-| **Next task** | Developer starts T32 · create groups and redeem invitations. |
-| **Waiting on** | Developer to begin T32. |
+| **Current gate** | [T32–T41 development](reports/2026-12-22-T32-T41-development.md) · APPROVED by Owner after [independent approval](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
+| **Next task** | After Release, Tester starts T42–T43. |
+| **Waiting on** | Release to push the approved M3 implementation and [18 screenshots](reports/2026-12-22-M3-frontend.md). |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
 | **Last push** | `aa2e02a` · M3 design on main. |
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T31 DONE · T32–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T31 DONE · T32–T41 APPROVED · T42–T44 TODO |
 
 ## Log (newest last)
 
@@ -214,3 +214,40 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T29–T31 · Recorded Owner approval in the board and report. Ready for Release.
 - 2026-12-22 · Release · T29–T31 · Started release checks for the Owner-approved M3 design.
 - 2026-12-22 · Release · T29–T31 · Pushed `aa2e02a` to main after Owner approval. All three design tasks marked DONE. T32 is next.
+- 2026-12-22 · Developer · T32 · Started group creation and invitation redemption after the approved design release.
+- 2026-12-22 · Reporter · M3 · Started a visual baseline of the existing frontend for the Owner before M3 screen changes.
+- 2026-12-22 · Developer · T32 · Finished group creation and invites. The direct race, retry and membership checks passed on isolated Postgres.
+- 2026-12-22 · Developer · T33 · Started automatic matching, exits and manual confirmation.
+- 2026-12-22 · Reporter · M3 · Verified the four [frontend previews](reports/2026-12-22-frontend-baseline.md) from the released components at 375 pixels. Sample data only. Native checks remain open.
+- 2026-12-22 · Developer · T33 · Finished stable automatic assignments, manual rounds, roster exits and matching checks including a four-person split.
+- 2026-12-22 · Developer · T34 · Started grace proposals and scoped progress reads.
+- 2026-12-22 · Developer · T34 · Finished admin and direct grace with version checks and full-day relationship progress. Isolated tests passed.
+- 2026-12-22 · Developer · T35 · Started chat history, reply and reaction access and confirmed reflection posts.
+- 2026-12-22 · Developer · T35 · Finished history, reactions, scoped replies and confirmed cards. Regenerated app types. All 30 isolated PostgreSQL checks, app type-check and lint passed. T32–T35 ready for the joint handoff. Live Supabase and Realtime remain unverified.
+- 2026-12-22 · Developer · T36 · Started the invitation, onboarding and membership screens.
+- 2026-12-22 · Developer · T36 · Connected onboarding, invitation links, create and join, Today and the one-time solo prompt. Type-check, lint and 17 app tests pass.
+- 2026-12-22 · Developer · T37 · Started roster, matching consent and grace controls.
+- 2026-12-22 · Developer · T37 · Connected group roster, stable matching, manual consent, exits, friend and grace screens. Type-check, lint and app tests pass. Visual checks continue.
+- 2026-12-22 · Developer · T38 · Started scoped chat history, replies, reactions and reconnect handling.
+- 2026-12-22 · Tester · T36 regression maintenance · Started refreshing existing M1–M2 screen tests against the approved onboarding and reflection flows during Developer integration.
+- 2026-12-22 · Developer · T38 · Finished scoped room history, live inserts, cursor recovery, replies and reactions. Type-check, lint and 19 app tests passed. Device and live checks remain open.
+- 2026-12-22 · Developer · T39 · Started one-room reflection confirmation, reconciliation and audience-change recovery.
+- 2026-12-22 · Developer · T39 · Finished named reflection confirmation, audience rechecks, uncertain reply recovery and private journal filtering. Adjusted chat reaction alignment after preview. Type-check, lint, 20 app tests and 32 M1–M2 screen checks passed. Ready for the joint handoff.
+- 2026-12-22 · Tester · T36 regression maintenance · Finished [M1–M2 fixture refresh](handoffs/2026-12-22-T36-tester-to-developer.md). All 32 simulated checks passed after T39 integration. Native and live checks remain open.
+- 2026-12-22 · Developer · T40 · Started isolated device binding, nudge and alert jobs, authorized delivery and tap checks.
+- 2026-12-22 · Developer · T40 · Finished private device binding, nudge and missed-day queues, worker leases, receipts and authorized taps. Regenerated client types. All 36 isolated database checks, app type-check and lint passed. No live sends or deployment. Ready for the joint handoff.
+- 2026-12-22 · Developer · T41 · Started nudge screens, token changes, authorization on tap and worker transport tests with simulated delivery.
+- 2026-12-22 · Developer · T41 · Completed device and worker integration with simulated delivery. [Joint M3 Developer handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) and [18 screenshots](reports/2026-12-22-M3-frontend.md) ready. T32–T41 AWAITING_APPROVAL. No deployment.
+- 2026-12-22 · Authority · T32–T41 · Started independent M3 Developer gate review, round 1.
+- 2026-12-22 · Authority · T32–T41 · [CHANGES, round 1](verdicts/2026-12-22-T32-T41-verdict.md). Reproduced stale incoming encouragement after rejoin. Independent checks and both exports passed. Returned to Developer.
+- 2026-12-22 · Reporter · T32–T41 · Started round 1 report after independent review.
+- 2026-12-22 · Reporter · T32–T41 · Recorded the [round 1 findings](reports/2026-12-22-T32-T41-development-round-1.md). Release held for rework.
+- 2026-12-22 · Developer · T37 and T41 · Started clearing prior relationship state when membership intervals or assignment rooms change.
+- 2026-12-22 · Developer · T32–T41 · Finished [round 2](handoffs/2026-12-22-T32-T41-developer-to-tester.md). Regression failed before the fix and passed after it, including delayed replies and ended assignments. Both exports passed. AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T32–T41 · Started round 2 review of membership turnover, assignment changes and late responses.
+- 2026-12-22 · Authority · T32–T41 · [APPROVE, round 2](verdicts/2026-12-22-T32-T41-verdict-round-2.md). Verified rejoin, delayed results and ended assignments. All local checks and exports passed. Release awaits the Owner.
+- 2026-12-22 · Reporter · T32–T41 · Started the Owner review after independent approval in round 2. Verified 18 current and four earlier screenshot targets.
+- 2026-12-22 · Reporter · T32–T41 · [Developer gate report](reports/2026-12-22-T32-T41-development.md) completed. Independent approval recorded. Owner decision required for the development push. No deployment.
+- 2026-12-22 · Reporter · T32–T41 · Started recording the Owner’s approval of M3 development.
+- 2026-12-22 · Reporter · T32–T41 · Owner approval recorded on the board and in the development report. Ready for Release.
+- 2026-12-22 · Release · T32–T41 · Started checking the Owner-approved M3 development release after the second Authority review.

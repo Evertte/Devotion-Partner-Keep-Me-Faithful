@@ -1,8 +1,11 @@
 import { useCallback, useState, useEffect, useRef } from 'react'
 import { AccessibilityInfo, BackHandler } from 'react-native'
-import { Action, Copy, Page, Group, Field, ErrorText, Notice } from '../../ui/components'
+import { Action, Copy, Page, Group, Notice } from '../../ui/components'
 import { localDate } from '../../data/calendar'
-import { client, identity } from '../session/api'
+import { client } from '../session/api'
+import { Reflection } from '../chat/Reflection'
+import { Conversation } from '../chat/Chat'
+import type { Room } from '../groups/rooms'
 import type { Session } from '../session/clock'
 import { allPages, useQuery } from '../session/useQuery'
 import { calendarDate, dayCount, streak } from '../streaks/Progress'
@@ -38,6 +41,7 @@ export function Journal({
               .from('reflections')
               .select('id,body,created_at,sessions(passage,translation)')
               .eq('author_id', id)
+              .is('chat_id', null)
               .order('created_at', { ascending: false })
               .order('id')
               .range(first, last)
@@ -86,33 +90,12 @@ export function Journal({
 export function Completion({ row, zone, offline, back }: Shared & { row: Session }) {
   const id = row.user_id
   const date = localDate(zone, Date.parse(row.finished_at!))
-  const [text, change] = useState('')
-  const [busy, saving] = useState(false)
-  const [error, fail] = useState('')
   const [saved, open] = useState('')
-  const alive = useRef(true)
-  useEffect(() => {
-    alive.current = true
-    return () => {
-      alive.current = false
-    }
-  }, [])
-  const already = useCallback(
-    async () =>
-      !!(
-        await client()
-          .from('reflections')
-          .select('id')
-          .eq('author_id', id)
-          .eq('session_id', row.id)
-          .maybeSingle()
-          .throwOnError()
-      ).data,
-    [id, row.id],
-  )
+  const [chat, enter] = useState<{ room: Room; notice?: string }>()
+  const [ended, lost] = useState(false)
   const status = useQuery(
     useCallback(async () => {
-      const [summary, day, existing] = await Promise.all([
+      const [summary, day] = await Promise.all([
         streak(id),
         client()
           .from('devotion_days')
@@ -121,41 +104,26 @@ export function Completion({ row, zone, offline, back }: Shared & { row: Session
           .eq('local_day', date)
           .single()
           .throwOnError(),
-        already(),
       ])
-      return { count: summary.current_days, repeat: day.data.session_id !== row.id, existing }
-    }, [id, date, row.id, already]),
+      return { count: summary.current_days, repeat: day.data.session_id !== row.id }
+    }, [id, date, row.id]),
     offline,
   )
-  const invalid = 'Write a reflection or choose Skip.'
-  const duplicate = 'Already in your journal.'
-  const unknown = 'We couldn’t confirm the save. Your devotion still counts.'
-  const rejected = 'We couldn’t save your reflection. Your devotion still counts.'
-  async function save() {
-    if (busy) return
-    if (!text.trim()) return fail(invalid)
-    if (offline) return fail(rejected)
-    saving(true)
-    try {
-      if (await already()) {
-        open(duplicate)
-        return
-      }
-      await identity(id)
-      if (!alive.current) return
-      const { data, error } = await client().rpc('save_reflection', {
-        p_body: text,
-        p_session_id: row.id,
-      })
-      if (error) fail(error.code ? rejected : unknown)
-      else open(data ? 'Saved to your journal.' : duplicate)
-    } catch {
-      fail(unknown)
-    } finally {
-      saving(false)
-    }
-  }
   const { data } = status
+  if (chat)
+    return (
+      <Conversation
+        room={chat.room}
+        id={id}
+        notice={chat.notice}
+        offline={offline}
+        back={back}
+        lost={() => {
+          enter(undefined)
+          lost(true)
+        }}
+      />
+    )
   if (saved) return <Journal {...{ id, zone, offline, back, saved }} />
   return (
     <Page title="Devotion complete" back={back} backTo="Today">
@@ -193,39 +161,26 @@ export function Completion({ row, zone, offline, back }: Shared & { row: Session
           <Copy>Checking your streak…</Copy>
         )}
       </Notice>
-      {data?.existing ? (
+      {ended ? (
         <Group>
-          <Copy>{duplicate}</Copy>
-          <Action onPress={() => open(duplicate)}>My journal</Action>
+          <Copy>Already posted.</Copy>
+          <Notice>
+            <Copy>This space is no longer available.</Copy>
+          </Notice>
+          <Action link onPress={back}>
+            Back to Today
+          </Action>
         </Group>
       ) : (
-        <Group>
-          <Copy>My journal · Only you can read this.</Copy>
-          <Field
-            label="Reflection (optional)"
-            accessibilityHint={error || 'My journal · Only you can read this.'}
-            multiline
-            numberOfLines={4}
-            editable={!busy}
-            value={text}
-            error={error === invalid ? error : undefined}
-            onChangeText={(value) => {
-              change(value)
-              if (error === invalid) fail('')
-            }}
-          />
-          {error !== invalid && <ErrorText message={error} />}
-          <Action busy={busy} onPress={save}>
-            {busy
-              ? 'Saving to your journal…'
-              : error && error !== invalid
-                ? 'Try again'
-                : 'Save to journal'}
-          </Action>
-          <Action link disabled={busy} onPress={back}>
-            {error === unknown ? 'Back to Today' : 'Skip'}
-          </Action>
-        </Group>
+        <Reflection
+          key={id + row.id}
+          id={id}
+          session={row.id}
+          offline={offline}
+          back={back}
+          journal={open}
+          conversation={(room, notice) => enter({ room, notice })}
+        />
       )}
     </Page>
   )

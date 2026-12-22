@@ -1,3 +1,6 @@
+import { destination, usePartnerDevice } from '../notifications/partners'
+import { Social, SocialLinks, firstRoute, type Route } from '../features/groups/Social'
+import { listen } from '../features/groups/links'
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { AppState, AccessibilityInfo, BackHandler, View } from 'react-native'
 import { useFocusEffect } from 'expo-router'
@@ -13,7 +16,7 @@ import { Today } from '../features/settings/Today'
 import { syncReminder, type ReminderState } from '../notifications/ReminderPanel'
 import type { Edition } from '../features/bible/scripture'
 
-export function Home({ user, offline }: { user: User; offline: boolean }) {
+export function Home({ user, offline, event }: { user: User; offline: boolean; event?: string }) {
   const [data, setData] = useState<AccountData | null>(null)
   const [failure, setFailure] = useState(false),
     [attempt, retry] = useState(0)
@@ -24,6 +27,34 @@ export function Home({ user, offline }: { user: User; offline: boolean }) {
   const [reminder, setReminder] = useState<ReminderState>('loading')
   const firstRequest = useRef(false)
   const id = user.id
+  const device = usePartnerDevice(id, offline, reminder)
+  const [checking, check] = useState(!!event)
+  const [social, open] = useState<Route>()
+  useEffect(() => {
+    if (!event) return
+    let live = true
+    void destination(id, event)
+      .then((route) => {
+        if (live) open(route)
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (live) check(false)
+      })
+    return () => {
+      live = false
+    }
+  }, [id, event])
+  const [continued, proceed] = useState(false)
+  const [invitation, received] = useState(0)
+  useEffect(
+    () =>
+      listen((token) => {
+        received((n) => n + 1)
+        open({ screen: 'review', token })
+      }),
+    [],
+  )
   const name =
     typeof user.user_metadata?.display_name === 'string'
       ? user.user_metadata.display_name.trim()
@@ -112,9 +143,21 @@ export function Home({ user, offline }: { user: User; offline: boolean }) {
   )
   async function signOut() {
     if (!supabase) return
-    const { error } = await supabase.auth.signOut({ scope: 'local' })
-    if (error) throw error
+    await device.beforeLogout()
+    try {
+      const { error } = await supabase.auth.signOut({ scope: 'local' })
+      if (error) throw error
+    } catch (error) {
+      device.resume()
+      throw error
+    }
   }
+  if (checking)
+    return (
+      <Page>
+        <Copy>Checking access…</Copy>
+      </Page>
+    )
   if (!data)
     return failure ? (
       <Recovery
@@ -142,6 +185,31 @@ export function Home({ user, offline }: { user: User; offline: boolean }) {
         }}
       />
     )
+  const intent = profile?.intent
+  const suggested =
+    !continued && !settings && (intent === 'partner' || intent === 'group')
+      ? firstRoute(intent)
+      : undefined
+  const route = social ?? suggested
+  if (route && profile && intent && !needsProfile) {
+    const finish = () => {
+      open(undefined)
+      proceed(true)
+    }
+    return (
+      <Social
+        key={route.screen + invitation}
+        id={id}
+        name={profile.display_name}
+        initial={route}
+        device={device}
+        offline={offline}
+        setup={!settings}
+        finish={finish}
+        close={social ? () => open(undefined) : finish}
+      />
+    )
+  }
   function saveSettings(saved: Settings) {
     firstRequest.current = true
     setData((old) => (old ? { ...old, settings: saved } : old))
@@ -165,6 +233,9 @@ export function Home({ user, offline }: { user: User; offline: boolean }) {
           ) : (
             <Today
               settings={settings}
+              social={
+                <SocialLinks id={id} offline={offline} intent={intent ?? 'solo'} open={open} />
+              }
               reminder={reminder}
               retry={() => refresh(true)}
               reloadReading={() => retry((x) => x + 1)}
