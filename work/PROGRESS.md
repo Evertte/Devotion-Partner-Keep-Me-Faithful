@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M2 habit loop |
-| **Current gate** | [T15–T16 · M2 design](reports/2026-12-22-T15-T16-design.md) · APPROVED by the [Authority](verdicts/2026-12-22-T15-T16-verdict.md) |
-| **Next task** | After Release, Developer starts T17 · M2 tables and access rules |
-| **Waiting on** | Release to push the approved M2 design in [autonomous mode](CONTROL.md). |
+| **Current gate** | [T15–T16 · M2 design](reports/2026-12-22-T15-T16-design.md) · DONE after [Authority approval](verdicts/2026-12-22-T15-T16-verdict.md) |
+| **Next task** | Developer starts T17 · M2 tables and access rules |
+| **Waiting on** | Developer to begin T17 in [autonomous mode](CONTROL.md). |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `d541ebe` · T14 marked DONE on main after M2 plan commit `cc03ef7`. |
+| **Last push** | `5fb625b` · M2 design on main after Authority approval. |
 
 ## Milestone tracker
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
-| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14 DONE · T15–T16 APPROVED · T17–T27 TODO |
+| M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T16 DONE · T17–T27 TODO |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
 ## Log (newest last)
@@ -138,3 +138,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T15–T16 · Started the design gate report after the first-round Authority verdict.
 - 2026-12-22 · Reporter · T15–T16 · Completed the [M2 design report](reports/2026-12-22-T15-T16-design.md). Both tasks are APPROVED for Release. Developer starts T17 after the push.
 - 2026-12-22 · Release · T15–T16 · Started release checks for the M2 design after the first-round Authority approval.
+- 2026-12-22 · Release · T15–T16 · Pushed `5fb625b` to main after Authority approval. Both design tasks marked DONE. T17 is next.
