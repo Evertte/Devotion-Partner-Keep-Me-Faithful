@@ -304,10 +304,12 @@ export function Mark() {
 export function Recovery({
   text,
   retry,
+  signIn,
   logout,
 }: {
   text: string
   retry: () => void
+  signIn?: () => void
   logout?: () => void
 }) {
   const router = useRouter()
@@ -315,6 +317,11 @@ export function Recovery({
     <Page>
       <Copy tone="clay">{text}</Copy>
       <Action onPress={retry}>Try again</Action>
+      {signIn && (
+        <Action link onPress={signIn}>
+          Sign in
+        </Action>
+      )}
       {logout && (
         <Action link onPress={logout}>
           Sign out

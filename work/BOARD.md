@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** None. T04–T10 are DONE. T11 is next.
+**Current gate:** [T11 and T12 · Tester → Quality](handoffs/2026-12-22-T11-T12-tester-to-quality.md) · APPROVED.
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -25,6 +25,6 @@ See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each chang
 | T08 | M1 | Developer | Add starter plans and Recommended preview | DONE | [handoff](handoffs/2026-12-21-T04-T10-developer-to-tester.md) · `a056e34` |
 | T09 | M1 | Developer | Save daily time and devotion goal | DONE | [handoff](handoffs/2026-12-21-T04-T10-developer-to-tester.md) · `a056e34` |
 | T10 | M1 | Developer | Schedule and reconcile daily reminders | DONE | [handoff](handoffs/2026-12-21-T04-T10-developer-to-tester.md) · `a056e34` |
-| T11 | M1 | Tester | Verify accounts, isolation and settings | TODO | — |
-| T12 | M1 | Tester | Check offline reading and reminders on both platforms | TODO | — |
+| T11 | M1 | Tester | Verify accounts, isolation and settings | APPROVED | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) |
+| T12 | M1 | Tester | Check offline reading and reminders on both platforms | APPROVED | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) |
 | T13 | M1 | Quality | Review M1 against the spec and gate criteria | TODO | — |

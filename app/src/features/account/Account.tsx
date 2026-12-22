@@ -3,13 +3,13 @@ import { useRouter } from 'expo-router'
 import { View } from 'react-native'
 import { Action, Page, Copy, Notice, Field, ErrorText, Group, Mark } from '../../ui/components'
 import { supabase } from '../../data/client'
-import { storage } from '../../data/storage'
+import { pendingChoice } from '../../data/storage'
 import { ChoiceScreen } from '../onboarding/ChoiceScreen'
 import { space } from '../../ui/theme'
 
-export function Account({ offline, signedOut }: { offline: boolean; signedOut: boolean }) {
+export function Account({ offline, initialLogin }: { offline: boolean; initialLogin: boolean }) {
   const router = useRouter()
-  const [login, setLogin] = useState(signedOut)
+  const [login, setLogin] = useState(initialLogin)
   const [name, setName] = useState(''),
     [email, setEmail] = useState(''),
     [password, setPassword] = useState('')
@@ -122,7 +122,7 @@ export function Account({ offline, signedOut }: { offline: boolean; signedOut: b
       <ChoiceScreen
         verified={false}
         submit={async (intent) => {
-          await storage.setItem('intent.' + pending, intent)
+          await pendingChoice.save(pending, intent)
           setVerify(true)
         }}
       />

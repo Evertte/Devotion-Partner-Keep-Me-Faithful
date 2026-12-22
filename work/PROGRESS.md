@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T04–T10 · Developer → Tester](reports/2026-12-21-T04-T10-development.md) · DONE |
-| **Next task** | Tester starts T11 · accounts, isolation and settings |
-| **Waiting on** | Tester to begin T11. |
-| **Blockers** | Live account and policy checks need a configured Supabase environment. Device runs and reminder delivery checks need native builds. Xcode and the Android SDK are absent. |
-| **Last push** | `a056e34` · T04–T10 M1 development work on main. |
+| **Current gate** | [T11 and T12 · Tester → Quality](reports/2026-12-22-T11-T12-testing.md) · APPROVED |
+| **Next task** | After Release, Quality starts T13 · M1 product review |
+| **Waiting on** | Release to commit and push the approved [tests and four fixes](handoffs/2026-12-22-T11-T12-tester-to-quality.md). |
+| **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
+| **Last push** | `cc67b8a` · T04–T10 marked DONE on main after M1 development commit `a056e34`. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T10 DONE · T11 next |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T10 DONE · T11 and T12 APPROVED · T13 TODO |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -86,3 +86,23 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T04–T10 · The Owner replied “approve”. Recorded all seven tasks as APPROVED on the board and milestone tracker for Release.
 - 2026-12-22 · Release · T04–T10 · Started checking the approved app, SQL migrations and M1 development records for release.
 - 2026-12-22 · Release · T04–T10 · Pushed `a056e34` to main. M1 app and migrations released. All seven tasks marked DONE.
+- 2026-12-22 · Tester · T11 · Started independent account, isolation and settings checks on the M1 release.
+- 2026-12-22 · Developer · T11/T12 · Started rework for M1-01. Use the actual next scheduled instant when a time is skipped by a clock change.
+- 2026-12-22 · Tester · T12 · Flagged a reminder time mismatch during T11 review. Sent [M1-01](handoffs/2026-12-22-T11-T12-tester-to-developer.md) to Developer for rework before the full T12 run.
+- 2026-12-22 · Developer · T11/T12 · Finished M1-01 confirmation fix. Type-check, lint and all 10 existing tests passed. Returned to Tester for the clock-change regression check.
+- 2026-12-22 · Developer · T11/T12 · Started M1-02 and M1-03. Clear the previous reminder schedule at the account boundary and invalidate another account’s pending setup choice.
+- 2026-12-22 · Tester · T11 · Six PostgreSQL scenarios passed. Sent M1-02 and M1-03 to Developer after reproducing stale reminders and a retained verification draft during account changes.
+- 2026-12-22 · Tester · T11 · Resumed independent checks after M1-02 and M1-03. Account switching now clears the old schedule and draft. Both retests passed.
+- 2026-12-22 · Tester · T12 · Started the full offline reading and reminder run, including the M1-01 retest and a source comparison.
+- 2026-12-22 · Developer · T11/T12 · Finished M1-02 and M1-03. All 10 app tests and 10 rendered scenarios passed, along with type-check, lint and both platform exports. Tester confirmed the three fixes.
+- 2026-12-22 · Developer · T11/T12 · Started M1-04 after Tester reproduced the missing Sign in action during account recovery.
+- 2026-12-22 · Tester · T11 · Sent M1-04 to Developer. A failed restore leaves no direct sign-in action on screen 01.
+- 2026-12-22 · Tester · T11 · Resumed testing after M1-04 and began the final regression run.
+- 2026-12-22 · Developer · T11/T12 · Finished M1-04. Type-check, lint, 10 app tests, 12 simulated screen checks and both Expo exports passed. Returned all four [fixes](handoffs/2026-12-22-T11-T12-developer-to-tester.md) for independent verification.
+- 2026-12-22 · Tester · T11 · Finished account and settings verification. Six database scenarios passed. The sign-in recovery fix and both account-change fixes passed retesting.
+- 2026-12-22 · Tester · T12 · Finished offline and reminder checks. All 12 simulated scenarios, 10 app tests, lint, type-check and 62,200 verse comparisons passed. M1-01 passed. Native and live service checks remain open. [T11 and T12 handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) is AWAITING_APPROVAL.
+- 2026-12-22 · Reporter · T11/T12 · Started reviewing the Tester handoffs, Developer fixes and independent test results.
+- 2026-12-22 · Reporter · T11/T12 · Completed the [M1 testing report](reports/2026-12-22-T11-T12-testing.md). All four fixes passed retesting. Both tasks are AWAITING_APPROVAL with live service and device checks outstanding.
+- 2026-12-22 · Reporter · T11/T12 · Started recording the Owner’s approval and deferral of live Supabase setup.
+- 2026-12-22 · Reporter · T11/T12 · The Owner replied “approve” and will provide Supabase details later. Recorded both tasks as APPROVED for Release. Live and device checks remain in scope.
+- 2026-12-22 · Release · T11/T12 · Started release checks for the approved M1 tests and four fixes.

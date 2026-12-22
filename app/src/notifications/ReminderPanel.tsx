@@ -85,7 +85,12 @@ export function ReminderPanel({
               dateStyle: 'medium',
               timeZone: zone,
             })}{' '}
-            at {time}
+            at{' '}
+            {new Date(state).toLocaleTimeString(undefined, {
+              hour: 'numeric',
+              minute: '2-digit',
+              timeZone: zone,
+            })}
           </Copy>
           <Action link onPress={edit}>
             Edit time
