@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T32–T41 development](reports/2026-12-22-T32-T41-development.md) · APPROVED by Owner after [independent approval](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| **Next task** | After Release, Tester starts T42–T43. |
-| **Waiting on** | Release to push the approved M3 implementation and [18 screenshots](reports/2026-12-22-M3-frontend.md). |
+| **Current gate** | [T32–T41 development](reports/2026-12-22-T32-T41-development.md) · DONE · Owner approved after [independent approval](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
+| **Next task** | Tester starts T42–T43. |
+| **Waiting on** | Independent testing of relationships, privacy and notification delivery. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `aa2e02a` · M3 design on main. |
+| **Last push** | `e0ac1f0` · M3 development and [18 screenshots](reports/2026-12-22-M3-frontend.md) on main. |
 
 ## Milestone tracker
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T31 DONE · T32–T41 APPROVED · T42–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T41 DONE · T42–T44 TODO |
 
 ## Log (newest last)
 
@@ -251,3 +251,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T32–T41 · Started recording the Owner’s approval of M3 development.
 - 2026-12-22 · Reporter · T32–T41 · Owner approval recorded on the board and in the development report. Ready for Release.
 - 2026-12-22 · Release · T32–T41 · Started checking the Owner-approved M3 development release after the second Authority review.
+- 2026-12-22 · Release · T32–T41 · Pushed `e0ac1f0` to main after Owner approval. All ten development tasks marked DONE. T42–T43 next.

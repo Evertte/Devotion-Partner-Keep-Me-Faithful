@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M3 development · T32–T41 APPROVED by the Owner. Release next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M3 development · T32–T41 DONE. Tester T42–T43 next. **Mode:** see [CONTROL.md](CONTROL.md).
 **Frontend reports** · Whenever frontend work changes a screen, the Developer includes screenshots of the running app in the handoff. The Reporter embeds them in the Owner’s review report with captions identifying the screen, state and platform. Use sample data and keep personal content and usable invite codes out of the pictures.
 
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
@@ -62,16 +62,16 @@ See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role 
 | T29 | M3 | Designer | Map invitations and the accountability home | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
 | T30 | M3 | Designer | Design rosters, stable matching and grace | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
 | T31 | M3 | Designer | Specify chat, reflection sharing and encouragement | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
-| T32 | M3 | Developer | Create groups and redeem invitations | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T33 | M3 | Developer | Maintain stable pairs and consent | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T34 | M3 | Developer | Connect grace rules and limited progress reads | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T35 | M3 | Developer | Implement membership-scoped chat and cards | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T36 | M3 | Developer | Connect onboarding, links and membership screens | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T37 | M3 | Developer | Build the roster, assignments and grace controls | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T38 | M3 | Developer | Connect room history, replies and reactions | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T39 | M3 | Developer | Route optional reflections from completion | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T40 | M3 | Developer | Queue nudges and missed-day alerts | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| T41 | M3 | Developer | Deliver encouragement and handle notification taps | APPROVED | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
+| T32 | M3 | Developer | Create groups and redeem invitations | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T33 | M3 | Developer | Maintain stable pairs and consent | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T34 | M3 | Developer | Connect grace rules and limited progress reads | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T35 | M3 | Developer | Implement membership-scoped chat and cards | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T36 | M3 | Developer | Connect onboarding, links and membership screens | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T37 | M3 | Developer | Build the roster, assignments and grace controls | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T38 | M3 | Developer | Connect room history, replies and reactions | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T39 | M3 | Developer | Route optional reflections from completion | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T40 | M3 | Developer | Queue nudges and missed-day alerts | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
+| T41 | M3 | Developer | Deliver encouragement and handle notification taps | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
 | T42 | M3 | Tester | Verify relationships, history and private data | TODO | — |
 | T43 | M3 | Tester | Verify accountability and delivery end to end | TODO | — |
 | T44 | M3 | Quality | Review the complete MVP accountability experience | TODO | — |
