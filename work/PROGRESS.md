@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T13 · Quality → Owner](reports/2026-12-22-T13-quality.md) · APPROVED |
-| **Next task** | After Release, the Architect plans M2. |
-| **Waiting on** | Release to commit and push the approved [M1 review](../docs/quality/REVIEW-M1.md) and three fixes. |
+| **Current gate** | [T13 · Quality → Owner](reports/2026-12-22-T13-quality.md) · DONE |
+| **Next task** | Architect planning for M2. |
+| **Waiting on** | No active gate. [M1 review](../docs/quality/REVIEW-M1.md) closed with notes. |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `ea539f9` · T11/T12 marked DONE on main after testing commit `2921208`. |
+| **Last push** | `a71fac4` · T13 Quality review and three fixes on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T12 DONE · T13 APPROVED · Ready with notes |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -120,3 +120,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T13 · Started recording the Owner’s approval of the M1 Quality gate.
 - 2026-12-22 · Reporter · T13 · The Owner replied “approve”. Recorded T13 as APPROVED for Release. Manual checks D1–D4 remain open before rollout.
 - 2026-12-22 · Release · T13 · Started release checks for the approved M1 Quality review, three fixes and regression tests.
+- 2026-12-22 · Release · T13 · Pushed `a71fac4` to main. T13 marked DONE. M1 closed with notes, with D1–D4 still open before rollout.
