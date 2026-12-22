@@ -16,13 +16,20 @@ Individuals can use the app alone, but it is built mainly for **pairs and groups
 - Settings can be changed at any time.
 
 ## 3. Bible
-- Everything happens **inside the app**, so the app can measure the time spent.
+- **MVP: in-app Bible only** (D019). Everything happens inside the app, so the app can measure the time spent.
 - Launch translations: **KJV** and **WEB** (World English Bible), both public domain, bundled for offline reading.
-- **"Own Bible" option:** the user reads from their own Bible while the in-app timer runs; the day still counts.
+- **After the MVP (D022, proposed):** reading from your own Bible, with the **physical Bible recommended**:
+  - **Face-down focus timer:** runs only while the phone is face down and still, and pauses if it's picked up
+  - **Passage logging:** pick what you'll read and build a reading history
+  - **Verse check-in:** "Which verse spoke to you?", with the verse shown from the built-in Bible
+  - **Optional photo** of the open page, shared with the reflection card
+  - **Online Bible** in an in-app browser, so the timer keeps running
+  - Onboarding step: "How will you read God's Word?"
 - Later: licensed translations (NIV, NKJV, ESV, NLT) through publisher licensing or API.Bible.
 
 ## 4. Devotion session
-- Reading screen (plan passage or free reading) + **timer** for the chosen minutes.
+- **Before starting:** a gentle suggestion to **put the phone on silent / Do Not Disturb** (D020), e.g. *"Put your phone on silent so nothing interrupts your time with God 🙏"*, with "Done" and "Don't remind me" options.
+- Reading screen (plan passage or free reading) + **timer** for the chosen minutes. The timer **pauses if the user leaves the app** and continues when they return.
 - When the session is finished, the day is marked **complete**.
 - **Optional reflection** at the end. Where it goes:
   - In a **group** → the **group chat**
@@ -32,9 +39,17 @@ Individuals can use the app alone, but it is built mainly for **pairs and groups
 ## 5. Streaks and accountability
 - A **streak** counts consecutive days with a completed devotion.
 - Friends (partners and group members) can see a user's **streak and missed days**.
-- **Each user sets their own grace period:** the number of missed days before their friends are alerted.
+- **Grace period:** the number of missed days before friends are alerted. Who sets it (D018):
+  - **In a group:** the **group leader (admin)** sets it for the whole group.
+  - **In a pair:** the **two partners agree** on it together (one proposes, the other accepts).
 - Friends can **nudge**: send an encouragement or a reminder.
 - Tone is always **loving, never shaming**.
+
+## 5b. Onboarding
+- Right after sign-up: **"Who will keep you faithful?"** (D021)
+  - 🤝 **A partner** (recommended): invite a friend straight away
+  - 👥 **A group**: create one or join with a code
+  - 🙋 **Just me for now**: with a gentle reminder later ("Faith grows better together. Invite a partner?")
 
 ## 6. Groups and accountability pairs
 - Any user can **create a group** and invite people (code / link). **The creator is the admin.**

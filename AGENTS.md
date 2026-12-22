@@ -23,7 +23,7 @@ No agent may do any of the following without the Owner's explicit approval:
 - Change the **tech stack**, add a paid service, or add a major dependency
 - Change **pricing, billing, or product direction**
 - Change or override anything marked `Approved` in [docs/decisions/DECISIONS.md](docs/decisions/DECISIONS.md)
-- Push to a remote, publish, deploy, or submit to an app store
+- Push to GitHub (only the **Release** agent pushes, and only after the Owner's `approve`), publish, deploy, or submit to an app store
 - Delete another role's work
 
 If something is unclear, **ask the Owner. Never guess a requirement.**
@@ -40,6 +40,7 @@ If something is unclear, **ask the Owner. Never guess a requirement.**
 | 4 | **Tester** | Correctness: test plans, automated tests, bugs | `tests/`, `app/**/__tests__/`, `docs/testing/`, `work/handoffs/` | [agents/tester.md](agents/tester.md) |
 | 5 | **Quality** | Product review against the spec and the app's values | `docs/quality/`, `work/handoffs/` | [agents/quality.md](agents/quality.md) |
 | 6 | **Reporter** | Gathers all changes and reports to the Owner in chat | `work/reports/`, `work/BOARD.md` (status only) | [agents/reporter.md](agents/reporter.md) |
+| 7 | **Release** | Commits and pushes approved work to GitHub, **only after the Owner's `approve`** | git (commit + push), `work/BOARD.md` (status + commit hash) | [agents/release.md](agents/release.md) |
 
 Every agent may **read** the whole repo. Agents **write only** to their own folders.
 Anyone may *propose* a decision; only the Owner approves it.
@@ -55,6 +56,7 @@ Owner request
 Architect ──► GATE ──► Designer ──► GATE ──► Developer ──► GATE ──► Tester ──► GATE ──► Quality ──► GATE ──► Owner
                 │                     │                      │                   │                   │
                 └──────── at every GATE the Reporter summarizes for the Owner, and work STOPS ────────┘
+                └──────── after every `approve`, the Release agent pushes to GitHub ─────────────────┘
 ```
 
 ### At every GATE
@@ -62,7 +64,7 @@ Architect ──► GATE ──► Designer ──► GATE ──► Developer �
 2. It sets its task on [work/BOARD.md](work/BOARD.md) to `AWAITING_APPROVAL`.
 3. The **Reporter** runs [skills/summary-report](skills/summary-report/SKILL.md) and posts a summary in chat for the Owner.
 4. **All work stops.** The Owner replies with one of:
-   - **`approve`**: the next agent may start. Task → `APPROVED`, then `DONE`.
+   - **`approve`**: task → `APPROVED`. The **Release** agent commits and pushes the approved work to GitHub ([skills/git-push](skills/git-push/SKILL.md)), sets the task to `DONE`, then the next agent may start.
    - **`change: …`**: the same agent revises. Task → `CHANGES_REQUESTED`.
    - **`reject`**: the work is dropped or rethought. The Architect proposes a new plan.
 
@@ -118,7 +120,7 @@ Your task is <TASK-ID> on work/BOARD.md.
 Stop at the gate and wait for the Owner's approval.
 ```
 
-Roles: `architect`, `designer`, `developer`, `tester`, `quality`, `reporter`.
+Roles: `architect`, `designer`, `developer`, `tester`, `quality`, `reporter`, `release`.
 
 ---
 
@@ -136,4 +138,5 @@ Roles: `architect`, `designer`, `developer`, `tester`, `quality`, `reporter`.
 | [work/handoffs/](work/handoffs/) | Handoffs between agents |
 | [work/reports/](work/reports/) | Reporter's summaries for the Owner |
 | [templates/](templates/) | Task, handoff, decision and report templates |
+| GitHub | https://github.com/Evertte/Devotion-Partner-Keep-Me-Faithful (`main`) |
 | `app/` | The mobile app (created by the Developer after the architecture is approved) |
