@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M3 design · T29–T31 APPROVED by the Owner. Release next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M3 design · T29–T31 DONE. Developer T32 next. **Mode:** see [CONTROL.md](CONTROL.md).
 **Frontend reports** · Whenever frontend work changes a screen, the Developer includes screenshots of the running app in the handoff. The Reporter embeds them in the Owner’s review report with captions identifying the screen, state and platform. Use sample data and keep personal content and usable invite codes out of the pictures.
 
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
@@ -59,9 +59,9 @@ See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|
 | T28 | M3 | Architect | Plan mutual accountability, stable partners, shared rooms and alerts | DONE | [handoff](handoffs/2026-12-22-T28-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T28-verdict.md) · `326cff4` |
-| T29 | M3 | Designer | Map invitations and the accountability home | APPROVED | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) |
-| T30 | M3 | Designer | Design rosters, stable matching and grace | APPROVED | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) |
-| T31 | M3 | Designer | Specify chat, reflection sharing and encouragement | APPROVED | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) |
+| T29 | M3 | Designer | Map invitations and the accountability home | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
+| T30 | M3 | Designer | Design rosters, stable matching and grace | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
+| T31 | M3 | Designer | Specify chat, reflection sharing and encouragement | DONE | [handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) · [verdict](verdicts/2026-12-22-T29-T31-verdict.md) · `aa2e02a` |
 | T32 | M3 | Developer | Create groups and redeem invitations | TODO | — |
 | T33 | M3 | Developer | Maintain stable pairs and consent | TODO | — |
 | T34 | M3 | Developer | Connect grace rules and limited progress reads | TODO | — |

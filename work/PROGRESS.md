@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T29–T31 · M3 design](reports/2026-12-22-T29-T31-design.md) · APPROVED by Owner after [independent review](verdicts/2026-12-22-T29-T31-verdict.md) |
-| **Next task** | After Release, Developer starts T32 · create groups and redeem invitations. |
-| **Waiting on** | Release to push the approved M3 design. |
+| **Current gate** | [T29–T31 · M3 design](reports/2026-12-22-T29-T31-design.md) · DONE · Owner approved after [independent review](verdicts/2026-12-22-T29-T31-verdict.md) |
+| **Next task** | Developer starts T32 · create groups and redeem invitations. |
+| **Waiting on** | Developer to begin T32. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `326cff4` · M3 architecture and task breakdown on main. |
+| **Last push** | `aa2e02a` · M3 design on main. |
 
 ## Milestone tracker
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 DONE · T29–T31 APPROVED · T32–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T31 DONE · T32–T44 TODO |
 
 ## Log (newest last)
 
@@ -213,3 +213,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Architect · M3 · Added the Owner’s standing frontend screenshot requirement to the board for Developer and Reporter.
 - 2026-12-22 · Reporter · T29–T31 · Recorded Owner approval in the board and report. Ready for Release.
 - 2026-12-22 · Release · T29–T31 · Started release checks for the Owner-approved M3 design.
+- 2026-12-22 · Release · T29–T31 · Pushed `aa2e02a` to main after Owner approval. All three design tasks marked DONE. T32 is next.
