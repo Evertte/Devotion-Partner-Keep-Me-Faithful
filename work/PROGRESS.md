@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T11 and T12 · Tester → Quality](reports/2026-12-22-T11-T12-testing.md) · APPROVED |
-| **Next task** | After Release, Quality starts T13 · M1 product review |
-| **Waiting on** | Release to commit and push the approved [tests and four fixes](handoffs/2026-12-22-T11-T12-tester-to-quality.md). |
+| **Current gate** | [T11 and T12 · Tester → Quality](reports/2026-12-22-T11-T12-testing.md) · DONE |
+| **Next task** | Quality starts T13 · M1 product review |
+| **Waiting on** | Quality to begin T13. |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `cc67b8a` · T04–T10 marked DONE on main after M1 development commit `a056e34`. |
+| **Last push** | `2921208` · T11/T12 testing and four fixes on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T10 DONE · T11 and T12 APPROVED · T13 TODO |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T12 DONE · T13 TODO |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -106,3 +106,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T11/T12 · Started recording the Owner’s approval and deferral of live Supabase setup.
 - 2026-12-22 · Reporter · T11/T12 · The Owner replied “approve” and will provide Supabase details later. Recorded both tasks as APPROVED for Release. Live and device checks remain in scope.
 - 2026-12-22 · Release · T11/T12 · Started release checks for the approved M1 tests and four fixes.
+- 2026-12-22 · Release · T11/T12 · Pushed `2921208` to main. Both testing tasks marked DONE. Manual checks D1–D4 remain open.
