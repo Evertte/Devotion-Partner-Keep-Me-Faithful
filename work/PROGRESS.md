@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T28 · M3 architecture](reports/2026-12-22-T28-architecture.md) · DONE after [Authority approval in round 1](verdicts/2026-12-22-T28-verdict.md) |
-| **Next task** | Designer starts T29–T31 · invitations, stable matching, grace, chat and encouragement |
-| **Waiting on** | Designer to begin T29. |
+| **Current gate** | [T29–T31 · M3 design](reports/2026-12-22-T29-T31-design.md) · APPROVED by Owner after [independent review](verdicts/2026-12-22-T29-T31-verdict.md) |
+| **Next task** | After Release, Developer starts T32 · create groups and redeem invitations. |
+| **Waiting on** | Release to push the approved M3 design. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
 | **Last push** | `326cff4` · M3 architecture and task breakdown on main. |
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 DONE · T29–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 DONE · T29–T31 APPROVED · T32–T44 TODO |
 
 ## Log (newest last)
 
@@ -199,3 +199,17 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T28 · Completed the [M3 architecture report](reports/2026-12-22-T28-architecture.md). T28 is APPROVED for Release. Designer starts T29–T31 after the push.
 - 2026-12-22 · Release · T28 · Started release checks for the approved M3 architecture and task breakdown.
 - 2026-12-22 · Release · T28 · Pushed `326cff4` to main after Authority approval. T28 marked DONE. T29 is next.
+- 2026-12-22 · Designer · T29 · Started invitations and the accountability home after the T28 release.
+- 2026-12-22 · Designer · T29 · Finished setup, invitation recovery and multi-group navigation for the joint M3 design gate.
+- 2026-12-22 · Designer · T30 · Started roster changes, stable matching and separate grace rules.
+- 2026-12-22 · Designer · T30 · Finished group and direct progress views, agreement states, stable pairs, trio and membership changes.
+- 2026-12-22 · Designer · T31 · Started chat, optional reflection sharing and encouragement.
+- 2026-12-22 · Designer · T31 · Finished chat, reflection and encouragement states. Checked 32 contrast pairs and 375-point dimensions. [Joint T29–T31 handoff](handoffs/2026-12-22-T29-T31-designer-to-developer.md) AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T29–T31 · Started independent round 1 review of M3 design, sharing boundaries and recovery states.
+- 2026-12-22 · Authority · T29–T31 · [APPROVE, round 1](verdicts/2026-12-22-T29-T31-verdict.md). Screen coverage, membership boundaries, links and all 32 contrast checks passed. Ready for Release. Native and live checks remain open.
+- 2026-12-22 · Reporter · T29–T31 · Started the Owner’s status report and checked the design handoff, verdict and last release.
+- 2026-12-22 · Reporter · T29–T31 · Completed the [M3 design report](reports/2026-12-22-T29-T31-design.md). Independent review passed. Set AWAITING_APPROVAL for the Owner gate required by the session instructions. No push.
+- 2026-12-22 · Reporter · T29–T31 · Owner approved M3 design and requested screenshots for frontend reviews. Started updating the report and gate status.
+- 2026-12-22 · Architect · M3 · Added the Owner’s standing frontend screenshot requirement to the board for Developer and Reporter.
+- 2026-12-22 · Reporter · T29–T31 · Recorded Owner approval in the board and report. Ready for Release.
+- 2026-12-22 · Release · T29–T31 · Started release checks for the Owner-approved M3 design.

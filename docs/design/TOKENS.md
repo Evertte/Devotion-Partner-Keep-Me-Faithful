@@ -1,4 +1,4 @@
-# M1 and M2 visual system
+# M1–M3 visual system
 
 [Screen specifications](SCREENS.md) · [Voice](VOICE.md)
 
@@ -82,3 +82,19 @@ Use minutes and two-digit seconds, then “left”. For long values or increased
 **Streak** uses Label above a Reference count on Wash with 16 padding. Pair a decorative Leaf check with text for completion. Use ordinary Ink text for missed dates and Quiet for the welcome. No warning color for a missed day. A **journal entry** uses Detail for the date, Label for the reference and Body for the full text. Place 24 between entries. Keep the privacy line visible above the multiline Field.
 
 At 375 points, Action labels and Streak content have 303 points (335 − 32) or 311 at double scale (343 − 32). A full-column Field has 311 or 319 before borders. Give each component its own row. At 200% the 34/48 button label can use several lines. Stack Save, Skip and retry controls with 8 between targets and scroll them above the keyboard. Keep Date, goal, privacy line and long journal words wrappable. Preserve the 48-point Link and 52-point Action minimums in both themes. Verify actual wrapping and focus on both platforms in T26.
+
+## M3 · Partners and shared spaces
+
+Use the same light and dark roles and [app components](../../app/src/ui/components.tsx). Page contains Group sections. Copy in Label marks section headings, Body carries names and text, Quiet Detail carries context and dates. Action links stay underlined. Use plain text for “Admin”, “Waiting” and “Active”. A missed date uses Ink. A Notice can introduce a pending change. Reserve live announcements for short results, keeping personal content out of automatic speech.
+
+At 375 points the Page leaves 335 for a single column, 343 at 200%. With the existing 2-point selected borders, Choice leaves 267 for text beside its dot (335 − 32 − 4 − 20 − 12) or 307 below it (343 − 32 − 4). A Field with 1.5-point edges leaves 308 or 316. Group names, codes and translated labels break within the column. Never shrink type or insert spaces into a copied code. Let the 34/48 large button label wrap. Keep primary actions after the fields and stack alternate routes beneath. Use the same 48 minimum target, 52 minimum filled action and 8 gap throughout.
+
+For the roster use a vertical Group per person. Keep the display name in Label, the streak in Body and the link below. Use the same weight and spacing for each participant, including all three in a trio. In a grace editor, place the effective rule on Canvas before a pending Notice. Keep the new Field and action outside both blocks. Never use fill alone to distinguish a proposal from an agreement.
+
+For chat, place the full room name above the stream. Keep messages left-aligned and put a reflection on a non-live Wash Notice with Label for name, Reference for passage and Body for text. It leaves 303 points at 375 width and 311 at 200%. Keep controls outside the card. At normal size three equal reaction targets with two 8 gaps get (335 − 16) ÷ 3 ≈ 106 points each. Use vertical rows whenever words or counts wrap and at large text. Use Leaf text, an underline and the word “Selected” for an active reaction. Emoji are decorative beside their text alternatives. Preserve the visible message on resize. Keep the reply label, multiline Field and full-width Send reachable above the keyboard, with no floating overlay.
+
+### M3 walkthrough on each platform
+
+1. At 375 points in light and dark mode, use two long matching group names and a long unbroken code. Read each full label and the exact code. Open an invitation, cancel native sharing and return to the same result. Confirm that Back and the primary action are reachable with one hand.
+2. Set text to 200%, then the largest supported setting. Confirm a trio proposal, compare active and pending grace and post a multiline reflection with the keyboard open. Require a visible destination, no horizontal scrolling and a reachable Skip. Resize with a reply in progress and check the cursor and reading position.
+3. With VoiceOver or TalkBack, follow the active rule before the proposed one. Navigate duplicate room labels, read a card, toggle each reaction and receive an insert while reading history. Check that focus stays put, status is spoken once and personal text is spoken only on request. Revoke access during a reply and check that Back cannot reveal the old room.

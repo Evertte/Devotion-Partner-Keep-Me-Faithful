@@ -1,6 +1,6 @@
 # Writing for Devotion Partner
 
-[M1 and M2 screens](SCREENS.md) · [Daily selection](../architecture/DATA_MODEL.md) · [Notification rules](../architecture/NOTIFICATIONS.md)
+[M1–M3 screens](SCREENS.md) · [Daily selection](../architecture/DATA_MODEL.md) · [Notification rules](../architecture/NOTIFICATIONS.md)
 
 Speak like someone making room for a friend. Give a concrete invitation, allow a pause and leave the response to the reader. Avoid urgency, guilt, comparisons and promises about what God will do in exchange for completing a task. Keep app-written words visibly separate from Scripture. Never paraphrase a verse inside the reading itself.
 
@@ -42,7 +42,7 @@ Use the verse heading once. The preview and reading view use the same passage, p
 
 Give both people an active role. Each reads Scripture and prays daily, and each can reach out with encouragement. Use the same language for the person who invites a friend and the one who accepts. In a group, every member takes part. Leave each person free to choose their own time.
 
-For a future invitation, “Let’s each read the Bible and pray every day. We can encourage each other along the way.” For a group, “We each make time for Scripture and prayer every day. We’re here to encourage one another.” These are tone examples for M3. M1 saves only the choice.
+For an invitation, “Let’s each read the Bible and pray every day. We can encourage each other along the way.” For a group, “We each make time for Scripture and prayer every day. We’re here to encourage one another.” See the M3 share text below. M1 saves only the choice.
 
 ## Copy by moment
 
@@ -65,4 +65,26 @@ For a future invitation, “Let’s each read the Bible and pray every day. We c
 | Partner context | “{name} could use some encouragement. Send a nudge?” | M3 after permission and membership checks |
 | Solo invitation | “Faith grows better together. Invite a partner?” | M3 in-app prompt after seven days if still alone |
 
-M3 lines guide tone only. Keep names, missed dates, counts, private text and replies off the lock screen. Use simple verbs, offer a next step when something fails and avoid guilt, rankings or pressure to share.
+Use these M3 lines for the corresponding events. Keep names, missed dates, counts, private text and replies off the lock screen. Use simple verbs, offer a next step when something fails and avoid guilt, rankings or pressure to share.
+
+## M3 · Invitations
+
+Use the following text only in the share sheet the inviter opens, followed by the issued link. Keep codes and links out of notifications.
+
+- Direct · “Let’s each read the Bible and pray every day. We can encourage each other along the way. This invitation is for one friend and expires on {date}.”
+- Group · “Join {group} in Devotion Partner. We each make time for Scripture and prayer every day. We’re here to encourage one another. This invitation expires on {date}.”
+
+## M3 · Grace and belonging
+
+- For someone waiting, “You’re the first member. Invite a friend when you’re ready.”
+- For a trio, “You’re partners. Each of you can reach out to either friend.”
+- For a proposed rule, “Waiting for {partner}.” Keep the current agreement visible. Avoid any suggestion that a friend is late.
+- For a missed day, use the ordinary date and an invitation to encourage. Never label someone by their streak or ask them to explain.
+
+## M3 · Encouragement and sharing
+
+Use “Devotion Partner” as the push title. For either nudge use “Someone is cheering you on today.” For the qualifying missed-day alert use “A little encouragement could mean a lot today.” Send only generic copy and an opaque event reference. No names, group labels, dates, counts, card text, message previews or invitation details. No push for chat, reflections or reactions.
+
+In the signed-in app after access checks, encouragement reads “I’m cheering you on today.” A reminder reads “A quiet moment for Scripture and prayer when you’re ready.” Keep the recipient’s options open. Never suggest that they owe someone a reply.
+
+Before sharing, name the room in “Your name, passage and reflection will appear in {room}.” Use “Post to {room}” for a chat and “Save to journal” for a private entry. A failure always leaves the confirmed day intact.

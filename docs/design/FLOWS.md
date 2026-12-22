@@ -1,4 +1,4 @@
-# M1 and M2 journeys · Devotion Partner
+# M1–M3 journeys · Devotion Partner
 
 [T02 and T03](../architecture/TASKS-M1.md) · [Decisions](../decisions/DECISIONS.md) · [Screen key](SCREENS.md) · [Voice and starter readings](VOICE.md)
 
@@ -88,3 +88,43 @@ Follow [T15–T16](../architecture/TASKS-M2.md) and the [timing rules](../archit
 4. **06 → My journal → 13** shows the author’s saved entries. There is no shared destination in M2. A partner or group selection in 02 is intent only. Never repost private entries. On sign-out or account change clear all personal views, drafts and timer state and ignore earlier replies. No private content goes to notifications or logs.
 
 Each person earns credit independently. Grace affects future alerts only. M2 has no relationship controls, nudges or partner alerts. See the [access rules](../architecture/SECURITY.md) for M3.
+
+## M3 · Finding each other
+
+[T29–T31](../architecture/TASKS-M3.md) replace the development notices and the post-verification shortcut to 05. Keep M1 recovery and M2 credit intact. Use the [access matrix](../architecture/SECURITY.md) on every return.
+
+```text
+01 → 02 → 03 if required → verified profile and saved choice
+  ├─ A partner → 15 Invite a partner
+  ├─ A group → 16 Create a group or 17 Join with a code
+  └─ Just me for now → 05 Daily devotion
+Invitation link → resolve account and any missing name/choice → 17 Review invitation
+Setup continues → 05 if needed → 06 Today
+06 → 14 Partners and groups → 15, 16, 17 or an active relationship
+06 → My journal → 13, unchanged
+```
+
+- Keep a pending invitation separate from a saved choice. Open 17 for an explicit link after verification, ahead of the normal choice route. Cancelling returns to that route. If verification lost the link, reopen it after signing in. Never redeem from launch, a preview, or a saved choice. A new account can continue setup without sending, joining or waiting.
+- On return, resume missing setup steps. For an earlier partner or group intent with no membership, offer the matching path immediately in setup or on Today for a configured account. No automatic issuance. Returning members open Today and see their current relationships in 14. One daily goal serves every relationship.
+- Ama shares a direct link with Jo. Jo reviews it, accepts once and finishes setup. When Ama refreshes 14, each can open the same direct room. They read and pray independently at 06:00 and 20:00. Neither sees the other’s reminder. Ama can also create Morning Prayer, invite friends and join Evening Prayer by code. Switching between these rows changes the roster, rooms and grace rule together.
+- A solo choice leads to one in-app invitation on the first eligible visit at least seven days later. Verify solo intent, elapsed time, no previous display and no current group or direct partner. A group member waiting for a match belongs to a group. Defer if the check fails. Record only after display and reconcile a lost acknowledgement without prompting again during that visit.
+
+## M3 · Stable partners and grace
+
+14 → 18 group → 19 matching, 20 group grace or 21 friend. A direct partner starts at 21 → 20 direct agreement. Each person has the same routes for encouragement. [D035](../decisions/DECISIONS.md) preserves partners over time. Only assignments with changed participants get fresh rooms.
+
+| Roster in one group | Walkthrough |
+|---|---|
+| Ama → Jo → Ben | Ama waits and can invite. Ama and Jo form a pair. Ben joins them as an equal third. Their private pair history stays closed to everyone, including the original two. All three start a fresh chat. |
+| Dee → Eli → Fay | Ama and Jo stay together. Ben and Dee pair. Eli joins an existing pair as a third. When Fay joins, Eli can pair with Fay. Unaffected rooms and the group room continue throughout. A month later everyone stays together. |
+| Manual matching | A member proposes an eligible match. Each affected participant sees their own proposal and confirms their own participation. Moving from a trio to two pairs requires all affected consents. Only a complete, still-valid set changes the live rooms. A draft grants no chat access. |
+| Departure before confirmation | Invalidate the stale proposal. End access for the departing member immediately. Keep two who remain from a trio together. A remaining single is matched with available members under the group method or waits. Rejoining starts fresh history, including for the continuing group room. |
+
+Ama and Jo agree on zero days directly. Morning Prayer sets one and Evening Prayer two. With all rules and memberships active before Monday, misses Monday through Thursday qualify once each at Tuesday, Wednesday and Thursday midnight respectively in Ama’s setup zone. Only Jo in the direct context and the assigned partner or both other trio members in each qualifying group can get that alert. Further misses produce no repeat. Friday completion resets each count. Replacing a group partner keeps the count and never forwards an old alert. A new rule effective Tuesday noon starts counting full days on Wednesday. With one day of grace, missing Wednesday and Thursday qualifies Friday at midnight. See [day boundaries](../architecture/STREAKS.md).
+
+## M3 · Conversations and encouragement
+
+- 14 → 22 Chats → 23 named room. 18 and 21 also open that room directly. Group chat includes current members. A partner room includes only its pair or trio. Every reader sees history from their latest join, even when a group room continues. Refresh after reconnect before restoring the conversation.
+- 11 → 12 confirmed devotion → Skip returns to 06. With no eligible chat use 13 for a new private note. With one, show its name. With several, choose one. Confirm the named destination before posting → 23. A pending lookup is never an empty list. Earlier private notes stay in 13.
+- Ama selects her Morning Prayer trio instead of the whole group, Evening Prayer or Jo directly. A participant leaves before posting. Keep her unsent text in 12 and require a new choice or cancellation. On an uncertain reply first reconcile the original request, even if the room changed. A confirmed post stays in its one room and can never be reposted by retry.
+- 21 → 24 → one encouragement or reminder to one friend. The recipient can read it in the authorized context even without push permission. A social notification tap checks recipient and access before opening the relevant nudge or the friend after a qualifying miss. Invalid taps go to the current person’s own Today. Local reminders still open 06.
