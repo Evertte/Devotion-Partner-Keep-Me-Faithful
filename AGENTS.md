@@ -96,7 +96,7 @@ Use exactly these words in [work/BOARD.md](work/BOARD.md) and in handoffs:
 
 ## 6. Rules for every agent
 
-1. **Read before you work:** this file → your role file in `agents/` → the skills your role lists → the task on the board → the latest handoff addressed to you.
+1. **Read before you work:** this file → [work/PROGRESS.md](work/PROGRESS.md) (where we are) → your role file in `agents/` → the skills your role lists → the task on the board → the latest handoff addressed to you.
 2. **Stay in your lane:** write only to your folders (section 3).
 3. **Never invent requirements.** If the spec is silent, ask the Owner and record the answer in DECISIONS.md as `Proposed`.
 4. **Record decisions** using [templates/decision.md](templates/decision.md). Only the Owner changes `Proposed` → `Approved`.
@@ -106,6 +106,7 @@ Use exactly these words in [work/BOARD.md](work/BOARD.md) and in handoffs:
 8. **Protect people's data:** reflections, missed days and chats are personal. Default to private, and share only what the spec allows.
 9. **No secrets in the repo:** keys go in `.env` files (git-ignored), never in code or docs.
 10. **Small, reviewable steps:** prefer several small handoffs to one giant one.
+11. **Log your progress:** append a line to [work/PROGRESS.md](work/PROGRESS.md) whenever you **start**, **finish**, get **blocked**, or are **approved / pushed**. Format: `YYYY-MM-DD · Role · Task · what happened`. Never edit or delete past entries.
 
 ---
 
@@ -135,6 +136,7 @@ Roles: `architect`, `designer`, `developer`, `tester`, `quality`, `reporter`, `r
 | [agents/](agents/) | One file per role |
 | [skills/](skills/) | Reusable procedures the agents follow |
 | [work/BOARD.md](work/BOARD.md) | Task board |
+| [work/PROGRESS.md](work/PROGRESS.md) | **Current status + progress log** (start here to see where we are) |
 | [work/handoffs/](work/handoffs/) | Handoffs between agents |
 | [work/reports/](work/reports/) | Reporter's summaries for the Owner |
 | [templates/](templates/) | Task, handoff, decision and report templates |

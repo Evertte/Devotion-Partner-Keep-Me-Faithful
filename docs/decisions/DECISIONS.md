@@ -30,6 +30,8 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D022 | 2026-12-21 | **After the MVP:** physical Bible (recommended) with a face-down focus timer, passage logging, a **typed verse check-in** (the user types the verse they studied; **no photo**); online Bible in an in-app browser; a "How will you read?" onboarding step | Approved | Owner |
 | D023 | 2026-12-21 | GitHub repo: **https://github.com/Evertte/Devotion-Partner-Keep-Me-Faithful**, branch `main` (replaces the plan in D017 to create a new private repo) | Approved | Owner |
 | D024 | 2026-12-21 | A **Release agent** commits and pushes to GitHub **only after the Owner approves** each gate; no force-pushes | Approved | Owner |
+| D025 | 2026-12-21 | Grace-period edge cases: a user in **several groups/pairs** is judged by **each one's own grace period**; **solo users have no grace period** (no one to alert, they just see their own streak and missed days) | Approved | Owner |
+| D026 | 2026-12-21 | **Progress and status are recorded** in `work/PROGRESS.md`: every agent logs start/finish/blocked/approved/pushed; the Reporter keeps the status box current; every gate gets a handoff and a report | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.

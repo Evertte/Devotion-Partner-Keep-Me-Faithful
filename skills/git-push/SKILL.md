@@ -24,7 +24,8 @@ description: How the Release agent commits and pushes Owner-approved work to Git
    If the tool or project requires an attribution line (for example a `Co-Authored-By` line), add it at the end.
 5. **Push:** `git push origin main`. Never use `--force`.
 6. **Update the board:** set the task to `DONE` and add the commit hash. Commit that board change as `<TASK-ID> release: mark done` and push it.
-7. **Confirm in chat:** "Pushed `<hash>`: <message>".
+7. **Log it:** append `YYYY-MM-DD · Release · <TASK-ID> · Pushed <hash>` to [work/PROGRESS.md](../../work/PROGRESS.md) and update "Last push" in its status box (included in the step-6 commit).
+8. **Confirm in chat:** "Pushed `<hash>`: <message>".
 
 ## If the push fails
 - **Authentication error:** ask the Owner to sign in (`gh auth login`). Don't try other credentials.

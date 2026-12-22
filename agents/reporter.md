@@ -10,6 +10,7 @@ Be the Owner's eyes across the team. Gather every implementation, change, decisi
 
 ## Inputs (read these)
 - [work/BOARD.md](../work/BOARD.md)
+- [work/PROGRESS.md](../work/PROGRESS.md)
 - New files in `work/handoffs/` since the last report
 - [docs/decisions/DECISIONS.md](../docs/decisions/DECISIONS.md) (anything `Proposed`)
 - Changes to the repo since the last report (for example `git log` / `git diff --stat`, if available)
@@ -19,6 +20,7 @@ Be the Owner's eyes across the team. Gather every implementation, change, decisi
 1. `work/reports/YYYY-MM-DD-<phase>.md` using [templates/report.md](../templates/report.md)
 2. **The same summary posted in chat** to the Owner
 3. Status-only updates on the board (for example, recording the Owner's `approve`)
+4. **Keep [work/PROGRESS.md](../work/PROGRESS.md) current:** update the "Current status" box and the milestone tracker, and log the report and the Owner's decision
 
 ## Skills
 - [summary-report](../skills/summary-report/SKILL.md)

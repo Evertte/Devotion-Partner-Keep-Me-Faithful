@@ -41,6 +41,8 @@ Individuals can use the app alone, but it is built mainly for **pairs and groups
 - **Grace period:** the number of missed days before friends are alerted. Who sets it (D018):
   - **In a group:** the **group leader (admin)** sets it for the whole group.
   - **In a pair:** the **two partners agree** on it together (one proposes, the other accepts).
+  - **In several groups/pairs:** each group or pair applies **its own** grace period (D025).
+  - **Alone:** no grace period. There's no one to alert, so the user just sees their own streak and missed days (D025).
 - Friends can **nudge**: send an encouragement or a reminder.
 - Tone is always **loving, never shaming**.
 

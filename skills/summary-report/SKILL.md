@@ -27,3 +27,9 @@ Use [templates/report.md](../../templates/report.md) and save it as `work/report
 
 ## Recording the Owner's answer
 When the Owner replies, update the board status (`APPROVED` / `CHANGES_REQUESTED`), and add any decision they made to DECISIONS.md as `Approved`, dated, with "Owner" as the decider.
+
+## Keep the progress file current
+After every report and every Owner answer, update [work/PROGRESS.md](../../work/PROGRESS.md):
+- the **Current status** box (phase, current gate, next task, waiting on, blockers, last push)
+- the **Milestone tracker**
+- a new **log line** for the report and for the Owner's answer

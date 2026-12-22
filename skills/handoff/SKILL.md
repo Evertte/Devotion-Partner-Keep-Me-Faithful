@@ -20,6 +20,7 @@ Use this whenever you finish a task, or when you're blocked.
    - **Known gaps / risks**: honest list
    - **What the next role should do first**
 4. **Update [work/BOARD.md](../../work/BOARD.md):** set your task to `AWAITING_APPROVAL` and link the handoff.
+   **Log it:** append a line to [work/PROGRESS.md](../../work/PROGRESS.md), e.g. `2026-12-22 · Designer · T05 · Screens for M1 done; handoff to Developer`. (Also log when you **start** a task.)
 5. **Stop.** Say in chat: "Handoff ready: `<file>`. Waiting for the Owner's approval." Then do nothing else.
 
 ## Blocked instead of done?
