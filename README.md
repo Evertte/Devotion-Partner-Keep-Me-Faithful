@@ -24,4 +24,5 @@ A mobile app that helps Christians read the Bible and pray every day, kept faith
 5. After `approve`, run the **Release** agent to commit and push the approved work to GitHub.
 
 ## Tech stack (approved)
+
 React Native (Expo, development builds) · Supabase (auth, Postgres, realtime, storage) · Push notifications.
