@@ -37,3 +37,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Owner · — · Own-Bible plan for after the MVP approved, with a typed verse instead of a photo (D022). Commit `6dafb2b`.
 - 2026-12-21 · Owner · — · Grace-period edge cases approved: each group/pair uses its own grace period; solo users have none (D025). Progress log added (D026).
 - 2026-12-21 · Reporter · T00 · Phase 0 report written: [work/reports/2026-12-21-phase0-setup.md](reports/2026-12-21-phase0-setup.md). T00 handoff to the Architect written.
+- 2026-12-21 · Release · T00 · Pushed `702e16b`: progress log, Phase 0 handoff and report, D025–D026.
