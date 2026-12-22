@@ -167,6 +167,7 @@ export function Home({ user, offline }: { user: User; offline: boolean }) {
               settings={settings}
               reminder={reminder}
               retry={() => refresh(true)}
+              reloadReading={() => retry((x) => x + 1)}
               offline={offline}
               edition={edition}
               edit={() => setEditing(true)}

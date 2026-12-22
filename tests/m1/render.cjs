@@ -160,7 +160,9 @@ const modules = {
     Platform: platform,
     useColorScheme: () => null,
     useWindowDimensions: () => ({ width: 375, fontScale: 1 }),
-    AccessibilityInfo: { announceForAccessibility: noop },
+    AccessibilityInfo: {
+      announceForAccessibility: (message) => runtime.announcements.push(message),
+    },
     AppState: {
       addEventListener(_, cb) {
         events.add(cb)
@@ -206,6 +208,7 @@ function setup(t, os = 'android') {
     asks: 0,
     saves: 0,
     registrations: 0,
+    announcements: [],
     channel: 1,
   })
   platform.OS = os

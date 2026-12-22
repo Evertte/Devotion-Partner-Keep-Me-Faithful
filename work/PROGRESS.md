@@ -7,18 +7,18 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M1 Foundation |
-| **Current gate** | [T11 and T12 · Tester → Quality](reports/2026-12-22-T11-T12-testing.md) · DONE |
-| **Next task** | Quality starts T13 · M1 product review |
-| **Waiting on** | Quality to begin T13. |
+| **Current gate** | [T13 · Quality → Owner](reports/2026-12-22-T13-quality.md) · APPROVED |
+| **Next task** | After Release, the Architect plans M2. |
+| **Waiting on** | Release to commit and push the approved [M1 review](../docs/quality/REVIEW-M1.md) and three fixes. |
 | **Blockers** | [Manual checks D1–D4](../docs/testing/TEST_PLAN-M1.md) remain open. The Owner will supply Supabase details later for D1. D2–D4 need native iOS and Android builds. |
-| **Last push** | `2921208` · T11/T12 testing and four fixes on main. |
+| **Last push** | `ea539f9` · T11/T12 marked DONE on main after testing commit `2921208`. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01–T12 DONE · T13 TODO |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01–T12 DONE · T13 APPROVED · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | ⏳ Not started · [D035](../docs/decisions/DECISIONS.md) defers scheduled partner rotation |
 
@@ -107,3 +107,16 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T11/T12 · The Owner replied “approve” and will provide Supabase details later. Recorded both tasks as APPROVED for Release. Live and device checks remain in scope.
 - 2026-12-22 · Release · T11/T12 · Started release checks for the approved M1 tests and four fixes.
 - 2026-12-22 · Release · T11/T12 · Pushed `2921208` to main. Both testing tasks marked DONE. Manual checks D1–D4 remain open.
+- 2026-12-22 · Quality · T13 · Started M1 product review on ea539f9 with live Supabase deferred and native device checks open.
+- 2026-12-22 · Quality · T13 · Sent [three minor issues](handoffs/2026-12-22-T13-quality-to-developer.md) to Developer. All 12 baseline screen scenarios passed.
+- 2026-12-22 · Tester · T13 · Started regression checks for the three Quality findings on Today, reader recovery and goal announcements.
+- 2026-12-22 · Developer · T13 · Started M1-Q1–Q3 rework for Today, the offline reader and goal selection announcements.
+- 2026-12-22 · Quality · T13 · Resumed review of M1-Q1–Q3. Repeated reading retries recovered without a write, and a failed chapter change retained the open text.
+- 2026-12-22 · Tester · T13 · Verified M1-Q1–Q3. Five new regression scenarios failed on ea539f9 and passed after the fixes. All 17 simulated screen checks passed. Native screen reader behavior remains unverified.
+- 2026-12-22 · Developer · T13 · Finished M1-Q1–Q3. Type-checking, lint, 10 app tests, 17 simulated screen checks and iOS and Android Expo exports passed with blank local placeholders. [Returned to Quality](handoffs/2026-12-22-T13-developer-to-quality.md).
+- 2026-12-22 · Quality · T13 · Finished the [M1 product review](../docs/quality/REVIEW-M1.md). Ready with notes. All three fixes passed retesting across 17 simulated checks. [Handoff to Owner](handoffs/2026-12-22-T13-quality-to-owner.md) AWAITING_APPROVAL with D1–D4 open.
+- 2026-12-22 · Reporter · T13 · Started checking the Quality verdict, three fixes and remaining manual checks for the M1 gate.
+- 2026-12-22 · Reporter · T13 · Completed the [M1 Quality report](reports/2026-12-22-T13-quality.md). All three fixes passed retesting. T13 is AWAITING_APPROVAL with live Supabase and native device checks D1–D4 open.
+- 2026-12-22 · Reporter · T13 · Started recording the Owner’s approval of the M1 Quality gate.
+- 2026-12-22 · Reporter · T13 · The Owner replied “approve”. Recorded T13 as APPROVED for Release. Manual checks D1–D4 remain open before rollout.
+- 2026-12-22 · Release · T13 · Started release checks for the approved M1 Quality review, three fixes and regression tests.

@@ -22,6 +22,7 @@ import { Editions, Reading } from '../features/bible/Reading'
 import { daily } from '../features/plans/daily'
 
 type Selection = { edition: Edition; passage: Passage; guided: boolean }
+type OpenReading = Selection & { rows: ReturnType<typeof read> }
 type Mode = 'read' | 'choose' | 'book' | 'chapter' | 'edition'
 export default function Reader() {
   const router = useRouter()
@@ -32,10 +33,14 @@ export default function Reader() {
   }>()
   const plan = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? daily(date) : null
   const original = edition === 'KJV' || edition === 'WEB' ? edition : undefined
-  const initial: Selection | null =
-    plan && original ? { edition: original, passage: plan.range, guided: true } : null
-  const [current, setCurrent] = useState<Selection | null>(initial)
-  const [mode, setMode] = useState<Mode>(initial ? 'read' : plan ? 'edition' : 'choose')
+  // Keep the displayed verses until the next selection has loaded successfully.
+  const [current, setCurrent] = useState<OpenReading | null>(() =>
+    plan && original
+      ? { edition: original, passage: plan.range, guided: true, rows: read(original, plan.range) }
+      : null,
+  )
+  const [failed, setFailed] = useState<Selection | null>(null)
+  const [mode, setMode] = useState<Mode>(current ? 'read' : plan ? 'edition' : 'choose')
   const [ed, setEd] = useState<Edition | undefined>(original),
     [book, setBook] = useState(''),
     [chapter, setChapter] = useState(0)
@@ -44,13 +49,14 @@ export default function Reader() {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
   const offsets = useRef<Record<number, number>>({}),
     top = useRef(0),
-    anchor = useRef(1),
+    anchor = useRef(current?.passage.first ?? 1),
     restore = useRef<number | null>(null)
   const { fontScale, width } = useWindowDimensions()
   const info = useNetInfo()
   const selected = catalog.find((b) => b.id === book)
   function change(next: Mode) {
     setError('')
+    setFailed(null)
     setMode(next)
   }
   function back() {
@@ -82,17 +88,20 @@ export default function Reader() {
     if (!p.chapter) return setError('Choose a chapter.')
     const rows = read(edition, p)
     if (!rows || (keep && !guided && !rows.some((v) => v.number === anchor.current))) {
+      setFailed(rows ? null : { edition, passage: p, guided })
       const ref = keep && !guided ? reference({ ...p, first: anchor.current }) : reference(p)
       return setError(
-        current
-          ? ref + ' isn’t available in ' + edition + '. Your passage hasn’t changed.'
-          : 'We couldn’t open ' + edition + ' on this device.',
+        mode === 'read'
+          ? 'We couldn’t open ' + reference(p) + '.'
+          : current?.rows
+            ? ref + ' isn’t available in ' + edition + '. Your passage hasn’t changed.'
+            : 'We couldn’t open ' + edition + ' on this device.',
       )
     }
     restore.current = keep ? anchor.current : null
     if (!keep) anchor.current = p.first ?? 1
     offsets.current = {}
-    setCurrent({ passage: p, edition, guided })
+    setCurrent({ passage: p, edition, guided, rows })
     setVersion((x) => x + 1)
     change('read')
     AccessibilityInfo.announceForAccessibility(reference(p) + ', ' + editions[edition])
@@ -144,9 +153,10 @@ export default function Reader() {
   }
   if (mode === 'read' && current) {
     const { edition: active, passage: p, guided } = current
+    const retry = failed ?? (!current.rows ? current : null)
     const prev = adjacent(p, -1),
       next = adjacent(p, 1)
-    const controls = !guided && (
+    const controls = current.rows && !guided && (
       <Group>
         {prev && (
           <Action link onPress={() => open(prev, false, active)}>
@@ -204,27 +214,37 @@ export default function Reader() {
           <Copy tone="quiet">You’re offline. You can still read and pray.</Copy>
         )}
         {controls}
-        <ErrorText message={error} />
-        <View
-          onLayout={(e) => {
-            top.current = e.nativeEvent.layout.y
-          }}
-        >
-          <Reading
-            edition={active}
-            passage={p}
-            plan={guided && plan ? plan : undefined}
-            measure={(v, y) => {
-              offsets.current[v] = y
-              if (v === restore.current) {
-                requestAnimationFrame(() => {
-                  scroll.current?.scrollTo({ y: y + top.current, animated: false })
-                  restore.current = null
-                })
-              }
+        <ErrorText
+          message={error || (!current.rows ? 'We couldn’t open ' + reference(p) + '.' : '')}
+        />
+        {retry && (
+          <Action link onPress={() => open(retry.passage, retry.guided, retry.edition)}>
+            Try again
+          </Action>
+        )}
+        {current.rows && (
+          <View
+            onLayout={(e) => {
+              top.current = e.nativeEvent.layout.y
             }}
-          />
-        </View>
+          >
+            <Reading
+              edition={active}
+              passage={p}
+              rows={current.rows}
+              plan={guided && plan ? plan : undefined}
+              measure={(v, y) => {
+                offsets.current[v] = y
+                if (v === restore.current) {
+                  requestAnimationFrame(() => {
+                    scroll.current?.scrollTo({ y: y + top.current, animated: false })
+                    restore.current = null
+                  })
+                }
+              }}
+            />
+          </View>
+        )}
         {controls}
         <Copy kind="detail" tone="quiet">
           Text size follows your device settings.
@@ -244,6 +264,7 @@ export default function Reader() {
         selected={ed}
         select={(v) => {
           setEd(v)
+          setFailed(null)
           setError('')
         }}
       />
@@ -276,7 +297,13 @@ export default function Reader() {
           )
         }
       >
-        {fixed ? (current ? 'Apply translation' : 'Open passage') : 'Open chapter'}
+        {failed
+          ? 'Try again'
+          : fixed
+            ? current
+              ? 'Apply translation'
+              : 'Open passage'
+            : 'Open chapter'}
       </Action>
     </Page>
   )

@@ -306,3 +306,95 @@ test('session restore failure offers retry, sign-in and offline reading', async 
   await ui.tap('Sign in')
   assert.match(ui.text(), /Free reading/)
 })
+
+test('Q1 • retry refreshes an unavailable saved plan on Today without writing settings', async (t) => {
+  const ui = setup(t)
+  returning('A')
+  settings.set('A', { ...settings.get('A'), minutes: null, plan_id: 'unavailable' })
+  await ui.mount()
+  await ui.login('A')
+  assert.match(ui.text(), /Today’s reading is unavailable/)
+  assert(ui.labels().includes('Choose a passage'))
+  settings.set('A', { ...settings.get('A'), plan_id: plan.id })
+  await ui.tap('Try again')
+  assert(ui.labels().includes('Read today’s passage'))
+  assert(ui.labels().includes('Settings'))
+  assert(!ui.labels().includes('Save settings'))
+  assert.equal(runtime.saves, 0)
+})
+
+for (const preselected of [false, true]) {
+  const source = preselected ? 'preselected WEB' : 'WEB chosen in the picker'
+  test('Q2 • retry a temporarily unreadable Psalm with ' + source, async (t) => {
+    const ui = setup(t)
+    const { books } = require('../../app/assets/bible/books.ts')
+    const unavailable = t.mock.method(books, 'WEB.PSA', () => {
+      throw Error('unavailable')
+    })
+    runtime.offline = true
+    runtime.route = {
+      params: { date: '2026-12-22', from: 'Today', ...(preselected ? { edition: 'WEB' } : {}) },
+    }
+    await ui.mount(Reader)
+    if (!preselected) {
+      await ui.radio(1)
+      await ui.tap('Open passage')
+    }
+    assert(unavailable.mock.callCount() > 0)
+    assert(!ui.text().includes('Show me your ways, LORD.'))
+    unavailable.mock.restore()
+    await ui.tap('Try again')
+    assert.match(ui.text(), /Psalm 25:4–5/)
+    assert(ui.text().includes('Show me your ways, LORD.'))
+    assert(ui.text().includes(plan.days[1].prompt))
+    assert(!ui.labels().includes('Try again'))
+    assert(ui.labels().some((label) => label.startsWith('Change translation, World English')))
+  })
+}
+
+test('Q3 • announce each newly selected goal once, even after repeated taps', async (t) => {
+  const ui = setup(t)
+  profiles.set('A', { user_id: 'A', display_name: 'A', intent: 'solo' })
+  await ui.mount()
+  await ui.login('A')
+  const manual = 'Minutes field available.'
+  const guided = 'Today’s reading available.'
+  const messages = () => runtime.announcements.filter((x) => x === manual || x === guided)
+  assert.deepEqual(messages(), [])
+  await ui.radio(0)
+  assert(ui.field('Minutes'))
+  await ui.radio(0)
+  assert.deepEqual(messages(), [manual])
+  await ui.radio(1)
+  assert.match(ui.text(), /Choose a translation to preview/)
+  await ui.radio(1)
+  await ui.radio(2)
+  assert.deepEqual(messages(), [manual, guided])
+  await ui.radio(0)
+  assert.deepEqual(messages(), [manual, guided, manual])
+})
+
+test('Q2 • a failed next chapter keeps the existing passage until retry succeeds', async (t) => {
+  const ui = setup(t)
+  runtime.offline = true
+  await ui.mount(Reader)
+  await ui.radio(1)
+  await ui.tap('Choose a book')
+  await ui.tap(/^Genesis,/)
+  await ui.tap('Choose a chapter')
+  await ui.tap(/^1,/)
+  await ui.tap('Open chapter')
+  assert.match(ui.text(), /In the beginning/)
+  const { books } = require('../../app/assets/bible/books.ts')
+  const unavailable = t.mock.method(books, 'WEB.GEN', () => {
+    throw Error('unavailable')
+  })
+  await ui.tap('Next chapter')
+  assert.match(ui.text(), /Genesis 1/)
+  assert.match(ui.text(), /In the beginning/)
+  assert(ui.labels().includes('Choose a passage'))
+  unavailable.mock.restore()
+  await ui.tap('Try again')
+  assert.match(ui.text(), /Genesis 2/)
+  assert(!ui.labels().includes('Try again'))
+})

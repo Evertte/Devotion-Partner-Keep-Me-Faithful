@@ -30,15 +30,16 @@ export function Editions({
 export function Reading({
   edition,
   passage,
+  rows = read(edition, passage),
   plan,
   measure,
 }: {
   edition: Edition
   passage: Passage
+  rows?: ReturnType<typeof read>
   plan?: Daily
   measure?: (verse: number, y: number) => void
 }) {
-  const rows = read(edition, passage)
   if (!rows) return <Copy tone="clay">We couldn’t find this passage on this device.</Copy>
   return (
     <Group gap={s.xl}>

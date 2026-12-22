@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** None. T11 and T12 are DONE. T13 is next.
+**Current gate:** T13 · M1 product review APPROVED.
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -27,4 +27,4 @@ See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each chang
 | T10 | M1 | Developer | Schedule and reconcile daily reminders | DONE | [handoff](handoffs/2026-12-21-T04-T10-developer-to-tester.md) · `a056e34` |
 | T11 | M1 | Tester | Verify accounts, isolation and settings | DONE | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) · `2921208` |
 | T12 | M1 | Tester | Check offline reading and reminders on both platforms | DONE | [handoff](handoffs/2026-12-22-T11-T12-tester-to-quality.md) · `2921208` |
-| T13 | M1 | Quality | Review M1 against the spec and gate criteria | TODO | — |
+| T13 | M1 | Quality | Review M1 against the spec and gate criteria | APPROVED | [handoff](handoffs/2026-12-22-T13-quality-to-owner.md) |

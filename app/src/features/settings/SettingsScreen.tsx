@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Platform, View, AppState } from 'react-native'
+import { AccessibilityInfo, Platform, View, AppState } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 import { useRouter } from 'expo-router'
 import * as Notifications from 'expo-notifications'
@@ -81,6 +81,10 @@ export function SettingsScreen({
   }, [])
   function chooseGoal(value: boolean) {
     if (!busy) {
+      if (value !== recommended && (!value || available))
+        AccessibilityInfo.announceForAccessibility(
+          value ? 'Today’s reading available.' : 'Minutes field available.',
+        )
       setRecommended(value)
       setError('')
     }

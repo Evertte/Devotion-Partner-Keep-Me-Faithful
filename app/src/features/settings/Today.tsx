@@ -12,6 +12,7 @@ export function Today({
   edition,
   reminder,
   retry,
+  reloadReading,
 }: {
   settings: Settings
   offline: boolean
@@ -19,6 +20,7 @@ export function Today({
   edition?: Edition
   reminder: ReminderState
   retry: () => void
+  reloadReading: () => void
 }) {
   const router = useRouter(),
     date = useLocalDay(settings.zone)
@@ -60,7 +62,7 @@ export function Today({
         ) : (
           <Notice>
             <Copy>Today’s reading is unavailable.</Copy>
-            <Action link onPress={edit}>
+            <Action link onPress={reloadReading}>
               Try again
             </Action>
           </Notice>
