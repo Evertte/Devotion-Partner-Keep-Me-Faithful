@@ -11,9 +11,14 @@ description: How the Reporter gathers every implementation, change, decision and
 3. [docs/decisions/DECISIONS.md](../../docs/decisions/DECISIONS.md): every `Proposed` item
 4. Repo changes since the last report (`git log --oneline`, `git diff --stat`, if git is available)
 5. Test and quality results (`docs/testing/`, `docs/quality/`)
+6. Authority verdicts in `work/verdicts/` since the last report
 
 ## Write
-Use [templates/report.md](../../templates/report.md) and save it as `work/reports/YYYY-MM-DD-<phase>.md`. Then **post the same content in chat.**
+Use [templates/report.md](../../templates/report.md) and save it as `work/reports/YYYY-MM-DD-<phase>.md`.
+
+**Post it in chat when:**
+- **manual mode:** at every gate
+- **autonomous mode:** only when the loop stops (ESCALATE, BLOCKED, paused, failed push) or a milestone ends. Otherwise the written report and the verdict are enough, so the Owner isn't flooded.
 
 ## Rules for the chat summary
 - **Lead with the gate:** what's waiting for approval, in one line.
@@ -24,6 +29,8 @@ Use [templates/report.md](../../templates/report.md) and save it as `work/report
 
   > **Your call:** reply `approve`, `change: <what>`, or `reject`.
   > Open questions: 1) … 2) …
+
+  For an **escalation**, end with the Authority's questions instead, each answerable in one line. For a **milestone end**, list what was approved automatically, with links to the verdicts.
 
 ## Recording the Owner's answer
 When the Owner replies, update the board status (`APPROVED` / `CHANGES_REQUESTED`), and add any decision they made to DECISIONS.md as `Approved`, dated, with "Owner" as the decider.

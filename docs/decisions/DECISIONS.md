@@ -41,6 +41,7 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D033 | 2026-12-21 | Use seven-day invitations and mutually confirmed manual assignments. D035 limits automatic matching to preserve existing pairs. | Approved | Owner |
 | D034 | 2026-12-21 | Use local reminders, generic Expo social pushes and a one-time solo invitation after seven days. | Approved | Owner |
 | D035 | 2026-12-21 | Both partners read and pray daily and encourage each other. Keep existing group pairs together and defer automatic rotation until after the MVP. | Approved | Owner |
+| D036 | 2026-12-22 | **Automated Authority** decides gates in autonomous mode (APPROVE / CHANGES / REJECT / ESCALATE), checking work against the spec, approved decisions and Done checklists. **Always escalated to the Owner:** scope and new decisions, money and accounts, privacy and security rules, publishing. Release **auto-pushes** each approved gate. Owner controls via `work/CONTROL.md` and can override any verdict. Updates D016 and D024 | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
