@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T28 · M3 architecture](reports/2026-12-22-T28-architecture.md) · APPROVED by the [Authority in round 1](verdicts/2026-12-22-T28-verdict.md) |
-| **Next task** | After Release, Designer starts T29–T31 · invitations, stable matching, grace, chat and encouragement |
-| **Waiting on** | Release to push the approved [M3 plan](../docs/architecture/TASKS-M3.md). |
+| **Current gate** | [T28 · M3 architecture](reports/2026-12-22-T28-architecture.md) · DONE after [Authority approval in round 1](verdicts/2026-12-22-T28-verdict.md) |
+| **Next task** | Designer starts T29–T31 · invitations, stable matching, grace, chat and encouragement |
+| **Waiting on** | Designer to begin T29. |
 | **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
-| **Last push** | `485c1a0` · T27 marked DONE on main after M2 Quality commit `5f3eb0d`. |
+| **Last push** | `326cff4` · M3 architecture and task breakdown on main. |
 
 ## Milestone tracker
 
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 APPROVED · T29–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28 DONE · T29–T44 TODO |
 
 ## Log (newest last)
 
@@ -198,3 +198,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T28 · Started checking the M3 architecture handoff and Authority verdict for Release.
 - 2026-12-22 · Reporter · T28 · Completed the [M3 architecture report](reports/2026-12-22-T28-architecture.md). T28 is APPROVED for Release. Designer starts T29–T31 after the push.
 - 2026-12-22 · Release · T28 · Started release checks for the approved M3 architecture and task breakdown.
+- 2026-12-22 · Release · T28 · Pushed `326cff4` to main after Authority approval. T28 marked DONE. T29 is next.

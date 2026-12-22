@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M3 architecture · T28 APPROVED. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M3 architecture · T28 DONE. Designer starts T29 next. **Mode:** see [CONTROL.md](CONTROL.md).
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
@@ -56,7 +56,7 @@ See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role 
 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|
-| T28 | M3 | Architect | Plan mutual accountability, stable partners, shared rooms and alerts | APPROVED | [handoff](handoffs/2026-12-22-T28-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T28-verdict.md) |
+| T28 | M3 | Architect | Plan mutual accountability, stable partners, shared rooms and alerts | DONE | [handoff](handoffs/2026-12-22-T28-architect-to-designer.md) · [verdict](verdicts/2026-12-22-T28-verdict.md) · `326cff4` |
 | T29 | M3 | Designer | Map invitations and the accountability home | TODO | — |
 | T30 | M3 | Designer | Design rosters, stable matching and grace | TODO | — |
 | T31 | M3 | Designer | Specify chat, reflection sharing and encouragement | TODO | — |
