@@ -2,17 +2,17 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** [T01 · Architect → Designer](handoffs/2026-12-21-T01-architect-to-designer.md) · APPROVED.
+**Current gate:** None. T01 is DONE. T02 is next.
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|
 | T00 | Setup | Architect | Set up the repo, agent system, spec, decisions and board | DONE | [handoff](handoffs/2026-12-21-T00-setup-to-architect.md) |
-| T01 | M1–M3 | Architect | Produce the architecture for the whole 3-day MVP (overview, data model, security, streaks, notifications) and the task breakdown for M1 | APPROVED | [handoff](handoffs/2026-12-21-T01-architect-to-designer.md) |
+| T01 | M1–M3 | Architect | Produce the architecture for the whole 3-day MVP (overview, data model, security, streaks, notifications) and the task breakdown for M1 | DONE | [handoff](handoffs/2026-12-21-T01-architect-to-designer.md) · `22010eb` |
 
-## Proposed M1 queue
+## M1 queue
 
-These rows enter the active board after T01 approval and Release. See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each change of role requires the Owner's approval and Release.
+See [M1 criteria and dependencies](../docs/architecture/TASKS-M1.md). Each change of role requires the Owner's approval and Release.
 
 | ID | Milestone | Role | Task | Status | Handoff |
 |---|---|---|---|---|---|

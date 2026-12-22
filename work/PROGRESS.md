@@ -6,19 +6,19 @@
 
 | | |
 |---|---|
-| **Phase** | Phase 1 · MVP architecture |
-| **Current gate** | [T01 · Architect → Designer](reports/2026-12-21-T01-architecture.md) · APPROVED |
-| **Next task** | After Release, Designer starts T02 · sign-up, onboarding and settings |
-| **Waiting on** | Release to commit and push the approved T01 work to GitHub. |
+| **Phase** | Phase 1 · M1 Foundation |
+| **Current gate** | [T01 · Architect → Designer](reports/2026-12-21-T01-architecture.md) · DONE |
+| **Next task** | Designer starts T02 · sign-up, onboarding and settings |
+| **Waiting on** | Designer to begin T02. |
 | **Blockers** | None. T08 includes preparing reflection prompts and prayer points and checking HelloAO references. |
-| **Last push** | Last logged Release push `44aa8da`. Local tracking reference for origin/main is `af2c98c`. |
+| **Last push** | `22010eb` · T01 architecture and M1 work plan on main. |
 
 ## Milestone tracker
 
 | Milestone | Scope | Status |
 |---|---|---|
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
-| M1 | Foundation: accounts, settings, reminders, Bible | T01 APPROVED · Release pending |
+| M1 | Foundation: accounts, settings, reminders, Bible | T01 DONE · T02 next |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | ⏳ Not started |
 | M3 | Accountability: groups, pairs, chat, nudges, partner alerts | ⏳ Not started |
 
@@ -52,3 +52,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-21 · Reporter · T01 · Started recording the Owner’s approval of the architecture handoff and GitHub push.
 - 2026-12-21 · Reporter · T01 · Recorded the Owner’s “yes approved” on the board and milestone tracker. T01 is APPROVED and ready for Release.
 - 2026-12-21 · Release · T01 · Started release checks for the approved architecture and M1 work plan.
+- 2026-12-21 · Release · T01 · Pushed `22010eb` to main. Architecture and M1 work plan released, T01 marked DONE.
