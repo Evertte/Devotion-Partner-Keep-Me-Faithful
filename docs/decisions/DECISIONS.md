@@ -27,7 +27,7 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D019 | 2026-12-21 | **MVP reading = in-app Bible only** (KJV + WEB). The timer runs while the app is open and **pauses if the user leaves the app** | Approved | Owner |
 | D020 | 2026-12-21 | Before each session, the app **suggests putting the phone on silent / Do Not Disturb** (a reminder only: apps can't switch it on themselves) | Approved | Owner |
 | D021 | 2026-12-21 | **Onboarding recommends a partner or group first**, with "just me for now" as an option | Approved | Owner |
-| D022 | 2026-12-21 | **After the MVP:** physical Bible (recommended) with a face-down focus timer, passage logging, verse check-in, optional photo of the open page; online Bible in an in-app browser; a "How will you read?" onboarding step | Proposed | — |
+| D022 | 2026-12-21 | **After the MVP:** physical Bible (recommended) with a face-down focus timer, passage logging, a **typed verse check-in** (the user types the verse they studied; **no photo**); online Bible in an in-app browser; a "How will you read?" onboarding step | Approved | Owner |
 | D023 | 2026-12-21 | GitHub repo: **https://github.com/Evertte/Devotion-Partner-Keep-Me-Faithful**, branch `main` (replaces the plan in D017 to create a new private repo) | Approved | Owner |
 | D024 | 2026-12-21 | A **Release agent** commits and pushes to GitHub **only after the Owner approves** each gate; no force-pushes | Approved | Owner |
 

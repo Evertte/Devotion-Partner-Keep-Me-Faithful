@@ -18,11 +18,10 @@ Individuals can use the app alone, but it is built mainly for **pairs and groups
 ## 3. Bible
 - **MVP: in-app Bible only** (D019). Everything happens inside the app, so the app can measure the time spent.
 - Launch translations: **KJV** and **WEB** (World English Bible), both public domain, bundled for offline reading.
-- **After the MVP (D022, proposed):** reading from your own Bible, with the **physical Bible recommended**:
+- **After the MVP (D022, approved):** reading from your own Bible, with the **physical Bible recommended**:
   - **Face-down focus timer:** runs only while the phone is face down and still, and pauses if it's picked up
   - **Passage logging:** pick what you'll read and build a reading history
-  - **Verse check-in:** "Which verse spoke to you?", with the verse shown from the built-in Bible
-  - **Optional photo** of the open page, shared with the reflection card
+  - **Typed verse check-in:** after the timer, the user **types the verse they studied** (reference + the verse in their own words or translation). It appears on their reflection card for partners and the group. **No photo.**
   - **Online Bible** in an in-app browser, so the timer keeps running
   - Onboarding step: "How will you read God's Word?"
 - Later: licensed translations (NIV, NKJV, ESV, NLT) through publisher licensing or API.Bible.

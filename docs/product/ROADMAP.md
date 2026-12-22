@@ -17,8 +17,8 @@ Agent system, spec, decisions, board.
 
 The Architect produces the architecture for **all of M1–M3 up front** (so the data model is right from the start), then builds out tasks one milestone at a time.
 
-## After the MVP: Your own Bible (D022, proposed)
-Physical Bible (recommended) with a face-down focus timer · passage logging + reading history · verse check-in · optional photo of the open page · online Bible in an in-app browser · "How will you read?" onboarding step.
+## After the MVP: Your own Bible (D022, approved)
+Physical Bible (recommended) with a face-down focus timer · passage logging + reading history · typed verse check-in (no photo) · online Bible in an in-app browser · "How will you read?" onboarding step.
 
 ## Phase 2: Churches
 Church accounts · church-created devotions/plans · invites by code, link, QR · roles (admin, leaders, members) · engagement dashboard.
