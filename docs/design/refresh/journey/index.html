@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided devotion journey</title>
+<meta name="claude:search" content="A design proposal for a Christian Bible-and-prayer app, presented as an animated landing page. Each section plays one moment of the daily devotion on a phone: a sheep mascot's welcome naming your partner, a quiet breathing prayer zone, Scripture with meditation, a streak celebration, a Home Screen widget and a winding road that shows the streak as steps. Morning meadow artwork in green and sunrise gold, with a logo of two friends holding hands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FAF8F1,#121D1A);
+  --surface:light-dark(#FFFFFF,#1B2B26);
+  --wash:light-dark(#E0EFE8,#233B32);
+  --ink:light-dark(#192F28,#F3F6EB);
+  --quiet:light-dark(#486158,#C0CFC4);
+  --leaf:light-dark(#17543F,#9DE4BA);
+  --onleaf:light-dark(#FFFFFF,#102B20);
+  --line:light-dark(#677D70,#92AB9C);
+  --gold:#E8A33D;
+  --goldink:light-dark(#8A5A0B,#F3C67A);
+  --night:#0E1C18;
+  --h1:light-dark(#CFE6D9,#2C4A3E);
+  --h2:light-dark(#7FBF9C,#4F8A6C);
+  --h3:light-dark(#2F7A57,#7ED0A3);
+  --h4:light-dark(#17543F,#B9F0CF);
+  --serif:'Fraunces',ui-serif,Georgia,serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --read:'Newsreader',ui-serif,Georgia,serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,48px)}
+p{margin:0}
+a{color:var(--leaf)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(48px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.brand{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 35%,transparent)}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.scroll a{flex:none;padding:10px 12px;border-radius:99px;text-decoration:none;color:var(--quiet);font-weight:600;font-size:15px}
+.scroll a:hover{background:var(--wash);color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,880px);display:grid;align-items:end;overflow:hidden;color:#fff;background:#3d5a2b}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 32%}
+@media(min-width:861px){.hero{background:#5d6a3e url(img/dawn.jpg) 30% 60%/cover}.hero>img{left:auto;right:0;width:62%;object-position:50% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 28%);mask:linear-gradient(90deg,transparent,#000 28%)}.hero:after{background:linear-gradient(90deg,rgba(10,30,20,.78) 0%,rgba(10,30,20,.45) 36%,rgba(10,30,20,0) 55%),linear-gradient(0deg,rgba(10,30,20,.55),rgba(10,30,20,0) 40%)}}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,20,.82) 0%,rgba(10,30,20,.55) 38%,rgba(10,30,20,0) 66%),linear-gradient(0deg,rgba(10,30,20,.65),rgba(10,30,20,0) 45%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{max-width:12ch}
+.hero p.lede{max-width:44ch;font-size:clamp(17px,1.6vw,20px);margin-top:18px;color:#F1F5EC}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--gold);color:#2A1C04;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(232,163,61,.35)}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding:0;list-style:none}
+.path li a{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;backdrop-filter:blur(6px)}
+.path li b{width:26px;height:26px;border-radius:50%;background:#fff;color:#17543F;display:grid;place-items:center;font-size:13px}
+.note{font-size:13.5px;color:var(--quiet);margin-top:14px}
+.hero .note{color:#DDE7D8}
+
+/* scene layout */
+.scene .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(32px,6vw,96px);align-items:center}
+.scene.flip .wrap{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+.scene.flip .copy{order:2}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--goldink);margin-bottom:14px;font-size:15.5px}
+.kick:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.copy>p{font-size:18px;max-width:52ch;margin-top:18px;color:var(--quiet)}
+.beats{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;max-width:520px}
+.beats li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 25%,transparent)}
+.beats li b{width:34px;height:34px;border-radius:12px;background:var(--wash);color:var(--leaf);display:grid;place-items:center;font-size:15px}
+.beats li span{font-size:15.5px;padding-top:5px}
+.beats li.now{outline:2px solid var(--leaf)}
+.replay{margin-top:22px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.replay:hover{background:var(--wash)}
+
+/* the phone */
+.ph{position:relative;width:min(320px,82vw);aspect-ratio:320/660;border-radius:46px;padding:11px;background:#111;box-shadow:0 0 0 2px #2a2a2a,0 40px 80px -30px rgba(10,40,25,.55),0 18px 40px -20px rgba(0,0,0,.35);margin-inline:auto}
+.ph:before{content:'';position:absolute;top:20px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000;z-index:9}
+.sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#FAF8F1;color:#192F28;font-size:15px}
+.sb{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:13px;font-weight:700;z-index:8}
+[data-in]{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+[data-in].on{opacity:1;transform:none}
+.type .w{opacity:0;transition:opacity .25s}
+.type.on .w{opacity:1}
+
+/* 1 welcome */
+.s-welcome .sc{background:#d9cfa8}
+.s-welcome .art{position:absolute;inset:0 0 34% 0;overflow:hidden}
+.s-welcome .art img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:translateY(30px) scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.s-welcome .ph:not([data-step="0"]) .art img{transform:none}
+.s-welcome .ph[data-step="3"] .art img,.s-welcome .ph[data-step="4"] .art img{animation:nod 1.4s ease-in-out 2}
+@keyframes nod{50%{transform:translateY(-6px) rotate(-1deg)}}
+.card{position:absolute;left:14px;right:14px;bottom:16px;padding:18px 18px 16px;border-radius:26px;background:#FAF8F1;box-shadow:0 -6px 30px rgba(0,0,0,.18)}
+.card:before{content:'';position:absolute;top:-9px;left:50%;width:18px;height:18px;background:#FAF8F1;transform:rotate(45deg);margin-left:-9px;border-radius:3px}
+.greet{font-family:var(--serif);font-size:23px;line-height:1.15;font-weight:600}
+.partner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 10px;border-radius:16px;background:#E0EFE8}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#2F7A57,#17543F);font-size:14px}
+.partner small{display:block;font-size:12.5px;color:#486158;line-height:1.3}
+.partner strong{font-size:14.5px;line-height:1.3}
+.lamp{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-weight:700;color:#8A5A0B;font-size:14px}
+.breath{margin-top:12px;color:#486158;font-size:15px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:12px;border:0;border-radius:16px;background:#17543F;color:#fff;font-weight:700;font-size:15.5px}
+.go.on{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(23,84,63,.18)}}
+
+/* 2 prayer */
+.s-pray{background:var(--night);color:#EEF3EA}
+.s-pray .copy>p{color:#C3D2C8}
+.s-pray .kick{color:#F3C67A}
+.s-pray .beats li{background:#16302A;box-shadow:none}
+.s-pray .beats li b{background:#23453A;color:#B9F0CF}
+.s-pray .beats li.now{outline-color:#F3C67A}
+.s-pray .replay{color:#EEF3EA;border-color:#5E7A6C}
+.s-pray .replay:hover{background:#16302A}
+.s-pray .sc{background:#0B1713;color:#F3F6EB}
+.dawn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.dim{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 42%,rgba(20,40,32,.55),rgba(6,14,11,.96));opacity:0;transition:opacity 2.4s ease}
+.ph:not([data-step="0"]):not([data-step="1"]) .dim{opacity:1}
+.s-pray .ph[data-step="1"] .dim{opacity:.55}
+.orb{position:absolute;left:50%;top:40%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE7B5 0%,#F0B556 38%,rgba(232,163,61,.25) 62%,rgba(232,163,61,0) 72%);transform:scale(.55);opacity:0;transition:transform 4s ease-in-out,opacity 1.2s}
+.s-pray .ph[data-step="2"] .orb{opacity:1;transform:scale(1.3)}
+.s-pray .ph[data-step="3"] .orb{opacity:1;transform:scale(.8)}
+.s-pray .ph[data-step="4"] .orb,.s-pray .ph[data-step="5"] .orb{opacity:.9;transform:scale(1)}
+.s-pray .ph[data-step="6"] .orb{opacity:.6;transform:translateY(-70px) scale(.7)}
+.mid{position:absolute;left:22px;right:22px;text-align:center}
+.mid.big{top:62%;font-family:var(--serif);font-size:25px;line-height:1.2}
+.mid.small{top:62%;font-size:16px;color:#C3D2C8}
+.ppoint{position:absolute;left:16px;right:16px;bottom:18px;padding:16px;border-radius:24px;background:rgba(250,248,241,.08);border:1px solid rgba(250,248,241,.22)}
+.ppoint small{color:#F3C67A;font-weight:700;font-size:13px}
+.ppoint p{font-family:var(--serif);font-size:19px;line-height:1.25;margin-top:4px}
+.ppoint .go{background:#F3C67A;color:#2A1C04}
+
+/* 3 word */
+.s-word .sc{background:#F4EEDC}
+.pasture{position:absolute;inset:0;background:linear-gradient(180deg,#F7E3B9 0%,#F4EEDC 45%,#DCE9CF 100%)}
+.hill{position:absolute;left:-20%;right:-20%;border-radius:50% 50% 0 0}
+.hill.a{bottom:-8%;height:38%;background:#B9D6A5}
+.hill.b{bottom:-14%;height:32%;background:#8FBF83;left:10%}
+.sun{position:absolute;top:22%;left:50%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(circle,#FFF2D2,#F3C67A 60%,rgba(243,198,122,0) 72%)}
+.msg{position:absolute;left:18px;right:18px;top:40%;padding:20px;border-radius:24px;background:#FAF8F1;box-shadow:0 20px 40px -18px rgba(60,50,20,.35);transition:all 1s cubic-bezier(.7,0,.2,1)}
+.msg small{color:#8A5A0B;font-weight:700;font-size:13px}
+.msg p{font-family:var(--serif);font-size:21px;line-height:1.2;margin-top:6px}
+.s-word .ph[data-step="2"] .msg,.s-word .ph[data-step="3"] .msg,.s-word .ph[data-step="4"] .msg{top:0;left:0;right:0;bottom:0;border-radius:0;box-shadow:none}
+.s-word .ph[data-step="3"] .msg p,.s-word .ph[data-step="3"] .msg small,.s-word .ph[data-step="4"] .msg p,.s-word .ph[data-step="4"] .msg small,.s-word .ph[data-step="2"] .msg p,.s-word .ph[data-step="2"] .msg small{opacity:0;transition:opacity .3s}
+.reader{position:absolute;inset:52px 20px 0;display:flex;flex-direction:column}
+.rhead{display:flex;align-items:center;justify-content:space-between}
+.rhead h3{font-size:24px}
+.rhead small{display:block;color:#486158;font-size:12.5px}
+.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#17543F calc(var(--p)*1%),#E0EFE8 0);font-size:11.5px;font-weight:700;color:#17543F;position:relative}
+.ring:after{content:'';position:absolute;inset:5px;border-radius:50%;background:#F4EEDC}
+.ring span{position:relative;z-index:1}
+.s-word .ph[data-step="3"] .ring,.s-word .ph[data-step="4"] .ring{--p:22;transition:--p 9s linear}
+.verse{font-family:var(--read);font-size:19px;line-height:1.6;margin-top:16px}
+.verse sup{font-family:var(--sans);font-size:11px;color:#486158;margin-right:3px}
+.medit{margin-top:auto;margin-bottom:18px;padding:16px;border-radius:22px;background:#E0EFE8}
+.medit small{color:#17543F;font-weight:700;font-size:13px}
+.medit p{margin-top:4px;font-size:15.5px;line-height:1.4}
+.medit q{display:block;font-family:var(--read);font-style:italic;font-size:17px;margin-bottom:6px}
+
+/* 4 celebrate */
+.s-joy{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--gold) 16%,var(--bg)))}
+.s-joy .sc{background:radial-gradient(120% 80% at 50% 30%,#FFF3D6,#F7D99A 55%,#E9B865)}
+.rays{position:absolute;left:50%;top:32%;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(rgba(255,255,255,.35) 0 8deg,rgba(255,255,255,0) 8deg 22deg);border-radius:50%;animation:spin 40s linear infinite;mask:radial-gradient(circle,#000 20%,transparent 62%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hop{position:absolute;left:50%;top:9%;width:210px;height:210px;margin-left:-105px;border-radius:50%;overflow:hidden;border:6px solid #FAF8F1;box-shadow:0 18px 30px -12px rgba(120,70,0,.45)}
+.hop img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.35) translateY(6%)}
+.s-joy .ph[data-step="1"] .hop{animation:jump .9s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes jump{0%{transform:none}18%{transform:scale(1.06,.9) translateY(10px)}45%{transform:translateY(-38px) rotate(-4deg)}70%{transform:translateY(0) scale(1.04,.94)}85%{transform:translateY(-6px)}100%{transform:none}}
+.burst{position:absolute;left:50%;top:26%;width:0;height:0}
+.burst i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;opacity:0}
+.burst i svg{width:100%;height:100%}
+.s-joy .ph[data-step="1"] .burst i{animation:pop 1.6s cubic-bezier(.15,.8,.3,1) forwards;animation-delay:var(--d)}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) scale(.3) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+.count{position:absolute;left:0;right:0;top:46%;text-align:center}
+.num{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:72px;line-height:1;color:#5C3A05;font-weight:600}
+.num .roll{display:inline-block;height:72px;overflow:hidden}
+.num .roll span{display:block;transition:transform .8s cubic-bezier(.5,-0.4,.3,1.5)}
+.s-joy .ph:not([data-step="0"]):not([data-step="1"]) .roll span{transform:translateY(-72px)}
+.count small{display:block;font-weight:700;color:#7A4E08;font-size:15px;margin-top:4px}
+.week{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.week div{display:grid;gap:4px;justify-items:center;font-size:11.5px;font-weight:700;color:#7A4E08}
+.week b{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center}
+.week b.d{background:#17543F}
+.week b.d:after,.week b.t.on:after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.week b.t{box-shadow:inset 0 0 0 2px #17543F;transition:background .4s .2s}
+.week b.t.on{background:#17543F;animation:bump .6s .2s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.thanks{position:absolute;left:16px;right:16px;bottom:18px;padding:14px;border-radius:22px;background:#FAF8F1}
+.thanks .partner{margin-top:0;background:transparent;padding:0}
+
+/* 5 widget */
+.s-widget .sc{background:linear-gradient(160deg,#3E7A5C 0%,#1F4A3A 55%,#122B23 100%);color:#fff}
+.home{position:absolute;inset:58px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;align-content:start}
+.app{aspect-ratio:1;border-radius:15px;background:rgba(255,255,255,.18)}
+.app:nth-child(3n){background:rgba(243,198,122,.35)}
+.app:nth-child(4n+1){background:rgba(185,240,207,.28)}
+.wid{grid-column:span 4;border-radius:24px;padding:14px 16px;background:#FAF8F1;color:#192F28;transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,.9,.3,1.2),opacity .6s}
+.wid.small{grid-column:span 2;min-height:140px;display:flex;flex-direction:column;padding:12px 14px}
+.wid[data-in]{transform:scale(.6) translateY(-30px)}
+.wid[data-in].on{transform:none}
+.wid small{font-weight:700;font-size:12px;color:#17543F;display:flex;align-items:center;gap:6px}
+.wid .ref{font-family:var(--serif);font-weight:600;font-size:17px;margin-top:4px}
+.wid q{display:block;font-family:var(--read);font-size:16px;line-height:1.35;margin-top:4px}
+.wid.small p{font-family:var(--serif);font-size:14.5px;line-height:1.2;margin:6px 0 8px}
+.wid.small .lamp{margin:auto 0 0}
+.flipper{perspective:700px}
+.flipper .face{transition:transform .8s ease;backface-visibility:hidden}
+.flipper .back{position:absolute;inset:0;padding:14px 16px;transform:rotateX(180deg)}
+.flipper{position:relative;min-height:128px;padding:0;background:transparent}
+.flipper .face{position:absolute;inset:0;padding:14px 16px;border-radius:24px;background:#FAF8F1}
+.s-widget .ph[data-step="2"] .flipper .front,.s-widget .ph[data-step="3"] .flipper .front,.s-widget .ph[data-step="4"] .flipper .front{transform:rotateX(-180deg)}
+.s-widget .ph[data-step="2"] .flipper .back,.s-widget .ph[data-step="3"] .flipper .back,.s-widget .ph[data-step="4"] .flipper .back{transform:none}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);left:62%;top:30%;opacity:0}
+.s-widget .ph[data-step="4"] .tap{animation:tap 1.2s ease-out}
+@keyframes tap{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.dock{position:absolute;left:14px;right:14px;bottom:14px;height:72px;border-radius:26px;background:rgba(255,255,255,.16);display:flex;justify-content:space-around;align-items:center;padding:0 12px}
+.dock .app{width:48px}
+
+/* 6 road */
+.s-road{background:var(--surface)}
+.s-road .sc{background:linear-gradient(180deg,#FBE3B2 0%,#F4F1DE 38%,#CFE3C1 100%);display:flex;flex-direction:column;padding:52px 18px 18px}
+.s-road .top2 small{font-size:13px;color:#486158}
+.s-road .top2 .big{font-family:var(--serif);font-size:46px;line-height:1;font-weight:600;display:flex;align-items:center;gap:8px}
+.s-road .top2 .big span{font-family:var(--sans);font-size:15px;font-weight:700;color:#486158;line-height:1.2}
+.rsvg{flex:1;width:100%;min-height:0}
+.rd{transition:stroke-dashoffset 1.6s ease}
+.s-road .ph[data-step="0"] .rd{stroke-dashoffset:1}
+.mk{opacity:0;transition:opacity .35s}
+.mk.on{opacity:1}
+.sign.on{animation:sway 1.6s ease-in-out 2}
+@keyframes sway{50%{transform:rotate(-4deg)}}
+.rcard{padding:12px 14px;border-radius:18px;background:#FAF8F1;font-size:14px;line-height:1.4}
+.rcard b{display:block;font-size:14.5px}
+
+/* decisions */
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+.ask{padding:22px;border-radius:22px;background:var(--surface)}
+.ask h3{font-size:21px;line-height:1.2}
+.ask p{color:var(--quiet);margin-top:10px;font-size:15.5px}
+.ask em{display:block;font-style:normal;font-weight:700;color:var(--leaf);margin-top:12px;font-size:15px}
+footer{padding:32px max(5vw,16px);color:var(--quiet);font-size:14px;border-top:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+
+@media(max-width:860px){
+  .scene .wrap,.scene.flip .wrap{grid-template-columns:minmax(0,1fr)}
+  .scene.flip .copy{order:0}
+  .hero:after{background:linear-gradient(0deg,rgba(10,30,20,.9) 0%,rgba(10,30,20,.6) 50%,rgba(10,30,20,.1) 80%)}
+  .hero{min-height:760px}
+  .scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#FAF8F1"/><circle cx="44" cy="34" r="9" fill="#17543F"/><circle cx="76" cy="36" r="9" fill="#E8A33D"/><path d="M34 82 V58 a10 10 0 0 1 20 0 V82" fill="#17543F"/><path d="M66 84 V60 a10 10 0 0 1 20 0 V84" fill="#E8A33D"/><path d="M53 64 Q60 76 67 64" fill="none" stroke="#192F28" stroke-width="5" stroke-linecap="round"/><path d="M14 98 Q60 86 106 98" fill="none" stroke="#17543F" stroke-width="5" stroke-linecap="round"/></svg>Devotion Partner</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#welcome">Welcome</a><a href="#pray">Prayer</a><a href="#word">The Word</a><a href="#joy">Celebrate</a><a href="#widget">Widget</a><a href="#road">Your road</a><a href="#decide">Decisions</a>
+  </nav>
+</header>
+
+<section class="hero band" id="top">
+  <img src="img/sheep.jpg" alt="The Devotion Partner sheep with heart eyes and crossed arms in a sunlit meadow">
+  <div class="wrap">
+    <h1>Every morning, a guide from hello to amen</h1>
+    <p class="lede">The sheep greets you, names the friend walking with you, leads you into quiet prayer and opens the Word. When you finish, it celebrates with you. Your partner sees that you showed up.</p>
+    <a class="cta" href="#welcome">Walk through the morning <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <ol class="path">
+      <li><a href="#welcome"><b>1</b>Welcome</a></li>
+      <li><a href="#pray"><b>2</b>Quiet prayer</a></li>
+      <li><a href="#word"><b>3</b>Word and meditation</a></li>
+      <li><a href="#joy"><b>4</b>Celebration</a></li>
+      <li><a href="#widget"><b>5</b>Widget</a></li>
+      <li><a href="#road"><b>6</b>Your road</a></li>
+    </ol>
+    <p class="note">Design proposal for Owner review. Names, streaks and dates are sample content.</p>
+  </div>
+</section>
+
+<!-- 1 WELCOME -->
+<section class="band scene s-welcome" id="welcome">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">The welcome</div>
+      <h2>You never start alone</h2>
+      <p>The sheep rises, smiles and types a greeting with your name. Then it names your partner, so the first thing you feel each morning is company, not a task list.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>The sheep rises into frame as the meadow brightens.</span></li>
+        <li data-b="2"><b>2</b><span>“Good morning, Ama.” types out word by word.</span></li>
+        <li data-b="3"><b>3</b><span>“Kwame is with you today.” Your partner’s card slides in with their streak.</span></li>
+        <li data-b="4"><b>4</b><span>“Take a deep breath.” The Begin button softly glows.</span></li>
+      </ol>
+      <button class="replay" type="button" data-replay="welcome"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="welcome" data-steps="900,2600,3000,2600,4200" data-step="5" role="img" aria-label="Phone showing the sheep greeting Ama and saying Kwame is with you today">
+      <div class="sc">
+        <div class="sb"><span>6:42</span><span>●●●</span></div>
+        <div class="art"><img src="img/sheep.jpg" alt=""></div>
+        <div class="card">
+          <div class="greet type" data-in="2">Good morning, Ama.</div>
+          <div class="partner" data-in="3">
+            <div class="av">K</div>
+            <div><strong>Kwame is with you today.</strong><small>Your partner</small></div>
+            <span class="lamp"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1c2 3 4 4.5 4 7.5A4 4 0 0 1 3 8.5C3 6 5 4.5 7 1z" fill="#E8A33D"/></svg>12</span>
+          </div>
+          <p class="breath" data-in="4">Take a deep breath.</p>
+          <button class="go" type="button" tabindex="-1" data-in="4">Begin with prayer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PRAYER -->
+<section class="band scene flip s-pray" id="pray">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">The quiet prayer zone</div>
+      <h2>The lights dim. God is here.</h2>
+      <p>The screen fades from sunrise to a soft dark room. A warm light breathes with you, in and out. Then one sentence, and space to talk to Him.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>“Let’s step into a quiet place.” The meadow dims.</span></li>
+        <li data-b="2"><b>2</b><span>The light grows: breathe in, four seconds.</span></li>
+        <li data-b="3"><b>3</b><span>The light settles: breathe out, four seconds.</span></li>
+        <li data-b="4"><b>4</b><span>“God is here with you.”</span></li>
+        <li data-b="5"><b>5</b><span>“It’s time to talk to Him.”</span></li>
+        <li data-b="6"><b>6</b><span>Today’s prayer point rises from below, with no checkbox and nothing to type.</span></li>
+      </ol>
+      <button class="replay" type="button" data-replay="pray"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="pray" data-steps="2800,4000,4000,3000,2800,5200" data-step="6" role="img" aria-label="Phone showing a dim prayer room with a breathing light and the words God is here with you">
+      <div class="sc">
+        <img class="dawn" src="img/dawn.jpg" alt="">
+        <div class="dim"></div>
+        <div class="sb" style="color:#fff"><span>6:43</span><span>●●●</span></div>
+        <div class="orb"></div>
+        <p class="mid small" data-in="1" data-out="2">Let’s step into a quiet place.</p>
+        <p class="mid big" data-in="2" data-out="3">Breathe in…</p>
+        <p class="mid big" data-in="3" data-out="4">and breathe out.</p>
+        <p class="mid big" data-in="4" data-out="6">God is here with you.</p>
+        <p class="mid small" data-in="5" data-out="6" style="top:74%">It’s time to talk to Him.</p>
+        <div class="ppoint" data-in="6">
+          <small>Pray</small>
+          <p>Name one decision you’re facing, and ask Him to teach you His ways.</p>
+          <button class="go" type="button" tabindex="-1">Amen, open the Word</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WORD -->
+<section class="band scene s-word" id="word">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">The Word and meditation</div>
+      <h2>A message first, then the page opens</h2>
+      <p>Before the reading, one short message prepares your heart. The card grows into the page, the verses appear and the timer begins. The meditation keeps one line in front of you.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>A message card on the meadow: how to read today.</span></li>
+        <li data-b="2"><b>2</b><span>The card unfolds to fill the screen.</span></li>
+        <li data-b="3"><b>3</b><span>Psalm 25:4–5 appears verse by verse and the timer starts.</span></li>
+        <li data-b="4"><b>4</b><span>Meditation rises below: one line to hold and one question.</span></li>
+      </ol>
+      <button class="replay" type="button" data-replay="word"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="word" data-steps="3600,1300,5200,5600" data-step="4" role="img" aria-label="Phone showing a message card that opens into Psalm 25 with a reading timer and a meditation prompt">
+      <div class="sc">
+        <div class="pasture"><div class="sun"></div><div class="hill a"></div><div class="hill b"></div></div>
+        <div class="sb"><span>6:47</span><span>●●●</span></div>
+        <div class="msg"><small>Before you read</small><p>Read it slowly, twice. Let one line find you.</p></div>
+        <div class="reader">
+          <div class="rhead" data-in="3">
+            <div><h3>Psalm 25:4–5</h3><small>World English Bible</small></div>
+            <div class="ring"><span>10 min</span></div>
+          </div>
+          <p class="verse" data-in="3"><sup>4</sup>Show me your ways, Yahweh. Teach me your paths. <sup>5</sup>Guide me in your truth, and teach me, for you are the God of my salvation. I wait for you all day long.</p>
+          <div class="medit" data-in="4">
+            <small>Meditate</small>
+            <q>Guide me in your truth.</q>
+            <p>Where could you use some direction today?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CELEBRATE -->
+<section class="band scene flip s-joy" id="joy">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">The celebration</div>
+      <h2>The sheep jumps for joy</h2>
+      <p>Finishing feels like a small party. The sheep jumps twice, hearts and petals burst, the count rolls to its new number and today’s circle fills in. Then it points you to your partner.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>The sheep crouches and jumps. Hearts and petals burst out.</span></li>
+        <li data-b="2"><b>2</b><span>The lamp count rolls from 4 to 5 and Friday’s circle fills.</span></li>
+        <li data-b="3"><b>3</b><span>“Kwame can see you showed up today.” One tap sends a thank-you.</span></li>
+      </ol>
+      <p class="note">The streak mark is a small oil lamp (Psalm 119:105), drawn for this app.</p>
+      <button class="replay" type="button" data-replay="joy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="joy" data-steps="2300,2400,4800" data-step="3" role="img" aria-label="Phone showing the sheep jumping in celebration as the streak rolls from 4 to 5 days">
+      <div class="sc">
+        <div class="rays"></div>
+        <div class="sb"><span>6:58</span><span>●●●</span></div>
+        <div class="hop"><img src="img/sheep.jpg" alt=""></div>
+        <div class="burst" id="burst"></div>
+        <div class="count">
+          <div class="num"><svg width="36" height="44" viewBox="0 0 14 17"><path d="M7 0c2 3 4 4.6 4 7.6A4 4 0 0 1 3 7.6C3 5 5 3.4 7 0z" fill="#E8A33D"/><path d="M7 4c1 1.6 2 2.4 2 3.8A2 2 0 0 1 5 7.8C5 6.6 6 5.6 7 4z" fill="#FFE7B5"/><path d="M1 11h12l-2 4H3z" fill="#8A5A0B"/></svg><span class="roll"><span>4</span><span>5</span></span></div>
+          <small>days faithful</small>
+          <div class="week">
+            <div><b class="d"></b>M</div><div><b class="d"></b>T</div><div><b class="d"></b>W</div><div><b class="d"></b>T</div><div><b class="t" data-in="2"></b>F</div><div><b></b>S</div><div><b></b>S</div>
+          </div>
+        </div>
+        <div class="thanks" data-in="3">
+          <div class="partner"><div class="av">K</div><div><strong>Kwame can see you showed up today.</strong><small>Say thank you for walking with you</small></div></div>
+          <button class="go" type="button" tabindex="-1">Send a thank-you</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 WIDGET -->
+<section class="band scene s-widget" id="widget">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">The Home Screen widget</div>
+      <h2>Today’s verse and prayer, one glance away</h2>
+      <p>When you finish, the widget turns over to the verse you just read and today’s prayer point, so the Word stays with you all day. Tapping it opens the reading again.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>Before: “Your quiet time is ready.”</span></li>
+        <li data-b="2"><b>2</b><span>After: the card flips to today’s verse.</span></li>
+        <li data-b="3"><b>3</b><span>The small prayer widget fills in with your lamp count.</span></li>
+        <li data-b="4"><b>4</b><span>A tap opens Psalm 25 in the app.</span></li>
+      </ol>
+      <p class="note">Only Scripture, app-written prompts and your own count appear. No names, private writing or missed days on the Home Screen.</p>
+      <button class="replay" type="button" data-replay="widget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="widget" data-steps="1800,2600,2800,2600" data-step="3" role="img" aria-label="Phone home screen with a verse widget showing Psalm 25:4 and a prayer widget">
+      <div class="sc">
+        <div class="sb" style="color:#fff"><span>9:15</span><span>●●●</span></div>
+        <div class="home">
+          <div class="wid flipper">
+            <div class="face front"><small>Devotion Partner</small><div class="ref">Your quiet time is ready</div><q>Tap to begin with prayer.</q></div>
+            <div class="face back"><small>Today’s Word</small><div class="ref">Psalm 25:4</div><q>Show me your ways, Yahweh. Teach me your paths.</q></div>
+          </div>
+          <div class="wid small" data-in="3"><small>Pray</small><p>Name one decision you’re facing.</p><span class="lamp"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M7 1c2 3 4 4.5 4 7.5A4 4 0 0 1 3 8.5C3 6 5 4.5 7 1z" fill="#E8A33D"/></svg>5 days</span></div>
+          <div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div>
+          <div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div>
+        </div>
+        <div class="tap"></div>
+        <div class="dock"><div class="app"></div><div class="app"></div><div class="app"></div><div class="app"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ROAD -->
+<section class="band scene flip s-road" id="road">
+  <div class="wrap">
+    <div class="copy">
+      <div class="kick">Your road</div>
+      <h2>Every morning is one more step</h2>
+      <p>No grids and no shades. Each morning you show up is a numbered step on a winding road, and the two friends stand where you are today. Signposts mark one week, 30 days and 100 days ahead.</p>
+      <ol class="beats">
+        <li data-b="1"><b>1</b><span>The road draws itself up the meadow toward the sunrise.</span></li>
+        <li data-b="2"><b>2</b><span>Your steps light up one by one: 1, 2, 3, 4, 5.</span></li>
+        <li data-b="3"><b>3</b><span>The two friends walk, hand in hand, to today’s step.</span></li>
+        <li data-b="4"><b>4</b><span>The one-week sign sways: “Two more mornings to one week.”</span></li>
+      </ol>
+      <p class="note">A missed morning ends the walk gently: “Start a new road today.” Your partner sees the same road, and nothing you wrote or prayed. The celebration’s week circles stay as the quick daily view.</p>
+      <button class="replay" type="button" data-replay="road"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay</button>
+    </div>
+    <div class="ph" data-scene="road" data-steps="1800,2200,2200,4200" data-step="4" role="img" aria-label="Phone showing a winding road with five numbered steps, two friends holding hands at step five and a one-week signpost ahead">
+      <div class="sc">
+        <div class="sb"><span>7:02</span><span>●●●</span></div>
+        <div class="top2"><small>Your road</small><div class="big">5 <span>mornings<br>in a row</span></div></div>
+        <svg class="rsvg" id="rsvg" viewBox="0 0 260 360" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="rcard" data-in="4"><b>Two more mornings to one week.</b>Kwame is on step 12 of his road.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section class="band" id="decide">
+  <div class="wrap">
+    <div class="kick">Decided by the Owner</div>
+    <h2>Three choices, settled</h2>
+    <div class="asks">
+      <article class="ask"><h3>Prayer before the Word</h3><p>This journey opens with prayer, then Scripture. Today’s session shows the reading first and the prayer points after it.</p><em>Decided: prayer first, as shown</em></article>
+      <article class="ask"><h3>Which partner the sheep names</h3><p>With several partners or a group, the greeting names one person. Name the stable pair partner, or say “Kwame and 3 others are with you” in a group.</p><em>Decided: pair partner first, group count second. In the app only, never in a notification or widget.</em></article>
+      <article class="ask"><h3>Widget content</h3><p>Today’s verse, the prayer point and your own lamp count, refreshed after you finish. </p><em>Decided: the widget ships together with the journey</em></article>
+    </div>
+  </div>
+</section>
+
+<footer>Devotion Partner · Designer proposal, December 2026 · Scripture: World English Bible (public domain) · Meadow light from <a href="https://polyhaven.com/a/spruit_sunrise">Spruit Sunrise</a> (CC0)</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // split typed lines into words
+  for (const el of document.querySelectorAll('.type')) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="transition-delay:${i * 260}ms">${w}</span>`).join(' ');
+  }
+
+  // celebration particles
+  const heart = c => `<svg viewBox="0 0 24 22"><path fill="${c}" d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg>`;
+  const dot = c => `<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="${c}"/></svg>`;
+  const cols = ['#F06C8A', '#FFFFFF', '#17543F', '#E8A33D', '#F9B7C6'];
+  const burst = document.getElementById('burst');
+  burst.innerHTML = Array.from({length: 22}, (_, i) => {
+    const a = (i / 22) * Math.PI * 2, d = 90 + (i % 4) * 28;
+    const c = cols[i % cols.length];
+    return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 20}px;--r:${(i % 2 ? 1 : -1) * 160}deg;--d:${(i % 3) * 90 + 250}ms">${i % 3 ? dot(c) : heart(c)}</i>`;
+  }).join('');
+
+  // scene timelines
+  const scenes = {};
+  for (const ph of document.querySelectorAll('.ph[data-scene]')) {
+    const name = ph.dataset.scene;
+    const steps = ph.dataset.steps.split(',').map(Number);
+    const beats = document.querySelectorAll(`#${name} .beats li`);
+    const s = {ph, steps, timer: 0, step: steps.length, live: false};
+    s.show = n => {
+      ph.dataset.step = n;
+      for (const el of ph.querySelectorAll('[data-in]')) {
+        const a = +el.dataset.in, b = +(el.dataset.out || 99);
+        el.classList.toggle('on', n >= a && n < b);
+      }
+      beats.forEach(li => li.classList.toggle('now', +li.dataset.b === n));
+    };
+    s.run = (n = 0) => {
+      clearTimeout(s.timer);
+      if (reduce) { s.show(steps.length); return; }
+      s.show(n);
+      const wait = n === 0 ? 300 : steps[n - 1];
+      s.timer = setTimeout(() => {
+        if (!s.live) return;
+        s.run(n >= steps.length ? 0 : n + 1);
+      }, wait);
+    };
+    s.show(steps.length);
+    scenes[name] = s;
+  }
+
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const s = scenes[e.target.dataset.scene];
+      if (e.isIntersecting && !s.live) { s.live = true; s.run(0); }
+      if (!e.isIntersecting && s.live) { s.live = false; clearTimeout(s.timer); s.show(s.steps.length); }
+    }
+  }, {threshold: 0.45});
+  Object.values(scenes).forEach(s => io.observe(s.ph));
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-replay]');
+    if (!b) return;
+    const s = scenes[b.dataset.replay];
+    s.live = true; s.run(0);
+  });
+
+  // the road (sample: 5 mornings)
+  const NS = 'http://www.w3.org/2000/svg';
+  const rs = document.getElementById('rsvg');
+  const RD = 'M150 372 C 30 330, 30 270, 130 236 S 236 160, 120 120 S 50 60, 130 28 S 190 -4, 170 -20';
+  rs.innerHTML = `<circle cx="196" cy="30" r="22" fill="#F3C67A"/>
+    <path d="${RD}" fill="none" stroke="#D8C9A3" stroke-width="36" stroke-linecap="round" class="rd" pathLength="1" stroke-dasharray="1"/>
+    <path id="rp" d="${RD}" fill="none" stroke="#EFE4C8" stroke-width="29" stroke-linecap="round" class="rd" pathLength="1" stroke-dasharray="1"/>
+    <path d="${RD}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 9"/>`;
+  const rp = rs.querySelector('#rp'), RL = rp.getTotalLength();
+  const pt = t => rp.getPointAtLength(RL * t);
+  const mk = (tag, attrs, parent = rs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const T = [.06, .15, .24, .33, .42];
+  T.forEach((t, i) => {
+    const q = pt(t), g = mk('g', {class: 'mk', 'data-in': 2, style: `transition-delay:${i * 280}ms`});
+    mk('circle', {cx: q.x, cy: q.y, r: 10, fill: '#17543F'}, g);
+    mk('text', {x: q.x, y: q.y + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#fff', 'font-family': 'Figtree,sans-serif'}, g).textContent = i + 1;
+  });
+  const sp = pt(.6), sign = mk('g', {class: 'mk sign', 'data-in': 1}, mk('g', {transform: `translate(${sp.x + 18} ${sp.y - 40})`}));
+  sign.innerHTML = '<rect x="4" y="12" width="3" height="30" fill="#8A5A0B"/><rect x="-8" y="0" width="52" height="18" rx="4" fill="#E8A33D"/><text x="18" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#2A1C04" font-family="Figtree,sans-serif">1 week</text>';
+  const s30 = pt(.84), sg2 = mk('g', {class: 'mk', 'data-in': 1}, mk('g', {transform: `translate(${s30.x - 58} ${s30.y - 30})`, opacity: .7}));
+  sg2.innerHTML = '<rect x="30" y="10" width="2.5" height="22" fill="#8A5A0B"/><rect x="12" y="0" width="40" height="14" rx="3" fill="#F3C67A"/><text x="32" y="10.5" text-anchor="middle" font-size="9" font-weight="700" fill="#2A1C04" font-family="Figtree,sans-serif">30 days</text>';
+  const pair = mk('g', {});
+  pair.innerHTML = '<ellipse cx="0" cy="24" rx="17" ry="3.5" fill="#000" opacity=".15"/><circle cx="-7" cy="-6" r="5" fill="#17543F"/><path d="M-13 16 V2 a6 6 0 0 1 12 0 V16z" fill="#17543F"/><rect x="-12.5" y="14" width="4" height="10" rx="2" fill="#17543F"/><rect x="-6" y="14" width="4" height="10" rx="2" fill="#17543F"/><circle cx="7" cy="-5" r="5" fill="#E8A33D"/><path d="M1 17 V3 a6 6 0 0 1 12 0 V17z" fill="#E8A33D"/><rect x="1.5" y="15" width="4" height="10" rx="2" fill="#E8A33D"/><rect x="8" y="15" width="4" height="10" rx="2" fill="#E8A33D"/><path d="M-2 6 Q0 11 2 6" fill="none" stroke="#192F28" stroke-width="2.4" stroke-linecap="round"/>';
+  const place = t => { const q = pt(t); pair.setAttribute('transform', `translate(${q.x + 24} ${q.y - 22}) scale(1.3)`); };
+  place(T[4]);
+  let raf = 0;
+  const walk = () => {
+    cancelAnimationFrame(raf);
+    if (reduce) { place(T[4]); return; }
+    const t0 = performance.now(), from = 0.0, to = T[4];
+    const f = now => { const k = Math.min(1, (now - t0) / 2000), e = k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2; place(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f);
+  };
+  const roadPh = document.querySelector('.ph[data-scene="road"]');
+  new MutationObserver(() => {
+    const n = +roadPh.dataset.step;
+    if (n === 3) walk(); else if (n < 3 && n > 0) place(0); else if (n !== 3) { cancelAnimationFrame(raf); place(T[4]); }
+  }).observe(roadPh, {attributes: true, attributeFilter: ['data-step']});
+}
+</script>
+</body>
+</html>

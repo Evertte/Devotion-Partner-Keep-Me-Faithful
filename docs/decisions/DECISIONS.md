@@ -43,6 +43,10 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D035 | 2026-12-21 | Both partners read and pray daily and encourage each other. Keep existing group pairs together and defer automatic rotation until after the MVP. | Approved | Owner |
 | D036 | 2026-12-22 | **Automated Authority** decides gates in autonomous mode (APPROVE / CHANGES / REJECT / ESCALATE), checking work against the spec, approved decisions and Done checklists. **Always escalated to the Owner:** scope and new decisions, money and accounts, privacy and security rules, publishing. Release **auto-pushes** each approved gate. Owner controls via `work/CONTROL.md` and can override any verdict. Updates D016 and D024 | Approved | Owner |
 
+| D037 | 2026-12-22 | Review a visual overview and distinct pages for The Word, Prayer, Reflection, Streak and the widget. Explore a shared compact streak indicator, appearance control and a dedicated week/month calendar. Evaluate native widgets as a second release. | Proposed | — |
+| D038 | 2026-12-22 | Guided devotion journey: partner welcome, quiet prayer zone, Word and meditation, celebration, widget and road streak. Prayer before the Word; the greeting names the pair partner (group count in groups), in the app only; the widget shows today's verse, prayer point and the user's own count and ships with the journey. Logo: Joined hands. Mascot: two young friends walking hand in hand. | Approved | Owner |
+| D039 | 2026-12-22 | Add Expo’s official expo-widgets (v58) for the Home Screen widget on iOS and Android, with an App Group on the Apple developer account. | Approved | Owner |
+
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
 
@@ -209,3 +213,61 @@ Keep the original pair together. Both partners read Scripture and pray daily, ea
 Approved on 2026-12-21. Postpone automatic rotation within groups until after the MVP. Preserve initial automatic or manual matching and the single trio for odd group sizes. Membership changes affect only the assignments that need to change. Direct pairs, grace periods and the daily reading schedule are unchanged.
 
 For MVP scope this overrides the rotation portions of D010 and D033, [product spec §6](../product/PRODUCT_SPEC.md) and the [M3 roadmap row](../product/ROADMAP.md). The proposed seven-day Psalms readings are a separate design choice.
+
+
+### D037 · UI refresh and Home Screen widgets
+
+#### Question
+
+Which release should carry the refreshed interface and which content can appear on the Home Screen?
+
+#### Options
+
+1. Ship the in-app refresh first and add small and medium native widgets in a follow-up.
+2. Develop and release the in-app changes and widgets together.
+
+#### Recommendation
+
+Finish the M3 Quality gate while the design is in review. Ship the in-app work first and validate native widgets separately. Give each feature a separate screen. Use a compact streak indicator across the devotion screens. Show Scripture references and app-written prompts on the opt-in widget. Keep personal content in the app. [Preview and design plan](../design/UI-REFRESH-PLAN.md)
+
+#### Owner’s decision
+
+Pending.
+
+### D038 · Guided devotion journey
+
+#### Question
+
+Should the daily devotion become one guided journey (partner welcome → quiet prayer → Word and meditation → celebration → widget update), with a contribution-style calendar?
+
+#### Options
+
+1. Adopt the journey as designed in the [landing page](../design/refresh/journey/index.html).
+2. Adopt the visuals but keep the current order (Word, then prayer) and today’s calendar.
+
+#### Recommendation
+
+Option 1. Pray first, then read. The greeting names the pair partner, or the group count, in the app only. The calendar shades by parts finished in the user’s own view. Friends see only showed up or missed. Ship the in-app journey before the widget, per D037.
+
+#### Owner’s decision
+
+Partly decided on 2026-12-22. The Owner chose: the **road** (option B) for the streak view, the celebration screen's count and week circles kept as the quick daily view, logo **2 · Joined hands**, and a new mascot of **two young friends walking down a road hand in hand**, rendered in 3D, replacing the sheep. On review of the first renders the Owner refined this to **one young woman and one young man, one white and one Black**. On the same day the Owner accepted the remaining three recommendations: **prayer before the Word**; the greeting names the **pair partner**, or “Kwame and 3 others” in a group, in the app only and never in notifications or widgets; the **widget** shows today’s verse, the prayer point and the user’s own count. The Owner asked that the widget **ships with the journey**, not in a later release. This settles the widget timing raised in D037.
+
+### D039 · Home Screen widget package
+
+#### Question
+
+Which package builds the Home Screen widget approved in D038?
+
+#### Options
+
+1. Expo’s official `expo-widgets` (SDK 58, iOS and Android, layouts in `@expo/ui`, data pushed with `updateSnapshot`).
+2. `@bacons/apple-targets` with Swift, plus `react-native-android-widget`.
+
+#### Recommendation
+
+Option 1. It matches the Expo version, reuses `@expo/ui` and needs no Swift. It requires a development build and the App Group `group.com.evertte.devotionpartner` on the Apple developer account when signing.
+
+#### Owner’s decision
+
+Approved on 2026-12-22: add expo-widgets.

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Screen widget · Devotion Partner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+      <a class="brand" data-screen href="index.html"><span class="seal" aria-hidden="true">✧</span>Devotion Partner</a>
+      <div class="tools"><button class="theme" id="theme-switch" type="button" aria-label="Switch to dark mode">☾</button></div>
+    </header>
+<main class="main" id="screen">
+
+  <section class="card widget-page">
+    <p class="kicker">Home Screen</p><h1>A gentle reminder</h1>
+    <div class="widget-controls">
+      <div class="tabs" role="group" aria-label="Time of day">
+        <button type="button" data-widget="word" aria-pressed="true">Morning</button>
+        <button type="button" data-widget="prayer" aria-pressed="false">Midday</button>
+        <button type="button" data-widget="reflection" aria-pressed="false">Evening</button>
+      </div>
+      <div class="tabs" role="group" aria-label="Widget size">
+        <button type="button" data-widget-size="small" aria-pressed="false">Small</button>
+        <button type="button" data-widget-size="medium" aria-pressed="true">Medium</button>
+      </div>
+    </div>
+    <div class="card wallpaper">
+      <article class="widget-display" id="widget-display" data-size="medium" aria-live="polite">
+        <div class="widget-layout">
+          <div><p class="kicker" id="widget-period">Morning · The Word</p>
+            <h2 id="widget-title">Make time for the Word</h2><p id="widget-text">Read Psalm 25:4–5.</p>
+          </div>
+          <img src="../lamb-reading.png" alt="">
+        </div>
+        <footer id="widget-action">Open reading →</footer>
+      </article>
+    </div>
+    <p class="quiet small">App-written prompts for the Home Screen.</p>
+  </section>
+  <nav class="next-nav" aria-label="Design screens">
+    <a class="secondary" data-screen href="index.html">‹ Screen overview</a>
+  </nav>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflection · Devotion Partner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+      <a class="brand" data-screen href="index.html"><span class="seal" aria-hidden="true">✧</span>Devotion Partner</a>
+      <div class="tools"><a class="chip" data-screen href="streak.html"><span aria-hidden="true">✦</span> 4 days</a><button class="theme" id="theme-switch" type="button" aria-label="Switch to dark mode">☾</button></div>
+    </header>
+<main class="main" id="screen">
+
+  <section class="card hero reflection-hero">
+    <p class="kicker">Optional · After devotion</p><h1>Reflection</h1>
+    <p>Where did you notice God’s guidance today?</p>
+  </section>
+  <form class="card reflection-form">
+    <label for="reflection">Your reflection</label>
+    <textarea id="reflection" name="reflection" required placeholder="One thought is enough."></textarea>
+    <p class="small quiet">Private journal · Only you can read this</p>
+    <p class="status" id="reflection-feedback" role="status" hidden>Preview only. This entry wasn’t saved.</p>
+    <button class="primary" type="submit" style="margin-top:12px">Save to journal</button>
+  </form>
+  <nav class="next-nav" aria-label="Design screens"><a class="secondary" data-screen href="prayer.html">‹ Prayer</a><a class="secondary" data-screen href="streak.html">Skip and see streak</a></nav>
+
+</main>
+</body>
+</html>

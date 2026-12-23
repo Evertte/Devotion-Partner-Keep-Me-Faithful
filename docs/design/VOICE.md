@@ -88,3 +88,21 @@ Use “Devotion Partner” as the push title. For either nudge use “Someone is
 In the signed-in app after access checks, encouragement reads “I’m cheering you on today.” A reminder reads “A quiet moment for Scripture and prayer when you’re ready.” Keep the recipient’s options open. Never suggest that they owe someone a reply.
 
 Before sharing, name the room in “Your name, passage and reflection will appear in {room}.” Use “Post to {room}” for a chat and “Save to journal” for a private entry. A failure always leaves the confirmed day intact.
+
+## M4 · Guided journey
+
+| Moment | Wording |
+|---|---|
+| Welcome greeting | “Good morning, {name}.” / “Good afternoon, {name}.” / “Good evening, {name}.” |
+| Partner, pair | “{partner} is with you today.” |
+| Partner, group | “{partner} and {n} others are with you today.” · one other: “{partner} and 1 other are with you today.” |
+| Solo | “We’re glad you’re here.” |
+| Breath | “Take a deep breath.” · action “Begin with prayer” |
+| Prayer zone | “Let’s step into a quiet place.” · “Breathe in…” · “and breathe out.” · “God is here with you.” · “It’s time to talk to Him.” |
+| Lock note | “Keep the app open while you pray. Locking your phone pauses your time.” |
+| Prayer, Manual | “Take a moment to talk with God about what’s on your heart.” · action “Amen, open the Word” |
+| Before reading | “Before you read” · “Read it slowly, twice. Let one line find you.” · action “Open the Word” |
+| Meditate, Manual | “What is one line you want to carry today?” |
+| Celebration | “1 day faithful” / “{n} days faithful” · pair ended: “You’re no longer paired. Your day still counts.” · “{partner} can see you showed up today.” · action “Cheer {partner} on” (sends the existing encouragement, “I’m cheering you on today.”) · sent “Sent to {partner}.” · offline “Reconnect to send encouragement.” |
+| Road | “Your road” · “{n} mornings in a row” (“1 morning”) · “Today’s step is waiting.” · “Today’s step is done. See you tomorrow.” · “Start a new road today.” · “Your road starts with today.” · signposts “1 week”, “30 days”, “100 days” |
+| Widget | “Your quiet time is ready” · “Today’s Word” · “Pray” · “Choose a passage in the app.” · no data or signed out: “Open Devotion Partner to begin.” |

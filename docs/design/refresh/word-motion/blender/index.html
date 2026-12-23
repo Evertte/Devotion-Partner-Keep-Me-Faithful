@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word · Devotion Partner</title>
+<style>
+:root{color-scheme:light;--ink:#273c31;--green:#315b48;--ivory:#faf8f0;--border:#d9ddcf;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#e9e9de}
+*{box-sizing:border-box}body{margin:0}main{max-width:440px;min-height:100svh;margin:auto;background:var(--ivory);padding:clamp(16px,3vh,28px) 22px 28px;box-shadow:0 0 60px #363e2920}
+[hidden]{display:none!important}.bar,.brand,.duration{display:flex;align-items:center}.bar{justify-content:space-between;margin-bottom:16px}.brand{gap:9px}.brand svg{width:25px;height:25px}.brand h1{font:normal 2rem/1.05 Georgia,serif;letter-spacing:-.055em;margin:0}
+.duration{gap:6px;padding:7px 11px;border:1px solid var(--border);border-radius:99px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums}.duration svg{width:14px;height:14px}
+.stage{position:relative;margin:0 auto;width:min(100%,42vh + 35px);aspect-ratio:544/464;overflow:hidden;border-radius:44% 44% 22px 22px / 23% 23% 22px 22px;border:1px solid #bdb8a8;background:#c2b6a6}.stage video,.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.dialogue{position:relative;margin-top:18px;padding:18px 20px;background:#fffdf6;border:1px solid var(--border);border-radius:18px}.dialogue:before{position:absolute;content:"";width:12px;height:12px;left:calc(50% - 6px);top:-7px;transform:rotate(45deg);background:#fffdf6;border-left:1px solid var(--border);border-top:1px solid var(--border)}
+.typed{display:grid;font:500 clamp(.96rem,4.1vw,1.1rem)/1.52 ui-monospace,Menlo,monospace;letter-spacing:-.038em}.typed>*{grid-area:1/1}.reserve{visibility:hidden}.caret::after{display:inline-block;content:"";height:1em;width:2px;background:#5e815d;vertical-align:-.1em;margin-left:1px}
+.cue{min-height:1.35em;margin:22px 0 14px;text-align:center;font:normal 1.5rem/1.35 Georgia,serif;letter-spacing:-.025em}
+button{display:block;background:var(--green);color:#fffdf1;border:0;border-radius:999px;width:100%;padding:15px 18px;font:600 1.02rem/1.3 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #96823b;outline-offset:4px}button:disabled{visibility:hidden}
+#reader{border-top:1px solid var(--border);padding-top:clamp(28px,6vh,55px)}#reader h2{font:normal clamp(2.7rem,10vw,3.55rem)/1.14 Georgia,serif;margin:0 0 8px;letter-spacing:-.055em}#reader h2:focus{outline:none}.ref{font-size:.91rem;color:#556356;margin:0 0 40px}.verse{font:normal 1.48rem/1.6 Georgia,serif;letter-spacing:-.022em;margin:0 0 24px}.verse sup{color:#65734d;font:600 .71rem/1 system-ui;margin-right:5px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body><main>
+<header class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6C8 3 4 4 2 4.5v14c3-1 7-1 10 1.5 3-2.5 7-2.5 10-1.5v-14C19 4 15 3 12 6Z M12 6v14"/></svg><h1>Word</h1></div><div class="duration"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 5v5l3 2"/></svg><span id="time" role="timer">5 min</span></div></header>
+<section id="welcome" aria-label="Welcome to your devotion">
+<figure class="stage"><video id="sheep" muted playsinline preload="auto" poster="embrace.jpg" aria-label="A sheep stands, smiles, folds its arms into a hug, and sends hearts from its eyes."><source src="sheep.mp4" type="video/mp4"></video></figure>
+<div class="dialogue"><div class="typed" aria-hidden="true"><span class="reserve" id="reserve"></span><span class="caret" id="greeting"></span></div><span class="sr" id="accessibleGreeting"></span></div>
+<p class="cue" id="cue" aria-hidden="true"></p><span class="sr" aria-live="polite" id="announcement"></span>
+<button type="button" id="start" disabled>Start</button>
+</section>
+<article id="reader" hidden><h2 tabindex="-1">Psalm 25</h2><p class="ref">Verses 4–5 · World English Bible</p><p class="verse"><sup>4</sup>Show me your ways, LORD. Teach me your paths.</p><p class="verse"><sup>5</sup>Guide me in your truth, and teach me, for you are the God of my salvation. I wait for you all day long.</p></article>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const message="I am excited you are about to start your devotion with the Lord today. Thank you for the leap of faith";
+const breath="Take a deep breath.";
+const requested=Number(new URLSearchParams(location.search).get("minutes"));
+const minutes=Number.isSafeInteger(requested)&&requested>0&&requested<=1440?requested:5;
+const sheep=byId("sheep"), start=byId("start"), duration=byId("time");
+const revealAt=[];
+let next=.56;
+for(const letter of message){
+  revealAt.push(next);
+  next+=letter==="."?.35:letter===" "?.043:.066;
+}
+const cueAt=Math.max(next+.5,8.05);
+byId("reserve").textContent=message;
+byId("accessibleGreeting").textContent=message;
+duration.textContent=minutes+" min";
+function showGreeting(seconds){
+  const count=revealAt.filter(time=>time<=seconds).length;
+  const cueCount=Math.max(0,Math.min(breath.length,Math.floor((seconds-cueAt)/.062)+1));
+  byId("greeting").textContent=message.slice(0,count);
+  byId("greeting").classList.toggle("caret",count<message.length);
+  byId("cue").textContent=breath.slice(0,cueCount);
+  const ready=cueCount===breath.length;
+  if(ready && start.disabled) byId("announcement").textContent=breath;
+  start.disabled=!ready;
+  return ready;
+}
+let remaining=minutes*60, ticker;
+function displayTime(seconds){
+  duration.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0")+" left";
+}
+start.addEventListener("click",()=>{
+  sheep.pause();
+  byId("welcome").hidden=true;
+  byId("reader").hidden=false;
+  document.querySelector("#reader h2").focus();
+  const deadline=Date.now()+remaining*1000;
+  displayTime(remaining);
+  ticker=setInterval(()=>{
+    remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    displayTime(remaining);
+    if(!remaining)clearInterval(ticker);
+  },200);
+});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function playGreeting(){
+  if(reduced.matches){showGreeting(Infinity);return;}
+  let origin=performance.now();
+  let movieClock=false;
+  // Start typing with the character. Keep the welcome usable if video playback is unavailable.
+  sheep.play().then(()=>{movieClock=true;origin=performance.now()-sheep.currentTime*1000;}).catch(()=>{});
+  function step(now){
+    if(reduced.matches){sheep.pause();showGreeting(Infinity);return;}
+    if(movieClock&&!sheep.ended&&!sheep.error)origin=now-sheep.currentTime*1000;
+    if(!showGreeting((now-origin)/1000))requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+playGreeting();
+</script>
+</body></html>

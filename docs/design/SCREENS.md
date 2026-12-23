@@ -712,3 +712,45 @@ To {friend}
 - Use [generic lock-screen copy](VOICE.md). Resolve a tap with “Checking access…” and no cached identity. If signed out, go through 01. For a recipient mismatch, an expired assignment, a resolved alert or an unreadable event open the current account’s own home without any personal preview. Never redirect to a replacement partner.
 - Keep the permission prompt in 05/07. In 14 when denied, “Notifications are off. You can still see encouragement here in the app.” and “Open settings”. For a registration failure, “Partner notifications aren’t ready on this phone.” and “Try again”. On success remove the warning. Recheck on return. Device changes, permission loss or sign-out must stop the old routing. Preserve independent local reminder status.
 - **Accessibility.** Read recipient and context before the choices, then both choice descriptions and the named action. Wrap all text. On a valid tap focus the relevant heading. Speak one status update without automatically announcing the sender or dates.
+
+## M4 · Guided journey
+
+[Plan](../architecture/TASKS-M4.md) · [Approved design](refresh/journey/index.html) · Copy in [VOICE.md](VOICE.md#m4--guided-journey)
+
+Shared rules: Canvas and type tokens unchanged. Accent **Gold** `#E8A33D` is a **fill only** (lamp badge, signposts, the prayer action) with `#2A1C04` text on it (7.69:1). Gold is never text or a thin stroke on the light Canvas (2.03:1). Gold-toned text uses `#8A5A0B` on light (5.57:1 on Canvas) and `#F3C67A` on dark (10.83:1 on Canvas, 10.99:1 on Night). The prayer zone uses **Night** `#0E1C18` with `#F3F6EB` text (16.02:1) in both themes. **Dark mode:** cards use Surface `#1B2B26` with Ink; art keeps its own colors under a 20 % Night scrim. **375 pt:** one column with 20 pt insets (335 pt content); art is full width; cards and actions span the column; nothing scrolls sideways. Every timed motion has a Reduce Motion final state. Text animations announce the whole phrase once. Actions are ≥ 52 pt tall. At 200 % text the art shrinks to ≤ 35 % of the height and text wraps; nothing is clipped.
+
+### Welcome
+**Purpose:** greet the reader and name who is with them before a new timed devotion. **Reached from:** Read today's passage / Start devotion (new eligible session only). **Leads to:** silent suggestion → Prayer zone.
+```
+┌───────────────────────────┐
+│ ‹ Today                   │
+│  [ friends walking art ]  │  top 55 %
+│ ┌───────────────────────┐ │
+│ │ Good morning, Ama.     │ │  title, typed word by word
+│ │ (K) Kwame is with you  │ │  partner card + lamp 12
+│ │     today.             │ │
+│ │ Take a deep breath.    │ │
+│ │ [ Begin with prayer ]  │ │
+│ └───────────────────────┘ │
+└───────────────────────────┘
+```
+**States:** pair · group ("Kwame and 3 others are with you today.", or "Kwame and 1 other are with you today.") · both a pair and a group (name the pair partner first; the count is the other group members) · group · solo ("We’re glad you’re here.") · partner data loading (card space reserved, then fades in; never blocks Begin) · partner read failed (card omitted silently) · offline (card omitted) · Reduce Motion (all text and Begin at once). Greeting by local hour: Good morning (04–11), Good afternoon (12–16), Good evening (17–03). Uses the profile display name; no name → "Good morning." **Dark mode:** the card is Surface with Ink text, the partner chip is Wash and Begin is Leaf with On leaf text. **375 pt:** art takes the top 50 %; the card overlaps its lower edge by 16 pt; the partner line wraps to two lines before the lamp count moves below it.
+**Accessibility:** focus order greeting → partner → breath → Begin. Art is decorative. Back returns to the reader with no session started.
+
+### Prayer zone (timed)
+**Purpose:** quiet the heart and pray first. **Reached from:** session start/resume. **Leads to:** Word.
+Sequence: "Let’s step into a quiet place." (2.8 s, sunrise dims) → light grows "Breathe in…" (4 s) → "and breathe out." (4 s) → "God is here with you." (3 s) → "It’s time to talk to Him." → prayer card. The timer line ("8:52 left · Counting", Pause) stays at the top throughout. One-time note under the card: lock pauses time.
+**States:** counting · paused (sequence holds; Resume) · offline/retry/uncertain (existing copy, sequence holds) · resume into prayer (skip straight to prayer card) · Reduce Motion (prayer card shown, no orb motion) · Manual (general prayer point).
+**Actions:** "Amen, open the Word" (Gold). It changes the view only; the timer keeps counting.
+
+### Word and meditation (timed)
+Message card "Before you read · Read it slowly, twice. Let one line find you." (3.6 s or tap "Open the Word"), card expands into the existing reader with timer line, verses and edition. Below the passage, a Meditate card: one line quoted from the passage's first verse plus the plan's Reflect question (Manual: "What is one line you want to carry today?"). "Back to prayer" link returns to the prayer card. **States:** as the existing TimedReading, plus resume lands on Word if the user had opened it in this app run, else Prayer.
+
+### Celebration
+Shown once per confirmed finish (keyed by session id), before the existing reflection offer. Friends art in a circle hops twice; hearts burst; count rolls from the previous value to `current_days`; this week's 7 circles (Mon–Sun) fill today's. Pair partner exists → card "Kwame can see you showed up today." with "Cheer Kwame on" (sends the existing `encouragement` nudge, “I’m cheering you on today.”, to the pair partner in the pair chat) and "Continue". No pair partner → only Continue. Pair ended while the screen is open (`Room unavailable`) → remove Cheer and show "You’re no longer paired. Your day still counts." Count label: "1 day faithful" / "{n} days faithful". The circle crop centers on the friends' heads (focus point 50 % across, 30 % down the still). **Dark mode:** background Canvas dark with a Gold-to-transparent glow at 25 % behind the circle; count in `#F3C67A`; filled circles Leaf with On leaf checks; empty circles Surface with a Line edge. **375 pt:** circle 200 pt; week circles 36 pt with 6 pt gaps (294 pt, fits in 335). **States:** sending / sent ("Sent to Kwame.") / rate limited ("Please wait before trying again.") / failed (inline Clay, Try again) · Reduce Motion · large text (circles wrap to two rows).
+
+### Road streak (Today)
+Replaces the streak Notice. Header "Your road" + count "5 mornings in a row". Road art with the last ≤ 7 days as numbered steps, the friends beside today's step (or beside the last step if today is open), and the next signpost (7, 30, 100, then each 100). Line under: open day "Today’s step is waiting." · complete "Today’s step is done. See you tomorrow." · 0 after a miss "Start a new road today." · new user "Your road starts with today." The road is decorative; the count and line carry the meaning for screen readers. **Dark mode:** use `road-dark.png` (same geometry and step positions); step markers are `#9DE4BA` with `#102B20` numerals (light: Leaf with white); signposts stay Gold fill with `#2A1C04` text. **375 pt:** the road is 335 pt wide at its 13:18 ratio (464 pt tall); markers are 28 pt; at 200 % text the road shrinks to 240 pt tall and markers show without numerals. Offline/failed: existing copy.
+
+### Widget
+Small: "Pray" + prayer point + lamp count + date. Medium: date, "Today’s Word" + reference + first verse (≤ 120 characters, ellipsis), or before a finish "Your quiet time is ready" + reference. Manual: "Your quiet time is ready · Choose a passage in the app." Light/dark backgrounds Canvas/Surface. Tap → Today. Never names, reflections, missed days or partner data. **No snapshot yet / signed out:** both sizes show the logo and "Open Devotion Partner to begin." with no count, verse or date. **Signing out clears the snapshot** to this state, so one person's count never remains for the next.

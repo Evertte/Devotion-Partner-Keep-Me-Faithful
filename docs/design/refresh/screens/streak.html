@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streak · Devotion Partner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+      <a class="brand" data-screen href="index.html"><span class="seal" aria-hidden="true">✧</span>Devotion Partner</a>
+      <div class="tools"><a class="chip" data-screen href="streak.html"><span aria-hidden="true">✦</span> 4 days</a><button class="theme" id="theme-switch" type="button" aria-label="Switch to dark mode">☾</button></div>
+    </header>
+<main class="main" id="screen">
+
+  <section class="card hero streak-hero illustrated">
+    <div><p class="kicker">Current streak</p><h1>4 days</h1><p>One quiet moment at a time.</p></div>
+    <img src="../lamb-reading.png" alt="">
+  </section>
+  <section class="card" aria-labelledby="calendar-heading">
+    <header class="row">
+      <h2 id="calendar-heading">Your calendar</h2>
+      <div class="tabs" role="group" aria-label="Streak view">
+        <button type="button" data-calendar="week" aria-pressed="false">Week</button>
+        <button type="button" data-calendar="month" aria-pressed="true">Month</button>
+      </div>
+    </header>
+    <div class="row period">
+      <button type="button" id="previous" aria-label="Previous period">‹</button>
+      <span id="period-name" aria-live="polite"></span>
+      <button type="button" id="next" aria-label="Next period">›</button>
+    </div>
+    <ul class="calendar-grid weekdays" aria-hidden="true">
+      <li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li>
+    </ul>
+    <ul class="calendar-grid" id="calendar-dates" aria-label="Daily devotion history"></ul>
+    <div class="legend quiet">
+      <span class="legend-done">Complete</span><span class="legend-missed">Missed</span><span class="legend-today">Today</span>
+    </div>
+  </section>
+  <nav class="next-nav" aria-label="Design screens">
+    <a class="secondary" data-screen href="index.html">‹ Screen overview</a>
+    <a class="secondary" data-screen href="word.html">The Word →</a>
+  </nav>
+
+</main>
+</body>
+</html>

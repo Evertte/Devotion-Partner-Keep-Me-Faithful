@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devotion Partner · Design preview</title>
+<style>
+:root {color-scheme:light;--base:#efeee8;--paper:#f8f6ef;--card:#fffcf5;--ink:#20352b;--quiet:#536356;--line:#778675;--rule:#d7dcd0;--accent:#194937;--on:#fffdf4;--wash:#e5eddf;--warm:#f6ead1;--gold:#a16a36;--shadow:0 20px 60px #192c2013;}
+:root[data-theme="dark"] {color-scheme:dark;--base:#151e19;--paper:#1a2620;--card:#223129;--ink:#f9f3e6;--quiet:#c0cbbb;--line:#849685;--rule:#46594b;--accent:#c2e0be;--on:#14251b;--wash:#2b4233;--warm:#403b29;--gold:#eac18e;--shadow:0 20px 60px #0004;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+button,a{font:inherit}
+button{min-height:44px;min-width:44px;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(2.7rem,6vw,5rem);letter-spacing:-.06em}
+h2{font-size:2rem;letter-spacing:-.04em}
+h3{font-size:1.5rem;letter-spacing:-.025em}
+.wrap{width:min(1110px,100% - 48px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand{display:flex;gap:.55em;align-items:center;font-weight:750;font-size:.9rem;letter-spacing:-.02em}
+.medallion{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;background:var(--accent);color:var(--on);font-size:1.2rem}
+.tag{color:var(--quiet);font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+.intro{padding:36px 0 31px}
+.intro .tag{margin-bottom:10px}
+.intro p:last-child{margin-top:12px;color:var(--quiet);max-width:44ch}
+.options{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:3px;border:1px solid var(--line);border-radius:100px;background:var(--paper)}
+.options button,.small-button{color:var(--ink);background:transparent;border:0;border-radius:100px;padding:0 .9em;font-size:.87rem;font-weight:700}
+.options button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.88fr);align-items:start;gap:24px;padding-bottom:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,26px);min-width:0;box-shadow:var(--shadow)}
+.panel + .panel{margin-top:18px}
+.app-head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.app-head h2{font-size:2.4rem;margin-top:4px}
+.green-text{color:var(--quiet);font-size:.87rem}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;background:var(--wash);border:1px solid var(--line);border-radius:22px;padding:18px;gap:4px;min-height:157px;margin-bottom:13px}
+.hero h3{font-size:clamp(1.5rem,3vw,2rem);margin:.25em 0}
+.hero p{color:var(--quiet);font-size:.89rem}
+.hero img{width:100%;max-height:156px;object-fit:contain;align-self:center;justify-self:center}
+.card{border:1px solid var(--line);background:var(--card);border-radius:17px;margin-top:10px;padding:15px 17px}
+.card h3{margin:5px 0 6px}
+.card p:not(.tag){font-size:.91rem;color:var(--quiet)}
+.card-top{display:flex;align-items:center;gap:9px}
+.card-icon{width:31px;height:31px;flex:none;background:var(--wash);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:800}
+.prayer{background:linear-gradient(90deg,var(--warm) 29%,transparent 115%),url("prayer-meadow.jpg") 64% 55% / cover,var(--warm)}
+[data-theme="dark"] .prayer{background:linear-gradient(90deg,#403b29 40%,#2c2b1be8),url("prayer-meadow.jpg") 64% 55% / cover,#403b29}
+.prayer h3,.prayer p{max-width:23ch}
+.card .source{margin-top:7px;font-weight:600}
+.cta{display:block;width:100%;background:var(--accent);border:1px solid var(--accent);color:var(--on);font-weight:750;border-radius:13px;margin:12px 0;padding:8px 14px;min-height:50px}
+.calendar{margin-top:19px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.streak{font-size:.76rem;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:30px;padding:4px 10px;font-weight:750}
+.calendar .options{display:inline-flex;margin:12px 0}
+.period-row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.89rem;font-weight:700}
+.period-row button{border:1px solid var(--rule);background:var(--paper);padding:0;color:var(--ink);border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;list-style:none;padding:0;margin:8px 0}
+.grid li{min-width:0}
+.weekday{font-size:.69rem;color:var(--quiet);font-weight:700}
+.day{font-size:.78rem;display:grid;place-items:center;width:min(100%,33px);aspect-ratio:1;margin:0 auto;border-radius:50%;border:1px solid transparent}
+.done{background:var(--accent);color:var(--on);font-weight:750}
+.missed{border-style:dashed;border-color:var(--line)}
+.today{border:2px solid var(--gold);font-weight:800}
+.day.future{color:var(--quiet)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:var(--quiet);margin-top:8px}
+.legend span::before{display:inline-block;content:"";width:9px;height:9px;margin-right:5px;border-radius:50%;vertical-align:baseline}
+.legend .did::before{background:var(--accent)}
+.legend .skip::before{border:1px dashed var(--line)}
+.legend .now::before{border:1px solid var(--gold)}
+.side h2{margin:6px 0 10px}
+.side p{font-size:.91rem;color:var(--quiet)}
+.widget{margin:14px 0;background:var(--accent);color:var(--on);border-radius:26px;padding:18px;position:relative;overflow:hidden}
+.widget .tag,.widget p{color:inherit}
+.widget p{max-width:26ch;margin-top:8px;line-height:1.35}
+.widget h3{margin:6px 0}
+.widget-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.47fr);gap:1px;align-items:center}
+.widget img{width:100%;object-fit:contain}
+.widget-foot{border-top:1px solid currentColor;padding-top:8px;margin-top:10px;font-size:.75rem;font-weight:730}
+.widget-sub{display:flex;gap:5px;flex-wrap:wrap;padding:0;margin-top:12px;border:0;background:none}
+.widget-sub button{border:1px solid var(--line)}
+.widget-sub button[aria-pressed="true"]{border-color:var(--accent)}
+.steps{display:grid;gap:10px;padding-left:1.3em;margin:10px 0 0;color:var(--quiet);font-size:.89rem}
+.steps strong{color:var(--ink)}
+.plan{display:inline-block;margin-top:15px;color:var(--accent);font-weight:720}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}.intro{padding:25px 0}.hero{padding:13px}.panel{border-radius:22px}}
+@media(max-width:380px){.panel{padding:13px}.grid{gap:2px}.options button{padding:0 .6em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><span class="medallion" aria-hidden="true">✧</span>Devotion Partner</div>
+ <div class="options" role="group" aria-label="Appearance">
+  <button type="button" data-theme="light" aria-pressed="true">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+ </div>
+</header>
+<div class="intro"><p class="tag">Design concept</p><h1>Keep me faithful.</h1><p>A quiet place to read the Word, pray and reflect. A little encouragement to return tomorrow.</p></div>
+<main class="layout">
+ <section class="panel" aria-labelledby="today-heading">
+  <header class="app-head"><div><p class="tag">Tuesday, December 22</p><h2 id="today-heading">Today</h2></div><span class="green-text">Recommended · 10 min</span></header>
+  <div class="hero"><div><h3>A quiet moment<br>with God</h3><p>You can begin right here.</p></div><img src="lamb-reading.png" alt="Cream felt lamb reading a small Bible"></div>
+  <section class="card">
+   <div class="card-top"><span class="card-icon" aria-hidden="true">▤</span><p class="tag">The Word</p></div>
+   <h3>Psalm 25:4–5</h3><p>“Show me your ways, LORD. Teach me your paths.”</p><p class="source">Psalm 25:4 · WEB</p>
+  </section>
+  <section class="card prayer">
+   <div class="card-top"><span class="card-icon" aria-hidden="true">✦</span><p class="tag">Prayer</p></div>
+   <h3>A prayer for direction</h3><p>Ask God for wisdom for one decision you’re facing today.</p>
+  </section>
+  <section class="card">
+   <div class="card-top"><span class="card-icon" aria-hidden="true">✎</span><p class="tag">Reflection · Optional</p></div>
+   <h3>What’s one step you can take?</h3><p>Take this question with you as you finish your devotion.</p>
+  </section>
+  <button type="button" class="cta" id="start">Begin devotion</button>
+  <p class="green-text" id="start-status" hidden>This design preview would open the devotion session.</p>
+  <section class="calendar" aria-labelledby="streak-heading">
+   <div class="cal-head"><h3 id="streak-heading">Your streak</h3><span class="streak">4 days</span></div>
+   <div class="options" role="group" aria-label="Streak calendar view">
+    <button aria-pressed="true" data-view="week">Week</button><button aria-pressed="false" data-view="month">Month</button>
+   </div>
+   <div class="period-row">
+    <button type="button" id="previous" aria-label="Previous period">‹</button>
+    <span id="period" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="Next period">›</button>
+   </div>
+   <ul class="grid" aria-hidden="true"><li class="weekday">Mon</li><li class="weekday">Tue</li><li class="weekday">Wed</li><li class="weekday">Thu</li><li class="weekday">Fri</li><li class="weekday">Sat</li><li class="weekday">Sun</li></ul>
+   <ul class="grid" id="dates" aria-label="Daily devotion history"></ul>
+   <div class="legend"><span class="did">Complete</span><span class="skip">Missed</span><span class="now">Today</span></div>
+  </section>
+ </section>
+ <div class="side">
+  <section class="panel" aria-labelledby="widget-heading">
+   <p class="tag">Home Screen concept</p><h2 id="widget-heading">A gentle reminder</h2>
+   <p>Preview the Word, Prayer and Reflection prompts that can appear during the day.</p>
+   <div class="options widget-sub" role="group" aria-label="Widget prompt preview">
+    <button aria-pressed="true" data-prompt="word">The Word</button><button aria-pressed="false" data-prompt="prayer">Prayer</button><button aria-pressed="false" data-prompt="reflection">Reflection</button>
+   </div>
+   <div class="widget" aria-live="polite">
+    <div class="widget-grid">
+     <div><p class="tag" id="widget-period">Morning · The Word</p><h3 id="widget-title">Make time for the Word</h3><p id="widget-text">Read Psalm 25:4–5.</p></div>
+     <img src="lamb-reading.png" alt="">
+    </div>
+    <div class="widget-foot" id="widget-action">Open today’s reading →</div>
+   </div>
+   <p>The widget uses a passage reference or an app-written prompt. The full devotion opens in the app.</p>
+  </section>
+  <section class="panel" aria-labelledby="plan-heading">
+   <p class="tag">Proposed build order</p><h2 id="plan-heading">Two releases</h2>
+   <ol class="steps">
+    <li><strong>App refresh.</strong> Illustrated Today screen, bordered sections, appearance controls and a week/month streak calendar.</li>
+    <li><strong>Home Screen widgets.</strong> Small and medium layouts for iOS and Android with morning, midday and evening prompts.</li>
+   </ol>
+   <a class="plan" href="../UI-REFRESH-PLAN.md">Read the design plan →</a>
+  </section>
+ </div>
+</main>
+</div>
+<script>
+const root = document.documentElement
+const themeButtons = [...document.querySelectorAll('button[data-theme]')]
+function setPressed(buttons, key, value) {
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset[key] === value))
+}
+for (const button of themeButtons) button.addEventListener('click', () => {
+  root.dataset.theme = button.dataset.theme
+  setPressed(themeButtons, 'theme', button.dataset.theme)
+})
+const widgetPrompts = {
+  word: ['Morning · The Word', 'Make time for the Word', 'Read Psalm 25:4–5.', 'Open today’s reading →'],
+  prayer: ['Midday · Prayer', 'Pause to pray', 'Ask God for wisdom for one decision today.', 'Open today’s prayer →'],
+  reflection: ['Evening · Reflection', 'Take a moment to reflect', 'Where did you notice God’s guidance today?', 'Open today’s devotion →']
+}
+const widgetButtons = [...document.querySelectorAll('button[data-prompt]')]
+for (const button of widgetButtons) button.addEventListener('click', () => {
+  setPressed(widgetButtons, 'prompt', button.dataset.prompt)
+  const keys = ['period', 'title', 'text', 'action']
+  widgetPrompts[button.dataset.prompt].forEach((text, i) => {
+    document.getElementById('widget-' + keys[i]).textContent = text
+  })
+})
+const day = 86400000
+const today = Date.UTC(2026, 11, 22)
+const monday = Date.UTC(2026, 11, 21)
+const completeDates = new Set([4, 5, 8, 14, 15, 18, 19, 20, 21])
+const fmt = options => new Intl.DateTimeFormat('en-US', { timeZone:'UTC', ...options })
+const monthYear = fmt({ month:'long', year:'numeric' })
+const fullDate = fmt({ dateStyle:'full' })
+const shortDate = fmt({ month:'short', day:'numeric' })
+const viewButtons = [...document.querySelectorAll('button[data-view]')]
+let view = 'week'
+let offset = 0
+function renderCalendar() {
+  const weekdays = document.getElementById('dates')
+  const monthStart = new Date(Date.UTC(2026, 11 + offset, 1))
+  const first = view === 'week' ? monday + offset * 7 * day : monthStart.getTime()
+  const blanks = view === 'week' ? 0 : (monthStart.getUTCDay() + 6) % 7
+  const count = view === 'week' ? 7 : new Date(Date.UTC(2026, 12 + offset, 0)).getUTCDate()
+  document.getElementById('period').textContent = view === 'week'
+    ? shortDate.format(first) + ' – ' + shortDate.format(first + 6 * day)
+    : monthYear.format(first)
+  weekdays.replaceChildren()
+  for (let i = 0; i < blanks; i++) {
+    const space = document.createElement('li')
+    space.setAttribute('aria-hidden', 'true')
+    weekdays.append(space)
+  }
+  for (let i = 0; i < count; i++) {
+    const stamp = first + i * day
+    const date = new Date(stamp)
+    const done = date.getUTCMonth() === 11 && date.getUTCFullYear() === 2026 && completeDates.has(date.getUTCDate())
+    const status = stamp === today ? ['today', 'Today, open'] : stamp > today ? ['future', 'Upcoming'] : done ? ['done', 'Complete'] : stamp >= Date.UTC(2026, 11, 1) ? ['missed', 'Missed'] : ['', 'No history']
+    const cell = document.createElement('li')
+    cell.className = 'day ' + status[0]
+    cell.textContent = date.getUTCDate()
+    cell.setAttribute('aria-label', fullDate.format(stamp) + '. ' + status[1])
+    weekdays.append(cell)
+  }
+  document.getElementById('previous').disabled = offset <= -2
+  document.getElementById('next').disabled = offset >= 0
+}
+for (const button of viewButtons) button.addEventListener('click', () => {
+  view = button.dataset.view
+  offset = 0
+  setPressed(viewButtons, 'view', view)
+  renderCalendar()
+})
+document.getElementById('previous').addEventListener('click', () => { offset--; renderCalendar() })
+document.getElementById('next').addEventListener('click', () => { offset++; renderCalendar() })
+document.getElementById('start').addEventListener('click', () => { document.getElementById('start-status').hidden = false })
+renderCalendar()
+</script>
+</body>
+</html>
