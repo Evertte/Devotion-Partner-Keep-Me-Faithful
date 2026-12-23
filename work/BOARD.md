@@ -2,7 +2,7 @@
 
 Statuses: `TODO` · `IN_PROGRESS` · `AWAITING_APPROVAL` · `APPROVED` · `CHANGES_REQUESTED` · `DONE` · `BLOCKED` (see [AGENTS.md](../AGENTS.md#5-status-words))
 
-**Current gate:** M3 development · T32–T41 DONE. Tester T42–T43 next. **Mode:** see [CONTROL.md](CONTROL.md).
+**Current gate:** M3 testing · T42–T43 APPROVED by Authority · release awaits Owner authorization. **Mode:** see [CONTROL.md](CONTROL.md).
 **Frontend reports** · Whenever frontend work changes a screen, the Developer includes screenshots of the running app in the handoff. The Reporter embeds them in the Owner’s review report with captions identifying the screen, state and platform. Use sample data and keep personal content and usable invite codes out of the pictures.
 
 **Full status and history:** [PROGRESS.md](PROGRESS.md)
@@ -75,3 +75,42 @@ See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role 
 | T42 | M3 | Tester | Verify relationships, history and private data | DONE | [handoff](handoffs/2026-12-22-T42-T43-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T42-T43-verdict.md) · `d794de4` |
 | T43 | M3 | Tester | Verify accountability and delivery end to end | DONE | [handoff](handoffs/2026-12-22-T42-T43-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T42-T43-verdict.md) · `d794de4` |
 | T44 | M3 | Quality | Review the complete MVP accountability experience | TODO | — |
+
+
+## UI refresh proposal
+
+[Design plan](../docs/design/UI-REFRESH-PLAN.md) · [Visual overview and separate feature pages](../docs/design/refresh/screens/index.html) · [D037](../docs/decisions/DECISIONS.md#d037--ui-refresh-and-home-screen-widgets)
+
+**AWAITING_APPROVAL** for the design direction and release order. See the [revised Owner handoff](handoffs/2026-12-22-ui-refresh-design-round-2-to-owner.md). Schedule implementation after design sign-off.
+
+The first Blender review includes a [Blender animation walkthrough](../docs/design/refresh/word-motion/blender/Word%20welcome.mp4) and a [playable welcome screen](../docs/design/refresh/word-motion/blender/index.html).
+
+**Word welcome graphics revision** · The [morning meadow preview](../docs/design/refresh/word-motion/meadow/index.html) and [full-size character render](../docs/design/refresh/word-motion/meadow/Welcome%20sheep.png) with open, welcoming arms are the current visual direction for Owner review.
+
+## Word Bible reader
+
+| ID | Role | Task | Status | Handoff / dependency |
+|---|---|---|---|---|
+| T45 | Architect | Route the earlier meadow design into the existing Bible reading and timed-session flow | BLOCKED · replaced by M4 (D038) | [Development handoff](handoffs/2026-12-22-T45-architect-to-developer.md) |
+| T46 | Developer | Build and verify the Word welcome and handoff to timed Scripture reading; include frontend pictures | BLOCKED · replaced by M4 (D038) | T45 |
+
+## Guided devotion journey
+
+[Landing page](../docs/design/refresh/journey/index.html) · [Owner handoff](handoffs/2026-12-22-guided-journey-design-to-owner.md) · [D038](../docs/decisions/DECISIONS.md#d038--guided-devotion-journey)
+
+**Direction APPROVED by the Owner (D038).** Road streak, Joined hands logo, prayer first, pair-partner greeting and the widget in the same release. The 3D render of the two friends is in progress; the next step after it is an Architect plan for the build.
+
+## M4 queue · Guided devotion journey
+
+See [M4 plan](../docs/architecture/TASKS-M4.md). M4 replaces T45–T46.
+
+| ID | Milestone | Role | Task | Status | Handoff |
+|---|---|---|---|---|---|
+| T47 | M4 | Architect | Plan the guided journey build | DONE | [plan](../docs/architecture/TASKS-M4.md) · [verdict r1](verdicts/2026-12-22-T47-verdict.md) · [handoff](handoffs/2026-12-22-T47-architect-to-designer.md) · Owner approved · `1671cca` |
+| T48 | M4 | Designer | Journey specs, copy, character and logo assets | DONE | [handoff](handoffs/2026-12-22-T48-designer-to-developer.md) · [verdict r1](verdicts/2026-12-22-T48-verdict.md) · Owner approved · friends render review still open · `1671cca` |
+| T49 | M4 | Developer | Welcome before start, with partner greeting | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
+| T50 | M4 | Developer | Prayer zone and Word phases in the timed session | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
+| T51 | M4 | Developer | Celebration, thank-you and road streak | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
+| T52 | M4 | Developer | Home Screen widget (iOS + Android) | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
+| T53 | M4 | Tester | Verify the journey end to end | IN_PROGRESS | — |
+| T54 | M4 | Quality | Review the journey | TODO | — |

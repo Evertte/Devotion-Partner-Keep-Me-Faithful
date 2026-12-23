@@ -7,10 +7,10 @@
 | | |
 |---|---|
 | **Phase** | Phase 1 · M3 mutual accountability |
-| **Current gate** | [T32–T41 development](reports/2026-12-22-T32-T41-development.md) · DONE · Owner approved after [independent approval](verdicts/2026-12-22-T32-T41-verdict-round-2.md) |
-| **Next task** | Tester starts T42–T43. |
-| **Waiting on** | Independent testing of relationships, privacy and notification delivery. |
-| **Blockers** | [D1–D4](../docs/testing/TEST_PLAN-M1.md#outstanding-manual-checks) and [D5–D6, L1](../docs/testing/TEST_PLAN-M2.md#outstanding-manual-checks) remain open before rollout. Live Supabase setup is deferred. Device checks require native builds. |
+| **Current gate** | [T42–T43 testing](reports/2026-12-22-T42-T43-testing.md) · [Independent approval](verdicts/2026-12-22-T42-T43-verdict.md) recorded |
+| **Next task** | After the authorized testing push, Quality starts T44. |
+| **Waiting on** | Owner approval for the T42–T43 GitHub push. |
+| **Blockers** | [D1–D8 and L1–L3](../docs/testing/TEST_PLAN-M3.md#outstanding-manual-checks) remain open before rollout, including device checks, live Supabase and actual Expo delivery. |
 | **Last push** | `e0ac1f0` · M3 development and [18 screenshots](reports/2026-12-22-M3-frontend.md) on main. |
 
 ## Milestone tracker
@@ -20,7 +20,7 @@
 | Phase 0 | Setup: agent team, spec, decisions, board, GitHub | ✅ Done |
 | M1 | Foundation: accounts, settings, reminders, Bible | T01–T13 DONE · Ready with notes |
 | M2 | Habit loop: session, reflection, journal, streaks, grace period | T14–T27 DONE · Ready with notes |
-| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T41 DONE · T42–T44 TODO |
+| M3 | Accountability: groups, stable pairs, chat, nudges, partner alerts | T28–T41 DONE · T42–T43 reviewed, pending Owner push approval · T44 TODO |
 
 ## Log (newest last)
 
@@ -252,4 +252,48 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Reporter · T32–T41 · Owner approval recorded on the board and in the development report. Ready for Release.
 - 2026-12-22 · Release · T32–T41 · Started checking the Owner-approved M3 development release after the second Authority review.
 - 2026-12-22 · Release · T32–T41 · Pushed `e0ac1f0` to main after Owner approval. All ten development tasks marked DONE. T42–T43 next.
+- 2026-12-22 · Tester · T42 · Started independent M3 relationship, concurrency and history checks against the released migrations.
+- 2026-12-22 · Tester · T42 · Finished four independent PostgreSQL cases covering invitation and consent races, pair isolation, changing audiences, nested history and rejoin. All 33 prior screen checks including sign-out passed. Joint handoff follows T43.
+- 2026-12-22 · Tester · T43 · Started independent calendar, delivery, screen and regression verification.
+- 2026-12-22 · Tester · T43 · Finished [joint T42–T43 handoff](handoffs/2026-12-22-T42-T43-tester-to-quality.md). AWAITING_APPROVAL. Passed 50 database and worker results including four wrappers, 39 simulated screen checks, 20 app tests, type-checks and lint. Native and live checks remain open.
+- 2026-12-22 · Authority · T42–T43 · Started independent round 1 review of M3 testing, access boundaries and verification evidence.
+- 2026-12-22 · Authority · T42–T43 · [APPROVE, round 1](verdicts/2026-12-22-T42-T43-verdict.md). Independently passed 50 database and worker results, 39 simulated screen checks, 20 app tests, type-checks and lint. D1–D8 and L1–L3 remain open. Release awaits Owner authorization.
+- 2026-12-22 · Reporter · T42–T43 · Started the testing report after independent approval.
+- 2026-12-22 · Reporter · T42–T43 · Published the local [testing report](reports/2026-12-22-T42-T43-testing.md) and linked four supplemental screenshots. Awaiting Owner authorization for the GitHub push. T44 remains TODO.
+- 2026-12-22 · Designer · UI refresh · Started the Owner-requested modern interface, original mascot, appearance switch, streak calendar and widget concept.
+- 2026-12-22 · Designer · UI refresh · Finished the [proposal](../docs/design/UI-REFRESH-PLAN.md) and [interactive design](../docs/design/refresh/preview.html). Verified layout and controls at four browser widths. AWAITING_APPROVAL for direction and release order. D037 remains Proposed.
+- 2026-12-22 · Designer · UI refresh · Started a separate-page review after the Owner requested a visual overview and a distinct design for each feature.
+- 2026-12-22 · Designer · UI refresh · Finished the [visual overview and five feature previews](../docs/design/refresh/screens/index.html). Checked narrow layouts and doubled text in Chrome. A compact streak links to a dedicated calendar. [Revised design handoff](handoffs/2026-12-22-ui-refresh-design-round-2-to-owner.md) AWAITING_APPROVAL.
+- 2026-12-22 · Designer · Word welcome · Started a motion study of the sheep greeting and the transition into timed reading.
+- 2026-12-22 · Designer · Word welcome · Finished and reviewed the [motion preview](../docs/design/refresh/word-motion/word-welcome.mp4), including the typed greeting, sheep gestures and Ready-to-reader transition. AWAITING_APPROVAL.
+- 2026-12-22 · Designer · Word welcome · Started the Owner-requested Blender character and silent greeting revision.
+- 2026-12-22 · Designer · Word welcome · Rendered the [Blender walkthrough](../docs/design/refresh/word-motion/blender/Word%20welcome.mp4) and checked silent playback, both typed messages, Start, and five- and seven-minute countdowns in the browser prototype. AWAITING_APPROVAL for the visual direction.
+- 2026-12-22 · Designer · Word welcome · Started the Owner-requested graphics and environment revision in Blender.
+- 2026-12-22 · Designer · Word welcome · Owner liked the page, background and typewriting and requested a new upright sheep character. Started a new Blender character sculpt and welcoming performance.
+- 2026-12-22 · Architect · T45 · Started routing the Owner’s Word-only build request. The earlier meadow sheep is the reference for this pass.
+- 2026-12-22 · Architect · T45 · Finished the [developer handoff](handoffs/2026-12-22-T45-architect-to-developer.md) and created T46 for the native Word flow. AWAITING_APPROVAL.
+- 2026-12-22 · Designer · Guided journey · Started the Owner-requested landing page and guided-journey design: partner welcome, quiet prayer zone, Word and meditation, sheep celebration, Scripture and prayer widget, and a daily activity calendar friends can see.
+- 2026-12-22 · Designer · Guided journey · Finished the [landing page](../docs/design/refresh/journey/index.html) with six animated sections and an interactive calendar. Checked at desktop and narrow widths in light and dark. [Handoff](handoffs/2026-12-22-guided-journey-design-to-owner.md) AWAITING_APPROVAL. D038 Proposed with four Owner questions.
+- 2026-12-22 · Designer · Guided journey · Round 2: swapped in the fluffy meadow sheep at the Owner's request (hero, welcome and celebration). Rechecked the hero at desktop width. AWAITING_APPROVAL.
+- 2026-12-22 · Designer · Guided journey · Round 3 started: the Owner found the six-month streak grid confusing and asked for options, and for a new mascot and logo of two young friends walking down a road hand in hand, rendered in Blender. Finished [four streak options and three logo marks](../docs/design/refresh/journey/options.html). Blender render in progress.
+- 2026-12-22 · Designer · Guided journey · Owner chose the road streak (B), kept the celebration week circles and picked logo 2 (Joined hands). Replaced the six-month grid with an animated road scene and added the logo to the landing page. D038 partly decided. Waiting on the 3D render of the two friends.
+- 2026-12-22 · Owner · D038 · Accepted prayer first, the pair-partner greeting and the widget content, with the widget shipping alongside the journey. D038 Approved.
+- 2026-12-22 · Architect · T47 · Started planning the guided journey build (D038, D039).
+- 2026-12-22 · Architect · T47 · Finished the [M4 plan](../docs/architecture/TASKS-M4.md): no server or access-rule changes, prayer and Word inside one timed session, widget via expo-widgets (D039 Approved by the Owner). T45–T46 marked BLOCKED, replaced by M4. AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T47 · [CHANGES, round 1](verdicts/2026-12-22-T47-verdict.md): plan stays within D038/D039 with no access, data or timing changes; missing the Architect handoff file and an undefined widget day-rollover and Manual-mode state.
 - 2026-12-22 · Release · T42–T43 · Pushed `d794de4` after Owner approval. T42–T43 marked DONE. T44 next.
+- 2026-12-22 · Architect · T47 · Addressed Authority round 1: wrote the [Designer handoff](handoffs/2026-12-22-T47-architect-to-designer.md), added widget date and Manual rules, the lock note, the offline welcome and T51 before T52. Owner approved T47. T48 next, after the 3D render.
+- 2026-12-22 · Designer · T48 · Started the journey specs and copy; asset export waits on the 3D render.
+- 2026-12-22 · Designer · T48 · Finished specs, copy, logo and road assets ([handoff](handoffs/2026-12-22-T48-designer-to-developer.md)). The friends picture is a placeholder until the 3D render passes review. AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T48 · [CHANGES, round 1](verdicts/2026-12-22-T48-verdict.md): specs and copy fit D038/D039 and the tone is loving; assets and road.ts sit in `app/` (outside the Designer lane), contrast figures are wrong and Gold fails as text on Canvas, and widget signed-out, pair-ended, plural, dark-mode and 375 pt details are missing. Placeholder friends art accepted as pending.
+- 2026-12-22 · Designer · T48 · Round 2: addressed all six Authority changes (assets back in the design folder, contrast, widget signed-out state, celebration states, dark mode and 375 pt). Owner approved T48. Friends render review remains open. T49–T52 next.
+- 2026-12-22 · Developer · T49–T52 · Started the journey screens (T49–T51) and the Home Screen widget (T52).
+- 2026-12-22 · Designer · T48 friends render · Owner reviewed three test renders and redirected the characters: one young woman and one young man, one white and one Black, still friends holding hands on the road. Direction sent to the 3D artist; the back view becomes the hero.
+- 2026-12-22 · Developer · T49–T52 · Finished the welcome, prayer zone, Word and Meditate, celebration, road streak and Home Screen widget. Type-check and lint clean, 38 of 38 tests pass, 19 screen pictures. Not run on a device. [Handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T49–T52 · [CHANGES, round 1](verdicts/2026-12-22-T49-T52-verdict.md): timing, credit, privacy and scope hold and type-check, lint and 38 tests pass; the widget can show an earlier day's recovered finish as today's, the signed-out widget lacks the logo, and the group partner line wraps to three lines at 375 pt. No escalation.
+- 2026-12-22 · Developer · T49–T52 · Round 2: fixed the widget finish date, added the road line to the signed-out mark, moved the group lamp below the line. 39 of 39 tests pass. AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T49–T52 · [APPROVE, round 2](verdicts/2026-12-22-T49-T52-verdict-round-2.md): the widget now counts a finish only on its own local day (tested), the group line gives the text full width, and the logo limit in the widget is documented; type-check, lint and 39 tests pass. Open for T53/T54: re-capture the group welcome, the drawn signed-out mark, device run and old screen suites.
+- 2026-12-22 · Tester · T53 · Started end-to-end verification of the guided journey and widget. The T49–T52 push awaits the Owner's go-ahead.
+- 2026-12-22 · Tester · T53 · First pass done: app tests 39/39, M1–M3 screen suites 39/39, M4 suite 51 pass with 2 todo, database and worker suites 50/50. Five minor bugs (M4-B1 to B5). Not run on a device.
+- 2026-12-22 · Developer · T49–T51 rework · Fixed M4-B1, B2, B4 and B5 in code; the Designer added the offline cheer line to VOICE (B3). App checks clean, 39/39. Sent back to the Tester to re-verify.
+- 2026-12-22 · Release · T47–T52 · Pushed `1671cca` (plan and design) and `0b883da` (journey screens and widget) after the Owner authorized the push. T47–T52 marked DONE. T53 in rework re-verification; the friends render is not pushed.
