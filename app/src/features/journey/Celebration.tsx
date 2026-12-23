@@ -253,7 +253,8 @@ export function Celebration({
   }, [rolls, count, from, roll, bump])
   const shown = reduce === undefined ? undefined : rolls ? (rolling ?? from) : count
   const filled = bumped || !rolls
-  useAnnounce(count !== undefined && faithful(count))
+  // A zero is never shown or announced.
+  useAnnounce(!!count && faithful(count))
   const week = weekCircles(date, data ? [...data.complete, date] : [date])
   const cards = useFade(reduce !== undefined, !!reduce, 600)
   return (

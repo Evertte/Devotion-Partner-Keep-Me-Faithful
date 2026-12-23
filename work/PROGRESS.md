@@ -297,3 +297,7 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Tester · T53 · First pass done: app tests 39/39, M1–M3 screen suites 39/39, M4 suite 51 pass with 2 todo, database and worker suites 50/50. Five minor bugs (M4-B1 to B5). Not run on a device.
 - 2026-12-22 · Developer · T49–T51 rework · Fixed M4-B1, B2, B4 and B5 in code; the Designer added the offline cheer line to VOICE (B3). App checks clean, 39/39. Sent back to the Tester to re-verify.
 - 2026-12-22 · Release · T47–T52 · Pushed `1671cca` (plan and design) and `0b883da` (journey screens and widget) after the Owner authorized the push. T47–T52 marked DONE. T53 in rework re-verification; the friends render is not pushed.
+- 2026-12-22 · Developer · T49 rework · M4-B5 follow-up: a zero count is no longer announced to screen readers (`Celebration.tsx`). Type-check and lint clean, 39/39. Not yet committed.
+- 2026-12-22 · Tester · T53 · Rework re-verified: all five bugs (M4-B1 to B5) closed. App tests 39/39, M1–M3 screen suites 39/39, M4 suite 60/60 with no todo, database and worker suites 50/50. Not run on a device. AWAITING_APPROVAL.
+- 2026-12-22 · Authority · T53 · APPROVE: all suites re-run (app 39/39, M1–M3 screens 39/39, M4 60/60 with no todo, database and worker 50/50); five bug fixes each have a regression test; device checks D9–D15 and L4 stay open. [Verdict](verdicts/2026-12-22-T53-verdict.md).
+- 2026-12-22 · Quality · T54 · Started the product review of the guided journey and widget. The T53 push awaits the Owner's go-ahead.

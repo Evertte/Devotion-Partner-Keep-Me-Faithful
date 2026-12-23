@@ -17,6 +17,10 @@ const { localDate } = require('../../app/src/data/calendar.ts')
 
 // Script network outcomes at the same boundary used by the app. SQL permissions,
 // concurrency, calendar and elapsed-time limits run separately in database.test.cjs.
+// Since M4 a new devotion opens with the welcome and the prayer zone, a confirmed
+// finish is celebrated before the reflection offer, and Today shows the road.
+// The app remembers per session id which stage was reached, so each test has its own id.
+let serial = 0
 async function phone(t, { os = 'android', guided = false, suppressed = false } = {}) {
   const ui = setup(t, os)
   for (const id of ['A', 'B']) {
@@ -32,6 +36,7 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
   }
   const date = localDate('UTC')
   const state = {
+    id: 'session-' + ++serial,
     sessions: [],
     entries: [],
     days: [],
@@ -70,6 +75,14 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
       },
       not(k, _, v) {
         result = result.filter((r) => r[k] !== v)
+        return this
+      },
+      gte(k, v) {
+        result = result.filter((r) => r[k] >= v)
+        return this
+      },
+      lte(k, v) {
+        result = result.filter((r) => r[k] <= v)
         return this
       },
       order(k, { ascending = true } = {}) {
@@ -156,7 +169,7 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
           const reading = guided ? daily(runtime.route.params.date) : null
           if (!state.sessions.length)
             state.sessions.push({
-              id: 'session',
+              id: state.id,
               user_id: id,
               request_id: args.p_request_id,
               translation: args.p_translation,
@@ -232,14 +245,37 @@ async function phone(t, { os = 'android', guided = false, suppressed = false } =
   const finish = async () => {
     for (let n = 0; n < (guided ? 40 : 4); n++) await elapse(15)
   }
+  // Welcome → (silent suggestion, when not suppressed) → start.
+  const begin = async () => {
+    assert.match(ui.text(), /Take a deep breath\./)
+    assert(!state.calls.some((c) => c.name === 'start_devotion'))
+    await ui.tap('Begin with prayer')
+  }
+  // Prayer card → "Before you read" → the reader. The timer keeps its one session.
+  const word = async () => {
+    await ui.tap('Amen, open the Word')
+    assert.match(ui.text(), /Before you read/)
+    await ui.tap('Open the Word')
+  }
+  const enter = async () => {
+    await begin()
+    await word()
+  }
+  // The celebration comes once, before the reflection offer.
+  const celebrated = async () => {
+    assert.match(ui.text(), /1\nday faithful/)
+    assert.doesNotMatch(ui.text(), /Devotion complete/)
+    await ui.tap('Continue')
+  }
   await ui.mount()
   await ui.login('A')
-  return { ...ui, state, date, read, elapse, connection, finish }
+  return { ...ui, state, date, read, elapse, connection, finish, begin, word, enter, celebrated }
 }
 
 test('U1 · manual WEB, offline browsing, start retry, deliberate pause and return', async (t) => {
   const ui = await phone(t)
-  assert.match(ui.text(), /0 days/)
+  assert.match(ui.text(), /Your road\nYour road starts with today\./)
+  assert.doesNotMatch(ui.text(), /mornings? in a row/)
   assert.match(ui.text(), /No missed days/)
   assert(ui.labels().includes('Invite a partner'))
   runtime.offline = true
@@ -250,6 +286,8 @@ test('U1 · manual WEB, offline browsing, start retry, deliberate pause and retu
   assert.equal(ui.state.calls.length, 0)
   await ui.connection(true)
   await ui.tap(/^Start devotion, 1 minute /)
+  await ui.begin()
+  assert.equal(ui.state.calls.length, 0)
   ui.state.loseStart = true
   await ui.tap('Done')
   assert.match(ui.text(), /couldn’t confirm the start/)
@@ -258,8 +296,11 @@ test('U1 · manual WEB, offline browsing, start retry, deliberate pause and retu
   const requests = ui.state.calls.filter((c) => c.name === 'start_devotion')
   assert.equal(requests.length, 2)
   assert.equal(requests[0].args.p_request_id, requests[1].args.p_request_id)
-  assert.match(ui.text(), /John 1 · WEB/)
   assert.match(ui.text(), /Take a moment to talk with God/)
+  assert.match(ui.text(), /1:00 left · Counting/)
+  await ui.word()
+  assert.match(ui.text(), /John 1 · WEB/)
+  assert.match(ui.text(), /What is one line you want to carry today\?/)
   await ui.elapse(10)
   await ui.tap('Pause')
   await ui.activity('background')
@@ -288,10 +329,12 @@ test('U1 · manual WEB, offline browsing, start retry, deliberate pause and retu
   assert.match(ui.text(), /Counting\n0:45 left/)
   assert.match(ui.text(), /1 minute for Scripture/)
   for (let i = 0; i < 3; i++) await ui.elapse(15)
+  await ui.celebrated()
   assert.match(ui.text(), /Devotion complete/)
   await ui.tap('Skip')
   await ui.mount()
-  assert.match(ui.text(), /Today’s devotion is complete/)
+  assert.match(ui.text(), /1 morning in a row/)
+  assert.match(ui.text(), /Today’s step is done\. See you tomorrow\./)
   assert.equal(ui.state.entries.length, 0)
   assert.equal(settings.get('A').suppress_silent, false)
 })
@@ -301,6 +344,7 @@ test('U1 · guided KJV, failed preference retry, plan prompts and 600 seconds', 
   await ui.read()
   const reading = daily(runtime.route.params.date)
   await ui.tap(/^Start devotion, 10 minutes/)
+  await ui.begin()
   ui.state.failChoice = true
   await ui.tap('Don’t remind me')
   assert.match(ui.text(), /couldn’t save your choice/)
@@ -308,10 +352,15 @@ test('U1 · guided KJV, failed preference retry, plan prompts and 600 seconds', 
   await ui.tap('Try again')
   assert.equal(settings.get('A').suppress_silent, true)
   assert.equal(settings.get('B').suppress_silent, false)
-  for (const text of [reading.passage + ' · KJV', reading.prompt, ...reading.prayer_points])
+  // The day's prayer points lead the prayer zone. Its question follows the passage.
+  for (const text of reading.prayer_points) assert(ui.text().includes(text))
+  assert.match(ui.text(), /10:00 left · Counting/)
+  await ui.word()
+  for (const text of [reading.passage + ' · KJV', reading.prompt])
     assert(ui.text().includes(text))
   assert.match(ui.text(), /Counting\n10:00 left/)
   await ui.finish()
+  await ui.celebrated()
   assert.match(ui.text(), /Devotion complete/)
   assert.equal(ui.state.sessions[0].active_s, 600)
   assert.equal(runtime.announcements.filter((s) => s === 'Counting').length, 1)
@@ -325,12 +374,13 @@ for (const route of ['Today', 'reader']) {
         const ui = await phone(t, { suppressed: true })
         await ui.read()
         await ui.tap(/^Start devotion/)
+        await ui.enter()
         ui.state.dropFinish = !committed
         ui.state.loseFinish = committed
         await ui.finish()
         assert.match(ui.text(), /still waiting for confirmation/)
         assert.doesNotMatch(ui.text(), /Reflection \(optional\)/)
-        assert.equal(await storage.getItem('finish.A'), 'session')
+        assert.equal(await storage.getItem('finish.A'), ui.state.id)
         await ui.tap('Back to Today')
         await ui.mount()
         assert.match(ui.text(), /still waiting for confirmation/)
@@ -348,6 +398,7 @@ for (const route of ['Today', 'reader']) {
           await ui.tap('Resume devotion')
           await ui.elapse(15)
         }
+        await ui.celebrated()
         assert.match(ui.text(), /Devotion complete/)
         assert.equal(ui.state.days.length, 1)
       },
@@ -359,21 +410,22 @@ test('U2 · Today refresh failures hide old status and retain the reader', async
   const ui = await phone(t)
   Object.assign(ui.state.summary, { current_days: 4 })
   await ui.foreground()
-  assert.match(ui.text(), /4 days/)
+  assert.match(ui.text(), /4 mornings in a row\nToday’s step is waiting\./)
   ui.state.failures = new Set(['streaks', 'sessions', 'devotion_days'])
   await ui.foreground()
   assert.match(ui.text(), /couldn’t load your streak/)
   assert.match(ui.text(), /couldn’t check your devotion/)
   assert.match(ui.text(), /couldn’t load missed days/)
   assert.match(ui.text(), /Choose a passage/)
-  assert.doesNotMatch(ui.text(), /4 days|0 days|No missed days|Open a passage to start/)
+  assert.doesNotMatch(ui.text(), /4 days|0 days|mornings? in a row|step is|road starts|No missed days|Open a passage to start/)
   ui.state.failures.clear()
   Object.assign(ui.state.summary, { current_days: 0, consecutive_misses: 2 })
   for (const d of ['2026-10-12', '2026-10-13'])
     ui.state.days.push({ user_id: 'A', local_day: d, closed_at: d, session_id: null })
   for (const section of ['streak', 'devotion', 'missed days'])
     await ui.tap('Try again, check ' + section)
-  assert.match(ui.text(), /Welcome back/)
+  assert.match(ui.text(), /Your road\nStart a new road today\./)
+  assert.doesNotMatch(ui.text(), /mornings? in a row|missed your|behind/)
   assert.match(ui.text(), /October 13, 2026\nOctober 12, 2026/)
 })
 
@@ -381,8 +433,10 @@ test('U3 · a failed chat lookup keeps credit and Skip until retry confirms a pr
   const ui = await phone(t, { suppressed: true })
   await ui.read()
   await ui.tap(/^Start devotion/)
+  await ui.enter()
   ui.state.failures.add('chats')
   await ui.finish()
+  await ui.celebrated()
   assert.match(ui.text(), /Devotion complete/)
   assert.match(ui.text(), /couldn’t check your chats. Your devotion still counts/)
   assert(ui.labels().includes('Skip'))
@@ -403,6 +457,7 @@ test('U3 · recovering a finish with a private entry opens only the journal', as
   const ui = await phone(t, { suppressed: true })
   await ui.read()
   await ui.tap(/^Start devotion/)
+  await ui.enter()
   ui.state.loseFinish = true
   await ui.finish()
   // A second device saved the reflection after this phone lost the finish reply.
@@ -418,6 +473,7 @@ test('U3 · recovering a finish with a private entry opens only the journal', as
   })
   ui.state.failures.add('chats')
   await ui.tap('Try again')
+  await ui.celebrated()
   assert.match(ui.text(), /Already in your journal/)
   assert(!ui.field('Reflection (optional)'))
   await ui.tap('My journal')
@@ -430,7 +486,9 @@ test('U3 · blank, rejected, then lost save reply, journal retry and sign-out', 
   const ui = await phone(t, { suppressed: true })
   await ui.read()
   await ui.tap(/^Start devotion/)
+  await ui.enter()
   await ui.finish()
+  await ui.celebrated()
   const field = 'Reflection (optional)'
   assert.match(ui.text(), /My journal · Only you can read this/)
   await ui.fill(field, '  \n')
@@ -452,7 +510,7 @@ test('U3 · blank, rejected, then lost save reply, journal retry and sign-out', 
   assert(ui.text().includes(draft))
   assert.equal(ui.state.calls.filter((c) => c.name === 'save_reflection').length, 2)
   assert.equal(ui.state.entries.length, 1)
-  assert.deepEqual(ui.state.statusReads.at(-1), { id: 'A', session: 'session' })
+  assert.deepEqual(ui.state.statusReads.at(-1), { id: 'A', session: ui.state.id })
   assert(!ui.state.calls.some((c) => c.name === 'post_reflection'))
   await ui.foreground()
   assert.equal(
@@ -480,6 +538,7 @@ test('U3 · account switch dismisses a timed route and clears pending state', as
   const ui = await phone(t, { suppressed: true })
   await ui.read()
   await ui.tap(/^Start devotion/)
+  await ui.enter()
   await ui.elapse(15)
   await ui.tap('Back to Today, pause devotion')
   await ui.mount()
@@ -495,13 +554,14 @@ test('U3 · account switch dismisses a timed route and clears pending state', as
   }
   await ui.mount(Stack)
   assert.match(ui.text(), /Counting\n0:45 left/)
-  await storage.setItem('finish.A', 'session')
+  await storage.setItem('finish.A', ui.state.id)
   await ui.login('B')
   assert.equal(runtime.route, null)
   await ui.redraw(Stack)
   assert.equal(await storage.getItem('finish.A'), null)
   assert.doesNotMatch(ui.text(), /John 1|Counting|Resume devotion|still waiting/)
-  assert.match(ui.text(), /0 days/)
+  assert.match(ui.text(), /Your road\nYour road starts with today\./)
+  assert.doesNotMatch(ui.text(), /mornings? in a row/)
   assert(!ui.state.calls.some((c) => c.id === 'B'))
 })
 
@@ -509,7 +569,9 @@ test('U3 · successful private save survives a failed journal refresh', async (t
   const ui = await phone(t, { os: 'ios', suppressed: true })
   await ui.read()
   await ui.tap(/^Start devotion/)
+  await ui.enter()
   await ui.finish()
+  await ui.celebrated()
   await ui.fill('Reflection (optional)', 'Private entry')
   await ui.tap('Save to journal')
   assert.match(ui.text(), /Saved to your journal/)
@@ -533,6 +595,7 @@ for (const pending of [false, true]) {
       const ui = await phone(t, { suppressed: true })
       await ui.read()
       await ui.tap(/^Start devotion/)
+      await ui.enter()
       if (pending) {
         ui.state.loseFinish = true
         await ui.finish()
@@ -550,6 +613,7 @@ for (const pending of [false, true]) {
       if (pending) {
         assert.match(ui.text(), /We’re still waiting for confirmation/)
         await ui.tap('Try again')
+        await ui.celebrated()
         assert.match(ui.text(), /Devotion complete/)
         assert.equal(ui.state.calls.length, count)
       } else {

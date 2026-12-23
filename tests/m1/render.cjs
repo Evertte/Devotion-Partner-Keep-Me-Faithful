@@ -148,6 +148,82 @@ const backend = {
     }
   },
 }
+// M4 motion doubles. A timed animation reaches its end value after its delay and
+// duration on the host timers, so a test that controls setTimeout controls motion.
+let listeners = 0
+class Value {
+  constructor(value) {
+    this.value = value
+    this.watchers = new Map()
+  }
+  setValue(value) {
+    this.value = value
+    for (const watch of [...this.watchers.values()]) watch({ value })
+  }
+  interpolate() {
+    return this
+  }
+  addListener(watch) {
+    this.watchers.set(++listeners, watch)
+    return listeners
+  }
+  removeListener(id) {
+    this.watchers.delete(id)
+  }
+}
+function timing(value, config) {
+  let handle
+  return {
+    start(done) {
+      runtime.animations = (runtime.animations ?? 0) + 1
+      handle = setTimeout(
+        () => {
+          value.setValue(config.toValue)
+          done?.({ finished: true })
+        },
+        (config.delay ?? 0) + (config.duration ?? 0),
+      )
+    },
+    stop() {
+      clearTimeout(handle)
+    },
+  }
+}
+function sequence(list) {
+  let current,
+    stopped = false
+  return {
+    start(done) {
+      let i = 0
+      stopped = false
+      const next = () => {
+        if (stopped) return
+        if (i >= list.length) return done?.({ finished: true })
+        current = list[i++]
+        current.start(next)
+      }
+      next()
+    },
+    stop() {
+      stopped = true
+      current?.stop()
+    },
+  }
+}
+const same = (x) => x
+const motion = new Set()
+// Bundled pictures load as a small record instead of being parsed as code.
+for (const kind of ['.jpg', '.png'])
+  Module._extensions[kind] = (module, file) => {
+    module.exports = { picture: file.split('/').pop() }
+  }
+// Every set of entries the app hands to the Home Screen widget, in order.
+const widget = []
+const layouts = {
+  apply(entries) {
+    widget.push(entries.map((e) => ({ at: e.date.getTime(), props: { ...e.props } })))
+  },
+}
 const modules = {
   react: React,
   'react/jsx-runtime': require('react/jsx-runtime'),
@@ -164,12 +240,33 @@ const modules = {
         typeof props.children === 'function' ? props.children({ pressed: false }) : props.children,
       ),
     Platform: platform,
-    useColorScheme: () => null,
-    useWindowDimensions: () => ({ width: 375, fontScale: 1 }),
+    Image: Object.assign((props) => React.createElement('image', props), {
+      resolveAssetSource: () => ({ width: 1300, height: 1800 }),
+    }),
+    StyleSheet: { absoluteFill: {}, create: same },
+    Easing: { out: same, inOut: same, cubic: same, ease: same },
+    Animated: {
+      Value,
+      View: 'view',
+      Text: 'text',
+      timing,
+      sequence,
+      loop: (animation, { iterations = 1 } = {}) => sequence(Array(iterations).fill(animation)),
+    },
+    useColorScheme: () => runtime.scheme ?? null,
+    useWindowDimensions: () => ({ width: 375, height: 667, fontScale: runtime.fontScale ?? 1 }),
     AccessibilityInfo: {
       announceForAccessibility: (message) => runtime.announcements.push(message),
       sendAccessibilityEvent: (target, event) =>
         runtime.accessibilityEvents.push([target.label, event]),
+      isReduceMotionEnabled: async () => {
+        if (runtime.failMotion) throw Error('motion')
+        return runtime.reduceMotion
+      },
+      addEventListener(_, callback) {
+        motion.add(callback)
+        return { remove: () => motion.delete(callback) }
+      },
     },
     AppState: {
       addEventListener(_, cb) {
@@ -200,15 +297,22 @@ const original = Module._load
 Module._load = function (name, ...args) {
   return Object.hasOwn(modules, name) ? modules[name] : original.call(this, name, ...args)
 }
+// The widget module is loaded on first use, after the doubles above are removed.
+// Only that one request, from widgets/sync.ts, is answered with the recorder.
+function withWidget(name, parent, ...args) {
+  if (name === './layouts' && parent?.filename?.endsWith('/widgets/sync.ts')) return layouts
+  return original.call(this, name, parent, ...args)
+}
 process.env.EXPO_PUBLIC_SUPABASE_URL = process.env.M1_NO_BACKEND ? '' : 'https://example.invalid'
 process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fixture'
 const Launch = require('../../app/src/app/index.tsx').default
 const Reader = require('../../app/src/app/reader.tsx').default
 const { storage } = require('../../app/src/data/storage.ts')
-Module._load = original
+Module._load = withWidget
 
 function setup(t, os = 'android') {
   for (const m of [settings, profiles, store, pending]) m.clear()
+  widget.length = 0
   for (const key in runtime) delete runtime[key]
   Object.assign(runtime, {
     session: null,
@@ -220,6 +324,9 @@ function setup(t, os = 'android') {
     announcements: [],
     accessibilityEvents: [],
     channel: 1,
+    // Reduce Motion is on unless a test turns it off: each journey screen shows its
+    // final state at once. tests/m4 covers the moving sequence with controlled timers.
+    reduceMotion: true,
   })
   platform.OS = os
   let tree
@@ -276,6 +383,11 @@ function setup(t, os = 'android') {
   const login = (id) => act(async () => authenticate(id))
   const activity = (state) => act(async () => events.forEach((fn) => fn(state)))
   const redraw = (Component) => act(async () => tree.update(React.createElement(Component)))
+  const reduce = (value) =>
+    act(async () => {
+      runtime.reduceMotion = value
+      motion.forEach((fn) => fn(value))
+    })
   return {
     mount,
     activity,
@@ -291,6 +403,19 @@ function setup(t, os = 'android') {
     foreground,
     login,
     tapNotification,
+    reduce,
   }
 }
-module.exports = { setup, runtime, pending, profiles, settings, plan, Launch, Reader, storage }
+module.exports = {
+  setup,
+  runtime,
+  pending,
+  profiles,
+  settings,
+  plan,
+  Launch,
+  Reader,
+  storage,
+  store,
+  widget,
+}
