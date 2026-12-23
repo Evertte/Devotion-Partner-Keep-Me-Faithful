@@ -289,7 +289,7 @@ export function Celebration({
             ],
           }}
         >
-          <Focus source={art.friends} width={circle - s.sm} height={circle - s.sm} y={0.3} />
+          <Focus source={art.logo} width={circle - s.sm} height={circle - s.sm} />
           {dark && (
             <View
               style={{

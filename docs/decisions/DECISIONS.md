@@ -46,6 +46,7 @@ Statuses: `Proposed` · `Approved` · `Rejected` · `Superseded`
 | D037 | 2026-12-22 | Review a visual overview and distinct pages for The Word, Prayer, Reflection, Streak and the widget. Explore a shared compact streak indicator, appearance control and a dedicated week/month calendar. Evaluate native widgets as a second release. | Proposed | — |
 | D038 | 2026-12-22 | Guided devotion journey: partner welcome, quiet prayer zone, Word and meditation, celebration, widget and road streak. Prayer before the Word; the greeting names the pair partner (group count in groups), in the app only; the widget shows today's verse, prayer point and the user's own count and ships with the journey. Logo: Joined hands. Mascot: two young friends walking hand in hand. | Approved | Owner |
 | D039 | 2026-12-22 | Add Expo’s official expo-widgets (v58) for the Home Screen widget on iOS and Android, with an App Group on the Apple developer account. | Approved | Owner |
+| D040 | 2026-12-22 | Friends art: keep only the 3D back view “Down the road”; drop the other 3D pictures; use the drawn Joined hands art everywhere else. | Approved | Owner |
 
 ## Details
 Add longer write-ups below, one heading per decision ID, when a decision needs more than one line.
@@ -271,3 +272,31 @@ Option 1. It matches the Expo version, reuses `@expo/ui` and needs no Swift. It 
 #### Owner’s decision
 
 Approved on 2026-12-22: add expo-widgets.
+
+### D040 · Friends art: one 3D picture, drawn art elsewhere
+
+#### Question
+
+Which of the 3D pictures of the two friends (D038) goes into the app?
+
+#### Options
+
+1. Another round of 3D work on the back view.
+2. Use the back view as it is.
+3. Drop the 3D pictures and keep the drawn Joined hands art.
+
+#### Recommendation
+
+Option 1 (another round, back view only).
+
+#### Owner’s decision
+
+Decided on 2026-12-22, in the Owner’s words: “use only the down the road 3d drop the rest and lets use the drawn”.
+
+How the team applied it (the team’s reading, for the Owner to correct):
+
+- `Down the road.png` is the only 3D picture kept. `Square.png`, `Walking together.png` and the early test renders were deleted.
+- The welcome screen shows a square crop of “Down the road”.
+- The celebration circle and the road marker, where the 3D picture would be too small to read, show the drawn Joined hands logo.
+- The widget keeps its drawn mark.
+

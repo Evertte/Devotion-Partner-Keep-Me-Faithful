@@ -754,3 +754,17 @@ Replaces the streak Notice. Header "Your road" + count "5 mornings in a row". Ro
 
 ### Widget
 Small: "Pray" + prayer point + lamp count + date. Medium: date, "Today’s Word" + reference + first verse (≤ 120 characters, ellipsis), or before a finish "Your quiet time is ready" + reference. Manual: "Your quiet time is ready · Choose a passage in the app." Light/dark backgrounds Canvas/Surface. Tap → Today. Never names, reflections, missed days or partner data. **No snapshot yet / signed out:** both sizes show the logo and "Open Devotion Partner to begin." with no count, verse or date. **Signing out clears the snapshot** to this state, so one person's count never remains for the next.
+
+### Friends art (D040)
+
+Replaces the placeholder and the earlier crop notes above.
+
+| Where | Art | Notes |
+|---|---|---|
+| Welcome, top picture | `friends.jpg`: a 1000 × 1000 crop of the 3D back view [Down the road.png](refresh/friends/Down%20the%20road.png) | Cover fit. Focus point 50 % across, 70 % down, so the two friends stay in view when the picture is short (large text). The dark-mode tint stays. |
+| Celebration circle | Drawn Joined hands logo (`logo.png`) | Centered, cover fit. Gold ring, hop and dark-mode tint unchanged. |
+| Road marker (44 pt) | Drawn Joined hands logo (`logo.png`) | Same circle and Surface edge as before. |
+| Widget, signed out | Drawn mark (unchanged) | |
+
+The source file is [refresh/journey/assets/friends.jpg](refresh/journey/assets/friends.jpg). Five clothing items in the 3D picture are CC-BY: the credit line in [refresh/friends/credits.md](refresh/friends/credits.md) must appear wherever the picture is published (for example the store listing or an About screen). The app has no place for it yet.
+

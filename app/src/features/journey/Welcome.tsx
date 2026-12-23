@@ -143,7 +143,7 @@ export function Welcome({
           </Action>
         </View>
         <Decorative style={{ width: column, height: picture }}>
-          <Focus source={art.friends} width={column} height={picture} y={0.3} />
+          <Focus source={art.friends} width={column} height={picture} y={0.7} />
           {dark && (
             <View
               style={{

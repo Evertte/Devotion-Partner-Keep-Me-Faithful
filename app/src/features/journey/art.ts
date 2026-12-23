@@ -1,6 +1,7 @@
-// Decorative pictures. friends.jpg is a placeholder until the 3D render of the
-// two friends is approved. The final picture replaces it at the same path.
+// Decorative pictures. friends.jpg is the 3D back view of the two friends, used
+// large on the welcome. Small spots use the drawn Joined hands logo (D040).
 export const art = {
+  logo: require('../../../assets/journey/logo.png'),
   friends: require('../../../assets/journey/friends.jpg'),
   dawn: require('../../../assets/journey/dawn.jpg'),
   road: require('../../../assets/journey/road.png'),

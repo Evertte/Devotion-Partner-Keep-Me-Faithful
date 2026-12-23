@@ -113,4 +113,6 @@ See [M4 plan](../docs/architecture/TASKS-M4.md). M4 replaces T45–T46.
 | T51 | M4 | Developer | Celebration, thank-you and road streak | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
 | T52 | M4 | Developer | Home Screen widget (iOS + Android) | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
 | T53 | M4 | Tester | Verify the journey end to end | DONE | `fa8cc20` · [handoff](handoffs/2026-12-22-T53-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T53-verdict.md) |
-| T54 | M4 | Quality | Review the journey | IN_PROGRESS | — |
+| T54 | M4 | Quality | Review the journey | ESCALATED | [review](../docs/quality/REVIEW-M4.md) · [handoff](handoffs/2026-12-22-T54-quality-to-owner.md) · [verdict](verdicts/2026-12-22-T54-verdict.md) |
+| T55 | M4 | Designer | Friends art: 3D back view on the welcome, drawn logo in small spots (D040) | APPROVED | [handoff](handoffs/2026-12-22-T55-T56-friends-art.md) · [verdict](verdicts/2026-12-22-T55-T56-verdict.md) |
+| T56 | M4 | Developer | Put the friends art into the app (D040) | APPROVED | [handoff](handoffs/2026-12-22-T55-T56-friends-art.md) · [verdict](verdicts/2026-12-22-T55-T56-verdict.md) |

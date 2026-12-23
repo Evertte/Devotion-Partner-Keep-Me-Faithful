@@ -130,7 +130,7 @@ export function Road({
             ]}
           >
             <Image
-              source={art.friends}
+              source={art.logo}
               resizeMode="cover"
               style={{ width: friends - 4, height: friends - 4 }}
             />
