@@ -1,9 +1,10 @@
 import { useCallback } from 'react'
 import { useRouter } from 'expo-router'
-import { Action, Copy, Group, Notice } from '../../ui/components'
+import { Action, Copy, Group } from '../../ui/components'
 import { client, outstanding } from '../session/api'
 import { allPages, useQuery } from '../session/useQuery'
 import { SessionSummary } from '../session/SessionSummary'
+import { Road } from '../journey/Road'
 
 export function calendarDate(day: string) {
   return new Date(day + 'T12:00:00Z').toLocaleDateString(undefined, {
@@ -36,22 +37,7 @@ export function Progress({ id, date, offline }: Props) {
   const pending = attempt.data?.pending
   return (
     <>
-      <Notice>
-        <Copy kind="label">Your streak</Copy>
-        {data && (
-          <>
-            <Copy kind="reference">{dayCount(data.current_days)}</Copy>
-            <Copy tone="quiet">
-              {data.last_complete === date
-                ? '✓ Today’s devotion is complete.'
-                : data.consecutive_misses
-                  ? 'Welcome back. There’s time to begin again today.'
-                  : data.current_days
-                    ? 'Today’s devotion is open.'
-                    : 'Begin with a moment of Scripture and prayer.'}
-            </Copy>
-          </>
-        )}
+      <Road streak={data} date={date}>
         {offline ? (
           <Copy>Reconnect to check your streak.</Copy>
         ) : status.failed ? (
@@ -64,7 +50,7 @@ export function Progress({ id, date, offline }: Props) {
         ) : (
           !data && <Copy>Checking your streak…</Copy>
         )}
-      </Notice>
+      </Road>
       {active ? (
         <SessionSummary
           row={active}
@@ -84,9 +70,11 @@ export function Progress({ id, date, offline }: Props) {
             </Action>
           </Group>
         ) : (
-          <Copy>
-            {attempt.data ? 'Open a passage to start your timer.' : 'Checking your devotion…'}
-          </Copy>
+          !(attempt.data && data?.last_complete === date) && (
+            <Copy>
+              {attempt.data ? 'Open a passage to start your timer.' : 'Checking your devotion…'}
+            </Copy>
+          )
         ))
       )}
     </>

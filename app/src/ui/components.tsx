@@ -138,11 +138,13 @@ export function Action({
   disabled = false,
   label,
   busy = false,
+  gold = false,
 }: {
   children: string
   buttonRef?: Ref<ComponentRef<typeof Pressable>>
   onPress: () => void
   link?: boolean
+  gold?: boolean
   disabled?: boolean
   label?: string
   busy?: boolean
@@ -157,7 +159,7 @@ export function Action({
       disabled={disabled || busy}
       onPress={onPress}
       style={({ pressed }) => ({
-        backgroundColor: link ? (pressed ? c.wash : 'transparent') : c.leaf,
+        backgroundColor: link ? (pressed ? c.wash : 'transparent') : gold ? c.gold : c.leaf,
         minHeight: link ? size.target : size.control,
         minWidth: size.target,
         paddingHorizontal: link ? 0 : s.lg,
@@ -172,7 +174,7 @@ export function Action({
           style={[
             type.label,
             {
-              color: link ? c.leaf : c.onLeaf,
+              color: link ? c.leaf : gold ? c.onGold : c.onLeaf,
               textDecorationLine: pressed || link ? 'underline' : 'none',
               textAlign: link ? 'left' : 'center',
             },

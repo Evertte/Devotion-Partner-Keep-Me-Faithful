@@ -15,6 +15,7 @@ import { SettingsScreen } from '../features/settings/SettingsScreen'
 import { Today } from '../features/settings/Today'
 import { syncReminder, type ReminderState } from '../notifications/ReminderPanel'
 import type { Edition } from '../features/bible/scripture'
+import { useWidgetSync } from '../widgets/useWidgetSync'
 
 export function Home({ user, offline, event }: { user: User; offline: boolean; event?: string }) {
   const [data, setData] = useState<AccountData | null>(null)
@@ -71,6 +72,7 @@ export function Home({ user, offline, event }: { user: User; offline: boolean; e
     },
     [settings],
   )
+  useWidgetSync(settings, offline, edition)
   const loaded = !!data
   useEffect(() => {
     if (settings) {

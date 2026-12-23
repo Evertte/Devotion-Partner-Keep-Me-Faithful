@@ -6,14 +6,62 @@
     "scheme": "devotionpartner",
     "platforms": ["ios", "android"],
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "ios": { "bundleIdentifier": "com.evertte.devotionpartner" },
-    "android": { "package": "com.evertte.devotionpartner" },
+    "android": {
+      "package": "com.evertte.devotionpartner",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#FAF8F1" }
+    },
     "plugins": [
       "expo-router",
       "expo-dev-client",
       "expo-secure-store",
       "expo-notifications",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.evertte.devotionpartner.ExpoWidgetsTarget",
+          "groupIdentifier": "group.com.evertte.devotionpartner",
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "PrayWidget",
+              "displayName": "Pray",
+              "description": "Today’s prayer point and your own count.",
+              "ios": {
+                "supportedFamilies": ["systemSmall"],
+                "initialLayout": "./src/widgets/layouts.ios.tsx"
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "none",
+                "initialLayout": "./src/widgets/layouts.android.tsx"
+              }
+            },
+            {
+              "name": "WordWidget",
+              "displayName": "Today’s Word",
+              "description": "Today’s reading and its first verse.",
+              "ios": {
+                "supportedFamilies": ["systemMedium"],
+                "initialLayout": "./src/widgets/layouts.ios.tsx"
+              },
+              "android": {
+                "minWidth": 250,
+                "minHeight": 110,
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "resizeMode": "horizontal",
+                "initialLayout": "./src/widgets/layouts.android.tsx"
+              }
+            }
+          ]
+        }
+      ]
     ]
   }
 }

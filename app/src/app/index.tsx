@@ -12,6 +12,7 @@ import { Page, Copy, Recovery } from '../ui/components'
 import { Account } from '../features/account/Account'
 import { Home } from '../navigation/Home'
 import { syncReminder } from '../notifications/ReminderPanel'
+import { clearWidget } from '../widgets/sync'
 
 export default function Launch() {
   const [user, setUser] = useState<User | null | undefined>(supabase ? undefined : null)
@@ -38,6 +39,8 @@ export default function Launch() {
       const previous = activeId.current
       activeId.current = next?.id ?? null
       // A session can change directly without an intervening SIGNED_OUT.
+      // Signed out, or another account: the widget returns to its empty state.
+      if (!next || (previous && previous !== next.id)) clearWidget()
       if (previous && previous !== next?.id) {
         clearLink()
         setTap({ sequence: 0 })

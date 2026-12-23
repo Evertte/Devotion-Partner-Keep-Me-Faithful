@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { AppState, AccessibilityInfo, useWindowDimensions } from 'react-native'
+import { AppState, AccessibilityInfo, View, useWindowDimensions } from 'react-native'
 import { Page, Copy, Action, Group, ErrorText } from '../../ui/components'
 import { Reading } from '../bible/Reading'
 import { read, catalog, editions } from '../bible/scripture'
 import { planReading, starter } from '../plans/daily'
-import { SessionClock, duration, type Session, type Progress } from './clock'
+import { SessionClock, type Session, type Progress } from './clock'
 import { advance } from './api'
+import { space } from '../../ui/theme'
+import { copy, quote, timeLeft } from '../journey/logic'
+import { Meditate, PrayerZone, WordMessage } from '../journey/Prayer'
+
+// Kept for this app run only: which sessions have played the prayer opening and
+// which have reached the Word, so a resume returns to the right place.
+const introduced = new Set<string>()
+const opened = new Set<string>()
 
 function contents(row: Session) {
   const edition = row.translation
@@ -24,30 +32,23 @@ function contents(row: Session) {
     chapter: Number(row.passage.slice(split + 1)),
   }
   const rows = read(edition, passage)
-  return rows ? (
-    <Reading edition={edition} passage={passage} rows={rows} plan={guided ?? undefined} />
-  ) : null
+  // The day's prayer points lead the prayer zone and its question follows the passage.
+  return rows
+    ? {
+        text: <Reading edition={edition} passage={passage} rows={rows} />,
+        points: guided?.prayer_points ?? [copy.manualPrayer],
+        question: guided?.prompt ?? copy.manualMeditate,
+        line: rows[0] ? quote(rows[0].text) : undefined,
+      }
+    : null
 }
 
 export function Remaining({ seconds }: { seconds: number }) {
   const { fontScale } = useWindowDimensions()
-  const m = Math.floor(seconds / 60),
-    s = seconds % 60
+  const left = timeLeft(seconds, fontScale > 1.2)
   return (
-    <Copy
-      kind="reference"
-      label={
-        m +
-        ' minute' +
-        (m === 1 ? '' : 's') +
-        ' ' +
-        s +
-        ' second' +
-        (s === 1 ? '' : 's') +
-        ' left'
-      }
-    >
-      {fontScale > 1.2 || m > 99 ? m + ' min ' + s + ' sec left' : duration(seconds) + ' left'}
+    <Copy kind="reference" label={left.label}>
+      {left.text}
     </Copy>
   )
 }
@@ -59,9 +60,11 @@ export function TimedReading({
   back,
   complete,
   notice,
+  fresh = false,
 }: {
   initial: Session
   initiallyPaused: boolean
+  fresh?: boolean
   offline: boolean
   back: () => void
   complete: (row: Session) => void
@@ -73,6 +76,14 @@ export function TimedReading({
     seconds: initial.target_s - initial.active_s,
     phase: 'resuming',
   })
+  const [stage, setStage] = useState<'prayer' | 'message' | 'word'>(() =>
+    opened.has(initial.id) ? 'word' : 'prayer',
+  )
+  const [sequence, play] = useState(() => fresh && !introduced.has(initial.id))
+  useEffect(() => {
+    introduced.add(initial.id)
+  }, [initial.id])
+  const { fontScale } = useWindowDimensions()
   const clock = useRef<SessionClock | null>(null)
   const connected = useRef(!offline)
   useEffect(() => {
@@ -129,13 +140,86 @@ export function TimedReading({
     if (reading) AccessibilityInfo.announceForAccessibility(status)
   }, [status, reading])
   const minutes = initial.target_s / 60
-  return (
-    <Page back={back} backTo={counting ? 'Today, pause devotion' : 'Today'}>
-      <Copy
-        kind="title"
-        label={initial.passage + ', ' + editions[initial.translation as keyof typeof editions]}
+  const backTo = counting ? 'Today, pause devotion' : 'Today'
+  const title = initial.passage + ' · ' + initial.translation
+  const titleLabel =
+    initial.passage + ', ' + editions[initial.translation as keyof typeof editions]
+  const waiting = phase === 'confirming' || phase === 'uncertain'
+  const left = timeLeft(seconds, fontScale > 1.2)
+  const pause = counting && (
+    <Action link onPress={() => clock.current?.pause()}>
+      Pause
+    </Action>
+  )
+  const recover = (
+    <>
+      {phase === 'offline' && <Copy>Reconnect to continue from your last confirmed time.</Copy>}
+      {phase === 'retry' && (
+        <ErrorText message="We couldn’t resume your devotion. We’ll continue from your last confirmed time." />
+      )}
+      {!offline && (phase === 'paused' || phase === 'retry' || phase === 'uncertain') && (
+        <Action onPress={() => clock.current?.resume()}>
+          {phase === 'paused' ? 'Resume devotion' : 'Try again'}
+        </Action>
+      )}
+    </>
+  )
+  // The same timer facts as the reader, on one line, for the prayer zone and the message.
+  const timer = (
+    <Group>
+      <View
+        style={{
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          columnGap: space.md,
+        }}
       >
-        {initial.passage} · {initial.translation}
+        <Copy kind="label" label={waiting ? status : left.label + ', ' + status}>
+          {waiting ? status : left.text + ' · ' + status}
+        </Copy>
+        {pause}
+      </View>
+      {notice && stage === 'prayer' && <Copy>{notice}</Copy>}
+      {recover}
+    </Group>
+  )
+  if (reading && stage === 'prayer')
+    return (
+      <PrayerZone
+        user={initial.user_id}
+        points={reading.points}
+        timer={timer}
+        sequence={sequence}
+        counting={counting}
+        back={back}
+        backTo={backTo}
+        amen={() => {
+          play(false)
+          setStage(opened.has(initial.id) ? 'word' : 'message')
+        }}
+      />
+    )
+  if (reading && stage === 'message')
+    return (
+      <WordMessage
+        title={title}
+        label={titleLabel}
+        timer={timer}
+        counting={counting}
+        back={back}
+        backTo={backTo}
+        open={() => {
+          opened.add(initial.id)
+          setStage('word')
+        }}
+      />
+    )
+  return (
+    <Page back={back} backTo={backTo}>
+      <Copy kind="title" label={titleLabel}>
+        {title}
       </Copy>
       {notice && <Copy>{notice}</Copy>}
       {!reading ? (
@@ -157,24 +241,19 @@ export function TimedReading({
             {phase === 'retry' && (
               <ErrorText message="We couldn’t resume your devotion. We’ll continue from your last confirmed time." />
             )}
-            {counting && (
-              <Action link onPress={() => clock.current?.pause()}>
-                Pause
-              </Action>
-            )}
+            {pause}
             {!offline && (phase === 'paused' || phase === 'retry' || phase === 'uncertain') && (
               <Action onPress={() => clock.current?.resume()}>
                 {phase === 'paused' ? 'Resume devotion' : 'Try again'}
               </Action>
             )}
           </Group>
-          {reading}
-          {!initial.plan_day_id && (
-            <Group>
-              <Copy kind="reference">Pray</Copy>
-              <Copy>Take a moment to talk with God about what you’ve read.</Copy>
-            </Group>
-          )}
+          {reading.text}
+          <Meditate
+            line={reading.line}
+            question={reading.question}
+            pray={() => setStage('prayer')}
+          />
         </>
       )}
     </Page>
