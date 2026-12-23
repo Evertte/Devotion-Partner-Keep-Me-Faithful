@@ -112,5 +112,5 @@ See [M4 plan](../docs/architecture/TASKS-M4.md). M4 replaces T45–T46.
 | T50 | M4 | Developer | Prayer zone and Word phases in the timed session | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
 | T51 | M4 | Developer | Celebration, thank-you and road streak | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
 | T52 | M4 | Developer | Home Screen widget (iOS + Android) | DONE | [handoff](handoffs/2026-12-22-T49-T52-developer-to-tester.md) · `0b883da` |
-| T53 | M4 | Tester | Verify the journey end to end | APPROVED | [handoff](handoffs/2026-12-22-T53-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T53-verdict.md) |
+| T53 | M4 | Tester | Verify the journey end to end | DONE | `fa8cc20` · [handoff](handoffs/2026-12-22-T53-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T53-verdict.md) |
 | T54 | M4 | Quality | Review the journey | IN_PROGRESS | — |

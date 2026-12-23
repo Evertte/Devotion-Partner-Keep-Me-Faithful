@@ -301,3 +301,4 @@ Format: `YYYY-MM-DD · Role · Task · what happened`
 - 2026-12-22 · Tester · T53 · Rework re-verified: all five bugs (M4-B1 to B5) closed. App tests 39/39, M1–M3 screen suites 39/39, M4 suite 60/60 with no todo, database and worker suites 50/50. Not run on a device. AWAITING_APPROVAL.
 - 2026-12-22 · Authority · T53 · APPROVE: all suites re-run (app 39/39, M1–M3 screens 39/39, M4 60/60 with no todo, database and worker 50/50); five bug fixes each have a regression test; device checks D9–D15 and L4 stay open. [Verdict](verdicts/2026-12-22-T53-verdict.md).
 - 2026-12-22 · Quality · T54 · Started the product review of the guided journey and widget. The T53 push awaits the Owner's go-ahead.
+- 2026-12-22 · Release · T53 · Pushed `fa8cc20` (M4 tests, test plan and the zero-count announce fix) after the Owner authorized the push. T53 marked DONE. The friends render is not pushed.
