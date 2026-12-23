@@ -72,6 +72,6 @@ See [M3 criteria and dependencies](../docs/architecture/TASKS-M3.md). Each role 
 | T39 | M3 | Developer | Route optional reflections from completion | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
 | T40 | M3 | Developer | Queue nudges and missed-day alerts | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
 | T41 | M3 | Developer | Deliver encouragement and handle notification taps | DONE | [handoff](handoffs/2026-12-22-T32-T41-developer-to-tester.md) · [verdict](verdicts/2026-12-22-T32-T41-verdict-round-2.md) · `e0ac1f0` |
-| T42 | M3 | Tester | Verify relationships, history and private data | TODO | — |
-| T43 | M3 | Tester | Verify accountability and delivery end to end | TODO | — |
+| T42 | M3 | Tester | Verify relationships, history and private data | DONE | [handoff](handoffs/2026-12-22-T42-T43-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T42-T43-verdict.md) · `d794de4` |
+| T43 | M3 | Tester | Verify accountability and delivery end to end | DONE | [handoff](handoffs/2026-12-22-T42-T43-tester-to-quality.md) · [verdict](verdicts/2026-12-22-T42-T43-verdict.md) · `d794de4` |
 | T44 | M3 | Quality | Review the complete MVP accountability experience | TODO | — |
